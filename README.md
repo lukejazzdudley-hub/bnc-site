@@ -238,7 +238,7 @@ Current Google/Bing inspection results, the dated query/country/device baseline,
 
 Run `node scripts/build_studio_pages.mjs` after the existing editorial generators. The search generator preserves the two new indexable URLs; concept and native result pages stay outside the sitemap. Validate with `node --test tests/services.test.mjs`, `deno test supabase/functions/studio-enquiry/handler.test.ts` and `deno check supabase/functions/studio-enquiry/index.ts`, plus the full validation block above.
 
-The homepage showcase and services comparison are authored in `content/studio-experience.mjs`. Each concept has its own composition in `content/concept-layouts.mjs` and loads `work-with-us/concepts.css`. Optional original shaders live in `work-with-us/effects/`; they preserve the static imagery and stop drawing off screen. Run the browser scripts documented in [Development](docs/DEVELOPMENT.md) for rendered visibility, responsive journeys and graphics fallbacks.
+The homepage showcase and services comparison are authored in `content/studio-experience.mjs`. Each concept has its own composition in `content/concept-layouts.mjs` and loads `work-with-us/concepts.css`. The project switcher uses static images. Only the Volt concept loads the optional lighting renderer. Run the browser scripts documented in [Development](docs/DEVELOPMENT.md) for rendered visibility, responsive journeys and graphics fallbacks.
 
 Bristol and London have complete service/enquiry pages under `/work-with-us/`, with a consistent studio entity and city-specific service metadata. See [local SEO operations](docs/services/LOCAL-SEO.md) for profile and Search Console release steps.
 
