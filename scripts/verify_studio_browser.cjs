@@ -16,6 +16,13 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
   for(const width of [320,375,390,430,768,1024,1440]){
    await page.setViewportSize({width,height:width<700?844:1000});await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dimensions.scroll<=dimensions.width,`${name} overflow at ${width}`);report.responsive.push({name,width,...dimensions});
+   if(name==='volt'){
+    const process=page.locator('#electrical-approach');
+    assert.equal(await process.locator('svg').count(),0);
+    const boxes=await process.locator('li').evaluateAll(rows=>rows.map(r=>r.getBoundingClientRect()));
+    assert.equal(boxes.length,3);
+    assert.ok(boxes.every((r,i)=>r.left>=0 && r.right<=width && (!i||r.top>=boxes[i-1].bottom)));
+   }
    if(width===390||width===1440){
     await page.evaluate(()=>Promise.all([...document.images].map(image=>{image.loading='eager';return image.decode().catch(()=>{});})));
     await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))));

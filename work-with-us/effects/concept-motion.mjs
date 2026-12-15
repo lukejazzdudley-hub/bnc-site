@@ -2,7 +2,6 @@ import {chapters} from './chapters.mjs';
 import {mountLuminaire} from './luminaire.mjs?v=20261215-direction';
 const menus={plates:[['Charred leeks','Butter beans, hazelnut and a sharp green dressing.'],['Crab on toast','Brown crab, lemon and warm sourdough.'],['Chocolate & cherries','Dark chocolate crémeux, cherries and sea salt.']],wine:[['Albariño','Citrus, salt and a little Atlantic freshness.'],['Chenin Blanc','Orchard fruit, soft texture and a long finish.'],['Garnacha','Red cherry, gentle spice and a little warmth.']],table:[['Sourdough & cultured butter','Warm bread, whipped butter and flaky salt.'],['Burrata & roast tomatoes','Basil oil, warm tomatoes and a spoon for everyone.'],['A little cheese','A changing British selection with crackers and quince.']]};
 export function mountConceptMotion({openDemo}){
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const menu=document.querySelector('[data-menu-items]');
  if(menu){
   const prices={plates:[9,13,8],wine:[9,8,10],table:[5,12,14]};
@@ -52,7 +51,6 @@ export function mountConceptMotion({openDemo}){
  assembly?.addEventListener('input',()=>{luminaire?.setAssembly(Number(assembly.value)/100);host.dataset.assembly=assembly.value;});
  const electric={lighting:['Light that works with the room.','From a useful task light to the atmosphere of a whole space. Start with what you want the room to feel like.'],socket:['Power where you actually need it.','Small changes can make a space easier to use. Explore the example estimate for additional sockets and small works.'],rewire:['A plan for the whole picture.','For a larger project, a considered first conversation is a useful place to start. Try the clearly labelled example estimate.']};
  document.querySelectorAll('[data-electrical-service]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-electrical-service]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const key=button.dataset.electricalService;document.querySelector('[data-electric-title]').textContent=electric[key][0];document.querySelector('[data-electric-copy]').textContent=electric[key][1];document.querySelector('#job').value=key;}));
- const route=document.querySelector('.electric-approach');if(route){const update=()=>{const r=route.getBoundingClientRect();route.style.setProperty('--route-progress',String(reduced.matches?1:Math.max(0,Math.min(1,(innerHeight-r.top)/innerHeight))));};addEventListener('scroll',update,{passive:true});update();}
  document.querySelectorAll('[data-treatment]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#treatment').value=button.dataset.treatment;openDemo(button);}));
  chapters();
 }

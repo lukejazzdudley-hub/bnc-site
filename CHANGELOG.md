@@ -2,6 +2,8 @@
 
 ## BNC Studio
 
+- Read the three stages of a Volt & Co. installation in order, with clear spacing on phones and tablets.
+
 - Follow each study’s visual style through booking and estimates. Still Room now carries its movement illustrations into appointment selection.
 
 ## Cadence writing and recording
