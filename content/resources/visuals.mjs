@@ -22,7 +22,7 @@ export const visualGuides = {
   'assonance-vs-consonance': {
     image: 'rhyme', title: 'Keep the vowel and lose the rhyme',
     steps: ['In a Cadence note, type “We drove home slow”. Select “slow”.', 'Open Song actions → Rhymes → Assonance. Look for the same vowel with a different ending.', 'Try “We drove home alone”. Hold the last vowel and close it with the N.'],
-    takeaway: 'Home and alone echo one another even though they end on different consonants. Record both versions free on iPhone and iPad.',
+    takeaway: 'Home and alone echo one another even though they end on different consonants. Record both versions free on Android, iPhone and iPad.',
     action: 'See how to use Rhyme Inspector', href: '/cadence/#session-rhyme', stores: 'both',
   },
   'best-songwriting-apps-for-iphone': {image: 'arrange', title: 'Try it in Cadence', steps: ['Import an idea', 'Record two takes', 'Check the export'], takeaway: 'Check the result against the same lyric or loop before choosing what to keep.', action: 'Open the feature walkthrough', href: '/cadence/guide/'},

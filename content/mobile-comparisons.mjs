@@ -4,7 +4,7 @@ export const mobileComparisons = [
     title: 'Mejores apps para escribir canciones en Android y iPhone',
     appleSlug: 'cadence-letras-y-rimas',
     description: 'Compara cuatro apps para escribir canciones. Con Cadence puedes guardar letras sin límite gratis en Android, iPhone y iPad y trabajar sobre tu propia base.',
-    intro: '¿Tienes la base y te falta el estribillo? Prueba rimas en español y guarda cada versión gratis en Android, iPhone y iPad. En iPhone y iPad también puedes grabar la voz y exportar la maqueta gratis.',
+    intro: '¿Tienes la base y te falta el estribillo? Prueba rimas en español, guarda cada versión y exporta tu maqueta gratis en Android, iPhone y iPad.',
     compare: 'Qué app elegir según cómo compones',
     decision: 'Si ya tienes una base y un estribillo a medias, comprueba que puedes volver al inicio del estribillo, probar una rima en español y guardar dos tomas. Si la voz ya está lista y lo que falta es añadir instrumentos, empieza por las funciones de grabación multipista.',
     practice: {
@@ -27,7 +27,7 @@ export const mobileComparisons = [
       'Si vas a seguir en otro programa, abre una exportación de prueba y comprueba el inicio de las pistas.',
     ],
     access: 'Qué incluye la versión gratuita',
-    limits: 'En iPhone y iPad puedes escribir y exportar todas las canciones que quieras gratis en tu dispositivo. La sincronización privada es de pago. En Android también puedes escribir y guardar todas las letras que quieras gratis en tu dispositivo. Esta comparativa la publica Cadence y se basa en documentación pública.',
+    limits: 'En Android, iPhone y iPad puedes escribir, grabar y exportar gratis todas las canciones que quieras en tu dispositivo. La sincronización privada es de pago. Esta comparativa la publica Cadence y se basa en documentación pública.',
     tool: ['/cadence/es/diccionario-rimas/', 'Probar el diccionario de rimas en español'],
   },
   {
@@ -35,7 +35,7 @@ export const mobileComparisons = [
     title: 'Meilleures applications pour écrire des chansons sur iPhone et Android',
     appleSlug: 'cadence-paroles-et-rimes',
     description: 'Comparez quatre applis pour écrire des chansons. Avec Cadence, gardez gratuitement tous vos textes sur Android, iPhone et iPad et écrivez sur une instru.',
-    intro: 'Une mélodie dans Dictaphone ? Importez-la dans Cadence pour chercher des rimes. Gardez tous vos textes gratuitement sur Android, iPhone et iPad. Sur iPhone et iPad, l’export de la maquette est aussi gratuit.',
+    intro: 'Une mélodie dans Dictaphone ? Importez-la dans Cadence pour chercher des rimes. Gardez tous vos textes et exportez votre maquette gratuitement sur Android, iPhone et iPad.',
     compare: 'Choisir une application selon votre façon d’écrire',
     decision: 'Commencez avec le fichier que vous avez déjà. Si vous avez un mémo fredonné, vérifiez que vous pouvez le réécouter pendant que vous révisez les paroles. Si vous avez déjà un refrain et souhaitez enregistrer plusieurs instruments, cherchez en priorité un espace multipiste.',
     practice: {
@@ -57,7 +57,7 @@ export const mobileComparisons = [
       'Le lendemain, retrouvez le mémo et les deux prises. Identifiez la version que vous voulez garder sans avoir à rouvrir une autre application.',
     ],
     access: 'Que peut-on faire gratuitement ?',
-    limits: 'Sur iPhone et iPad, vous pouvez écrire et exporter gratuitement autant de chansons que vous voulez sur votre appareil. La synchronisation privée est payante. Sur Android aussi, vous pouvez écrire et garder gratuitement autant de textes que vous voulez sur votre appareil. Ce guide est publié par Cadence et s’appuie sur les documentations publiques.',
+    limits: 'Sur Android, iPhone et iPad, vous pouvez écrire, enregistrer et exporter gratuitement autant de chansons que vous voulez sur votre appareil. La synchronisation privée est payante. Ce guide est publié par Cadence et s’appuie sur les documentations publiques.',
     tool: ['/cadence/fr/dictionnaire-rimes/', 'Essayer le dictionnaire de rimes en français'],
   },
   {
@@ -65,7 +65,7 @@ export const mobileComparisons = [
     title: 'Melhores apps para compor músicas no Android e iPhone',
     appleSlug: 'cadence-letras-e-rimas',
     description: 'Compare quatro apps para compor músicas. No Cadence, escreva e salve letras sem limite de graça no Android, no iPhone e no iPad.',
-    intro: 'Já tem a batida? Repita o trecho do refrão e teste outra rima. No Android, no iPhone e no iPad, você pode salvar quantas letras quiser de graça. No iPhone e no iPad, a gravação e a exportação da demo também são gratuitas.',
+    intro: 'Já tem a batida? Repita o trecho do refrão e teste outra rima. No Android, no iPhone e no iPad, você pode salvar quantas letras quiser, gravar a voz e exportar a demo de graça.',
     compare: 'Qual app combina com o jeito que você compõe?',
     decision: 'Escolha pelo que você precisa entregar. Para mandar uma guia ao produtor, teste se a voz e a batida podem sair separadas e começar juntas na DAW. Se você quer escrever a letra e guardar duas versões do refrão, teste primeiro a importação da batida e a gravação no mesmo projeto.',
     practice: {
@@ -87,7 +87,7 @@ export const mobileComparisons = [
       'Para quem só vai ouvir, mande a mistura. Para quem vai produzir, confira se o app separa voz e batida e se as duas começam juntas ao abrir a sessão.',
     ],
     access: 'O que dá para fazer de graça?',
-    limits: 'No iPhone e no iPad, escreva quantas músicas quiser e exporte de graça no aparelho. A sincronização privada é paga. No Android, você também pode escrever e salvar quantas letras quiser de graça no aparelho. O Cadence publica este guia com base na documentação pública dos aplicativos.',
+    limits: 'No Android, no iPhone e no iPad, você pode escrever, gravar e exportar quantas músicas quiser de graça no próprio aparelho. A sincronização privada é paga. O Cadence publica este guia com base na documentação pública dos aplicativos.',
     tool: ['/cadence/languages/brazilian-portuguese/', 'Veja como configurar as rimas em português do Brasil'],
   },
 ];

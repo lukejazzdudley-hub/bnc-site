@@ -8,6 +8,8 @@
 
 ## Cadence writing and recording
 
+- Find Cadence when filtering for free Android recording or production, and check what you can do without an account on both Android and iOS.
+
 - Find apps that let you keep unlimited lyrics on Android. Try the fourth-draft offline check and open Cadence directly in Google Play from the Android comparison.
 - Check which features are free on each device in the local writing guides, including translated versions.
 

@@ -5,7 +5,7 @@ export const regions = [
   {
     code: 'gb', language: 'en-GB', name: 'United Kingdom', shortName: 'UK', currency: 'GBP',
     description: 'Write songs for free on Android, iPhone and iPad in the UK. Keep unlimited drafts, test rhyme suggestions in your accent and find the UK store links.',
-    intro: 'Write lyrics in your own accent, loop a beat and record two versions. Keep both lyrics for free on Android, iPhone and iPad. On iPhone and iPad you can export both takes for free too.',
+    intro: 'Write lyrics in your own accent, loop a beat and record two versions. Keep both drafts and export both takes for free on Android, iPhone and iPad.',
     heading: 'Keep the verse in your voice.',
     workflowPath: '/cadence/type-beat-songwriting-app/', workflowLabel: 'Loop a type beat and record a verse',
     focus: 'Writing a UK verse with an English rhyme dictionary',
@@ -95,13 +95,13 @@ export const regions = [
 ];
 
 export const productFaqs = [
-  { question: 'What is Flow by Cadence?', answer: 'Flow by Cadence is another way to find Cadence, the songwriting app from Brand Name Changes. Look for Cadence: Songwriting Studio on the UK or US App Store and Cadence: Rap Lyrics & Rhymes on Google Play. The App Store name varies by language.' },
+  { question: 'What is Flow by Cadence?', answer: 'Flow by Cadence is another way to find Cadence, the songwriting app from Brand Name Changes. Look for Cadence: Songwriting Studio on the UK or US App Store and Cadence: Lyrics & Rhymes on Google Play. Store names can vary by language.' },
   { question: 'Can I start with a beat or a freestyle?', answer: 'Yes. Start with a beat, a written lyric or a recorded idea. Keep the words, beat and vocal takes with the song, then develop the arrangement and demo in the same workspace.' },
   { question: 'Is Cadence available for iPhone, iPad and Android?', answer: 'Cadence is available on the App Store for iPhone and iPad, and on Google Play for Android. Use the regional download guide to open a local storefront and check device compatibility.' },
-  { question: 'Is there a limit on free song notes?', answer: 'On Android, iPhone and iPad, write unlimited songs locally for free. On iPhone and iPad, you can also record, arrange and export with no account or subscription. Private sync and hosting a shared song require membership on iOS.' },
+  { question: 'Is there a limit on free song notes?', answer: 'No. Write unlimited songs locally for free on Android, iPhone and iPad. You can keep every draft, record vocals and export your demo without an account or subscription.' },
   { question: 'Does signing in back up all my recordings?', answer: 'No. Account sync is not a recording backup. Audio stays on your device unless you share it; keep exports of important recordings and finished work.' },
   { question: 'Does the free web rhyme finder support every language and accent?', answer: 'No. The free browser finder currently uses American English pronunciations and a limited original phrase bank. Check results aloud in your own accent. The website tool and the Cadence app use different rhyme engines.' },
-  { question: 'What does the optional subscription cover?', answer: 'On iPhone and iPad, membership adds private sync for lyrics, cover art and Song Map markers, plus hosting a shared song. Invited writers can join that song for free. Recordings, beats and arrangements stay on the original device. Export them separately. Check the Android app for sync and sharing options.' },
+  { question: 'What does the optional subscription cover?', answer: 'On Android, iPhone and iPad, membership adds private sync for lyrics, cover art and Song Map markers, plus hosting a shared song. Invited writers can join that song for free. Recordings, beats and arrangements stay on the original device. Export them separately.' },
   androidWriting,
 ];
 

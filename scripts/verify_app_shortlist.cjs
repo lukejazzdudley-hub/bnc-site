@@ -47,9 +47,12 @@ const widths = [320, 375, 390, 430, 768, 1024, 1440];
     await section.evaluate(element => element.scrollIntoView({behavior:'instant',block:'start'}));
     await page.screenshot({path:path.join(output, 'shortlist-mobile.png')});
     await page.selectOption('#shortlist-task', 'production');
-    assert.ok(await page.locator('[data-app-option="cadence"]').isHidden());
+    assert.ok(await page.locator('[data-app-option="cadence"]').isVisible());
     assert.ok(await page.locator('[data-app-option="bandlab"]').isVisible());
     await page.selectOption('#shortlist-task', 'beat');
+    assert.equal(await page.locator('[data-app-option]:visible').count(), 1);
+    assert.ok(await page.locator('[data-app-option="cadence"]').isVisible());
+    await page.selectOption('#shortlist-task', 'notation');
     assert.equal(await page.locator('[data-app-option]:visible').count(), 0);
     assert.ok(await page.locator('[data-app-empty]').isVisible());
 

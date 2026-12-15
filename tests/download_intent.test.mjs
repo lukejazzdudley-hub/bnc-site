@@ -26,6 +26,9 @@ test('free comparison distinguishes song slots, phone ideas and optional Pro too
   assert.match(opening, /three ideas/i);
   assert.match(opening, /15 December 2026/);
   assert.ok(page.includes('/cadence/rap-writing-app/#rhymers-block-alternative'));
+  const exercise = page.split('Which free songwriting app is best for beginners?</h3>')[1]?.split('</p>')[0] || '';
+  assert.match(exercise, /Cadence on Android, iPhone or iPad/);
+  assert.ok(exercise.includes('/cadence/guide/#export-audio'));
   assert.ok(page.includes('/cadence/resources/how-to-write-a-song-hook/'));
   const rap = read('/cadence/rap-writing-app/').split('id="rhymers-block-alternative"')[1].split('</section>')[0];
   for (const text of ['rhymersblock.net/proDetails', 'free', '/cadence/#session-rhyme', 'WAV']) assert.ok(rap.includes(text), text);
@@ -37,7 +40,9 @@ test('current Apple name, note limits and optional sync agree in public and mach
     assert.ok(html.split('<main>')[0].toLowerCase().includes(text.toLowerCase()), text);
     assert.ok(html.split('<main>')[1].toLowerCase().includes(text.toLowerCase()), text);
   }
-  assert.ok(!html.includes('Cadence: Lyrics &amp; Rhymes'));
+  assert.ok(html.includes('href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">Cadence: Lyrics &amp; Rhymes on Google Play</a>'));
+  assert.ok(html.includes('href="https://apps.apple.com/app/id6778554520">Cadence: Songwriting Studio on the App Store</a>'));
+  assert.doesNotMatch(html, /apps\.apple\.com[^>]*>Cadence: Lyrics &amp; Rhymes/);
   assert.ok(html.includes('Private sync'));
 });
 
@@ -70,7 +75,8 @@ test('Android keeps its own offer and primary store', () => {
   assert.equal(stores(html)[0], 'google');
   assert.match(html, /offline/);
   assert.match(html, /unlimited.*free|free.*unlimited/i);
-  assert.doesNotMatch(html, /free (?:recording|export|cloud sync)|coming soon/i);
+  assert.match(html, /no account or subscription/i);
+  assert.doesNotMatch(html, /free cloud sync|coming soon|local writing update/i);
 });
 
 test('sound lessons connect distinct writing exercises to the demonstrated rhyme controls', () => {
@@ -83,7 +89,7 @@ test('sound lessons connect distinct writing exercises to the demonstrated rhyme
     const note = html.split('id="workflow-in-practice"')[1].split('</aside>')[0];
     assert.ok(note.includes('href="/cadence/#session-rhyme"'));
     assert.deepEqual(stores(note), ['apple','google']);
-    assert.match(note, html === phrase ? /free on Android, iPhone and iPad/ : /free on iPhone and iPad/);
+    assert.match(note, /free on Android, iPhone and iPad/);
     assert.ok(!stores(header(html === vowel ? '/cadence/resources/assonance-vs-consonance/' : '/cadence/resources/multi-word-rhymes/')).length);
   }
 });

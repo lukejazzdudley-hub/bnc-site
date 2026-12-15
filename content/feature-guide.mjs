@@ -47,7 +47,7 @@ export const guide = {
       'Open the expanded beat controls. Set loop A at the start and loop B at the end of the passage, then choose Play selection. Clear A–B when you want to return to a longer passage.',
       'Use Song Map and Add song marker in the expanded controls to name useful timestamps. In the arranger, a marker can help you place a selected section at that point.'
     ],result:'A repeatable passage gives you time to try lines, pauses and different deliveries.',tip:'A–B boundaries refer to positions in the beat; they are separate from the section order in your draft. Use a beat you have permission to use.',links:[['/cadence/type-beat-walkthrough/','Watch import, looping and recording'],['/cadence/type-beat-songwriting-app/','Writing to type beats']]},
-    {id:'arrange-draft',title:'Arrange the draft into sections',where:'Open a song → Arrange into a song draft. Local arrangement and export are free on iPhone and iPad. Check Android access in your installed version.',steps:[
+    {id:'arrange-draft',title:'Arrange the draft into sections',where:'Open a song → Arrange into a song draft. Local arrangement and export are free on Android, iPhone and iPad.',steps:[
       'Add a section and choose its type, such as Intro, Verse, Hook, Bridge or Outro. Use the lyric picker to choose the first and last lines belonging to it.',
       'Hold the section’s grip to drag it into order. Screen-reader users can use the section’s reorder actions to move it up or down.',
       'Open the section’s ⋯ controls to adjust length and air before the section. Set tempo/grid and check placement against the beat rather than relying only on the labels.',

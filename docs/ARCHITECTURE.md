@@ -14,7 +14,7 @@ The [optional email design](decisions/0008-optional-writing-emails.md) separates
 
 `content/local-writing.mjs` supplies the Android answer, pricing summary and guide anchor. Search and international builders render the same Android answer in HTML and FAQ markup. The product, Android guide and comparisons use the same application identifier. The official store names and URLs are ordinary visible links. Each translated plan paragraph is authored in its own language.
 
-The shortlist serialises each offer’s optional `freeTasks` by device. With Android and free selected, Cadence matches lyric writing and the unfiltered task view. The free filter makes no claim for recording or production on Android. Task and device filters leave the full comparison available without JavaScript.
+The shortlist filters by device, task and access. Both stores include local writing, beat recording and production for free, so Cadence uses the same task list for Android and Apple devices. The full comparison is available without JavaScript. The Android FAQ, app facts and international pages share offer text from `content/local-writing.mjs`. Translated plan sections keep private sync separate from local writing.
 
 The static comparison openings and two writing exercises specify which store links to show. The resource generator renders them as ordinary anchors. Localised comparisons use country-specific Apple slugs and Google Play storefronts, with the app name pointing to the plan section so either platform is reachable. The existing optional counter recognises Cadence by the public store IDs. No new tracking, storage, redirect service or client dependency is involved.
 

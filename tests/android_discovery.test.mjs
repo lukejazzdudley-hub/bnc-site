@@ -11,24 +11,36 @@ const comparison = read('resources/best-songwriting-apps-for-android/');
 const schema = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => JSON.parse(m[1]));
 const productId = 'https://brandnamechanges.com/cadence/#app';
 
-test('the launch copy explains free local notes without promising free cloud or export on Android', () => {
+test('the Android and product pages agree on unlimited local writing and paid sync', () => {
   assert.match(android, /id="free-local-writing"/);
   for (const page of [android,product]) {
     const faq = schema(page).find(node => node['@type'] === 'FAQPage');
     const answer = faq.mainEntity.find(q => /free.*Android|Android.*free/i.test(q.name))?.acceptedAnswer.text;
     assert.ok(answer);
-    assert.match(answer, /local writing update/i);
+    assert.match(answer, /no account or subscription/i);
+    assert.match(answer, /record, arrange, mix and export/i);
+    assert.match(answer, /membership|subscription.*sync/i);
     assert.match(answer, /unlimited.*free|free.*unlimited/i);
     assert.match(answer, /on (?:your|the) (?:device|phone)/i);
-    assert.doesNotMatch(answer, /planned|2026|this week|coming soon|Android.*export for free/i);
+    assert.doesNotMatch(answer, /planned|2026|this week|coming soon|free cloud|local writing update/i);
     assert.ok(page.split('<main')[1].includes(answer));
     assert.doesNotMatch(page, /three free notes|free (?:this|next) week|now free on Android/i);
     assert.ok(schema(page).every(node=>!node.offers));
   }
-  assert.match(android.split('<h1>')[1].split('</header>')[0], /local writing update/i);
+  assert.match(android.split('<h1>')[1].split('</header>')[0], /no account or subscription/i);
   assert.match(android, /io\.cadenceapp\.mobile/);
-  assert.match(android, /Cadence: Rap Lyrics &amp; Rhymes/);
+  assert.match(android, /Cadence: Lyrics &amp; Rhymes/);
   assert.ok(android.includes('/cadence/#for-ai-agents'));
+});
+
+test('no legacy Android plan caveats remain on the public Cadence routes', () => {
+  const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  const routes = [...sitemap.matchAll(/<loc>https:\/\/brandnamechanges\.com\/cadence\/([^<]*)<\/loc>/g)];
+  assert.ok(routes.length > 80);
+  for (const [,route] of routes) {
+    const html = read(route);
+    assert.doesNotMatch(html, /local writing update|check (?:your |the |your installed )?Android (?:access|version|build|app for sync)|check recording, export|Android the free filter covers|Rap Lyrics &(?:amp;)? Rhymes on Google Play|optional sync on iOS|three free notes/i, route);
+  }
 });
 
 test('official product, publisher and Android guide references are consistent', () => {
@@ -76,6 +88,6 @@ test('translated plan sections explain free Android writing in the local languag
   for (const [route, term] of Object.entries(terms)) {
     const paragraphs = [...read(route + '/').matchAll(/<p>([^<]*)<\/p>/gu)].map(m => m[1]);
     const plan = paragraphs.find(p=>p.includes(term) && /iPhone|آيفون|iPhonie/.test(p) && /Android|أندرويد/.test(p));
-    assert.ok(plan?.split(/[.!?।。]/u).some(sentence => sentence.includes(term) && /Android|أندرويد/.test(sentence)), route);
+    assert.ok(plan?.split(/[.!?।。]/u).some(sentence => sentence.includes(term) && /Android|أندرويد/.test(sentence) && /iPhone|آيفون|iPhonie/.test(sentence)), route);
   }
 });
