@@ -1,0 +1,56 @@
+.resource-page .session-desk {
+  color:#f3f6ff;background:#161e2b;
+  padding:clamp(24px,4.4vw,64px);border-radius:26px;
+  margin-block:clamp(30px,5vw,72px);scroll-margin-top:0;
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(25px,6vw,90px);
+}
+.session-desk h2 {margin-block:0 .35em;font-size:clamp(2rem,4.5vw,4.8rem);line-height:1.01;letter-spacing:-.05em;max-width:14ch;color:inherit}
+.session-desk h3 {margin-block:0 .35em;font-size:1.4rem;line-height:1.2;color:inherit}
+.resource-page .session-desk p {color:#ced9eb;line-height:1.55;max-width:50ch;margin:1em 0;font-size:1rem}
+.resource-page .session-desk a {color:#c5d9ff;font-weight:600;text-decoration:underline;text-underline-offset:.24em}
+.session-desk .desk-sources p {padding-block-start:15px;border-block-start:1px solid #8198ba59}
+.session-desk input,.session-desk button {border-radius:.75rem;min-height:48px;padding:.65rem 1rem;font:inherit;border:1px solid #889ab6;min-width:0}
+.session-desk input {color:#172232;background:#fff;width:100%}
+.session-desk button {color:#132039;background:#bcd3ff;cursor:pointer;font-weight:650}
+.session-desk button:hover {background:#e3edff}
+.session-desk :focus-visible,.lyric-session :focus-visible {outline:3px solid #599bff;outline-offset:4px}
+.session-desk label {display:block;margin-block:12px}
+.session-desk .consent-line {display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;margin-block:20px}
+.session-desk [type=checkbox] {flex:none;width:22px;height:22px;min-height:0}
+.session-desk [hidden]{display:none}
+#letters-status:empty{margin:0}
+.resource-page #free-studio {
+  grid-template-columns:minmax(0,1.25fr) minmax(220px,.8fr);
+  gap:12px 6%;background:linear-gradient(115deg,#0d1016 42%,#232d3e);
+}
+#free-studio video {
+  grid-area:1/2/3;place-self:center;width:min(100%,288px,32svh);height:auto;
+  border-radius:9% / 4%;outline:1px solid #ffffff45;box-shadow:0 18px 60px #0007;
+}
+.session-credit {display:block;font:500 .78rem/1.4 ui-monospace,monospace;color:#aecfff;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
+.session-chapters button {
+  display:flex;align-items:center;text-align:left;width:100%;gap:16px;
+  border:none;border-top:1px solid #ffffff29;border-radius:0;
+  padding:13px 4px;background:transparent;color:#f4f6fb;font:inherit;font-weight:590;
+}
+.session-chapters time {color:#afcaff;font:500 .88rem ui-monospace,monospace}
+.session-chapters button:is(:hover,[aria-current]) {background:#ffffff0d;color:#b8d4ff}
+.session-chapters button[aria-current] time {color:#91eccd}
+.session-chapters button:after {content:"";margin-left:auto;border-block:5px solid transparent;border-left:8px solid currentColor}
+#free-studio .session-chapters p:last-child {font-size:.875rem;color:#b1bdd1}
+.desk-sources {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px;margin-top:42px}
+.desk-sources h3 {grid-column:1/-1}
+#free-studio .desk-sources p {margin:0;font-size:.94rem}
+@media(max-width:790px){
+  .resource-page .session-desk,.resource-page #free-studio,.desk-sources{grid-template-columns:1fr;border-radius:16px}
+  #free-studio video {grid-area:auto;width:min(100%,26svh,250px);margin:10px 0;scroll-margin-top:10px}
+  #free-studio header {grid-row:1}
+  .session-chapters {display:contents}
+  .session-chapters [role=group]:not([hidden]) {grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .session-chapters button[data-start] {display:grid;grid-template-columns:1fr auto;gap:6px;border:1px solid #ffffff30;border-radius:12px;font-size:.88rem;padding:10px 12px}
+  .session-chapters button[aria-current] {border-color:#91eccd}
+  .session-chapters button span {grid-column:1/-1}
+  .session-chapters button:after {grid-area:1/2}
+  .session-chapters button {font-size:.94rem;gap:12px}
+  .desk-sources {margin-top:1.5rem}
+}

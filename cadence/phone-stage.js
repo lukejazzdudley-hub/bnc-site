@@ -4,9 +4,9 @@ export function resolvePhoneStageMode({ reducedMotion, saveData, webglAvailable 
   return reducedMotion || saveData || !webglAvailable ? 'poster' : 'live';
 }
 
-export function selectActiveChapter(candidates, viewportHeight) {
+export function selectActiveChapter(candidates, viewportHeight, coveredTop = 0) {
   if (!candidates.length) return null;
-  const centre = viewportHeight / 2;
+  const centre = (viewportHeight + coveredTop) / 2;
   return candidates
     .map((candidate) => ({
       ...candidate,
@@ -115,61 +115,40 @@ function parseOrientation(chapter) {
   };
 }
 
-export function needsScreenSeek(video, target) {
-  return !video.seeking && Math.abs(video.currentTime - target) > 0.04;
-}
-
-function makeVideo(source) {
-  const video = document.createElement('video');
-  video.muted = true;
-  video.playsInline = true;
-  video.preload = 'auto';
-  video.setAttribute('aria-hidden', 'true');
-  video.tabIndex = -1;
-  video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
-  video.src = source;
-  document.body.append(video);
-  return video;
-}
-
 async function waitForModel(viewer) {
-  const isReady = () => Boolean(viewer.loaded || viewer.model?.materials?.length);
-  if (isReady()) return;
+  if (viewer.loaded || viewer.model?.materials?.length) return;
   await new Promise((resolve, reject) => {
-    let frames = 0;
-    const cleanup = () => {
-      viewer.removeEventListener('load', handleLoad);
-      viewer.removeEventListener('error', handleError);
-    };
-    const handleLoad = () => {
-      cleanup();
-      resolve();
-    };
-    const handleError = (error) => {
-      cleanup();
-      reject(error);
-    };
-    const checkReady = () => {
-      if (isReady()) {
-        handleLoad();
-        return;
-      }
-      frames += 1;
-      if (frames >= 180) {
-        handleError(new Error('Cadence phone model timed out'));
-        return;
-      }
-      window.requestAnimationFrame(checkReady);
-    };
-    viewer.addEventListener('load', handleLoad, { once: true });
-    viewer.addEventListener('error', handleError, { once: true });
-    window.requestAnimationFrame(checkReady);
+    const ready = () => { cleanup(); resolve(); };
+    const fail = () => { cleanup(); reject(new Error('Handset unavailable')); };
+    const timeout = setTimeout(fail, 15000);
+    function cleanup() {
+      clearTimeout(timeout);
+      viewer.removeEventListener('load', ready);
+      viewer.removeEventListener('error', fail);
+    }
+    viewer.addEventListener('load', ready);
+    viewer.addEventListener('error', fail);
   });
+}
+
+// On a narrow screen the phone sits above the copy. Pick the chapter
+// in the middle of the remaining reading area, including for poster mode.
+function coveredTop(device) {
+  if (!device || !window.matchMedia('(max-width: 960px) and (min-height: 541px)').matches) return 0;
+  const bounds = device.getBoundingClientRect();
+  return bounds.top <= 69 ? Math.max(0, bounds.bottom) : 0;
+}
+
+function highlightCue(story, chapter) {
+  if (!story) return;
+  for (const cue of story.querySelectorAll('.cue-strip a')) {
+    if (cue.hash === '#'+chapter.id) cue.setAttribute('aria-current', 'step');
+    else cue.removeAttribute('aria-current');
+  }
 }
 
 export async function initialiseViewer(viewer) {
   viewer.dataset.initialising = 'true';
-  // Intersection has admitted this viewer. Load behind its current-screen poster.
   if (viewer.getAttribute('reveal') === 'manual') viewer.loading = 'eager';
   await waitForModel(viewer);
   viewer.dataset.modelReady = 'true';
@@ -184,250 +163,317 @@ export async function initialiseViewer(viewer) {
     material.emissiveTexture.setTexture(texture);
   };
 
-  if (viewer.dataset.staticScreen) {
-    const imageTexture = await viewer.createTexture(viewer.dataset.staticScreen);
-    setScreenTexture(imageTexture);
+  const still = viewer.dataset.staticScreen || viewer.closest('[data-phone-chapter]')?.dataset.screenImage;
+  if (still) {
+    setScreenTexture(await viewer.createTexture(still));
     viewer.dataset.screenBound = 'true';
     viewer.dataset.controllerReady = 'true';
     viewer.dispatchEvent(new CustomEvent('cadence-phone-ready', { bubbles: true }));
     return;
   }
 
-  const story = viewer.closest('[data-phone-story]');
-  const chapters = story
-    ? [...story.querySelectorAll('[data-phone-chapter]')]
-    : [viewer.closest('[data-phone-chapter]')].filter(Boolean);
-  const imageChapter = chapters.length === 1 && chapters[0].dataset.screenImage
-    ? chapters[0]
-    : null;
-  let canvasTexture = null;
-  let canvas = null;
-  let context = null;
-
-  if (imageChapter) {
-    const imageTexture = await viewer.createTexture(imageChapter.dataset.screenImage);
-    setScreenTexture(imageTexture);
-  } else if (chapters.some(chapter => chapter.dataset.screenVideo)) {
-    canvasTexture = viewer.createCanvasTexture();
-    canvas = canvasTexture.source.element;
-    context = canvas.getContext('2d', { alpha: false });
-    canvas.width = 620;
-    canvas.height = 1348;
-    baseColorTexture.setTexture(canvasTexture);
-    material.emissiveTexture.setTexture(canvasTexture);
-  }
+  const texture = viewer.createCanvasTexture();
+  const canvas = texture.source.element;
+  canvas.width = 620;
+  canvas.height = 1348;
+  const context = canvas.getContext('2d', { alpha: false });
+  context.translate(0, canvas.height);
+  context.scale(1, -1);
+  setScreenTexture(texture);
   viewer.dataset.screenBound = 'true';
 
-  const videos = new Map();
-  const images = new Map();
-  let activeChapter = null;
-  let activeVideo = null;
-  let pendingSeek = null;
-  let onScreen = false;
-  let frameRequested = false;
+  return (video) => {
+    const rect = containRectForSource(video.videoWidth, video.videoHeight, canvas.width, canvas.height);
+    context.drawImage(video, rect.x, rect.y, rect.width, rect.height);
+    texture.source.update();
+  };
+}
 
-  const drawFrame = (video) => {
-    if (!shouldCommitVideoFrame(video, activeVideo)
-      || !context || !canvas || !canvasTexture || !video.videoWidth || !video.videoHeight) return;
-    const destination = containRectForSource(
-      video.videoWidth,
-      video.videoHeight,
-      canvas.width,
-      canvas.height,
-    );
-    context.fillStyle = '#17181d';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.save();
-    context.translate(0, canvas.height);
-    context.scale(1, -1);
-    context.drawImage(video, destination.x, destination.y, destination.width, destination.height);
-    context.restore();
-    canvasTexture.source.update();
-    viewer.dataset.screenFrame = `${video.currentSrc}@${video.currentTime.toFixed(2)}`;
+// Clip seconds, caption and centre of the control in the original recording.
+const details = {
+  capture: [[0, 'Take actions', 31, 43], [.45, 'Transcribe to lyrics', 31, 42], [3.25, 'Transcribing', 70, 72], [5.4, 'Saved to the memo', 50, 86, 105], [8.4, 'Hook 01', 30, 72]],
+  rhyme: [[0, 'Perfect', 29, 66], [2, 'Slant', 29, 66], [4.54, 'Multi-syllable', 47.5, 69, 213], [7.24, 'Multi-word', 28.5, 71.5]],
+  arrange: [[0, 'Song Map', 49, 33, 104], [5, 'Play the beat', 41, 93], [10, 'Build in DAW', 71, 8], [12.15, 'DAW card', 40, 34], [13.08, 'DAW timeline', 55, 30]],
+  finish: [[0, 'Mixer', 30, 39], [1.4, 'Track FX', 57, 88], [3.08, 'Lead vocal', 52, 30], [3.97, 'Wet preview', 50, 46, 118], [8, 'Vocal effects', 50, 85, 119]],
+};
+
+export function detailForTime(chapter, time) {
+  const [start, label, x, y, zoom = 184] = details[chapter].findLast(([second]) => second <= time);
+  return {start, label, x, y, zoom};
+}
+
+function startStory(story, viewer) {
+  const chapters = [...story.querySelectorAll('[data-phone-chapter]')];
+  const device = story.querySelector('.cadence-live-device');
+  const detail = device.querySelector('.film-detail');
+  const title = device.querySelector('[data-phone-status]');
+  const action = device.querySelector('[data-action-name]');
+  const play = device.querySelector('[data-play]');
+  const expand = device.querySelector('[data-expand]');
+  const progress = device.querySelector('progress');
+  const cinema = document.querySelector('#feature-cinema');
+  const full = cinema.querySelector('video');
+  const standby = device.querySelector('.film-standby');
+  const camera = parsePose(story);
+  const rhyme = story.querySelector('#session-rhyme');
+  const cuts = rhyme.querySelectorAll('[data-cut]');
+  rhyme.querySelector('.rhyme-cuts').hidden = false;
+  rhyme.querySelector('[data-cut-hint]').hidden = false;
+  let chapter, activeVideo, paint;
+  let visible = false, pinned = false, scheduled = false;
+  let lastStep = -1;
+  let revealed = false;
+
+  const buttonState = () => {
+    const ended = activeVideo?.ended;
+    const playing = activeVideo && !activeVideo.paused;
+    play.textContent = ended ? '↻' : playing ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', ended ? 'Replay clip' : playing ? 'Pause clip' : 'Play clip');
   };
 
-  const imageFor = (chapter) => {
-    if (!images.has(chapter)) images.set(chapter, viewer.createTexture(chapter.dataset.screenImage));
-    return images.get(chapter);
-  };
+  function playback() {
+    if (!activeVideo) return;
+    if (!visible || document.hidden || cinema.open || pinned) activeVideo.pause();
+    else if (activeVideo.paused && !activeVideo.ended) {
+      const video = activeVideo;
+      video.play().catch(error => {
+        if (activeVideo !== video || error.name === 'AbortError') return;
+        pinned = true;
+        buttonState();
+      });
+    }
+  }
 
-  const videoFor = (chapter) => {
-    if (videos.has(chapter)) return videos.get(chapter);
-    const video = makeVideo(chapter.dataset.screenVideo);
-    video.addEventListener('loadedmetadata', requestUpdate, { once: true });
-    video.addEventListener('loadeddata', () => drawFrame(video));
-    video.addEventListener('seeked', () => {
-      if (video !== activeVideo || !onScreen || document.hidden) return;
-      drawFrame(video);
-      const nextTime = pendingSeek;
-      pendingSeek = null;
-      if (nextTime !== null && needsScreenSeek(video, nextTime)) video.currentTime = nextTime;
-    });
+  function showPoster() {
+    const poster = chapter.dataset.screenVideo.replace('.mp4', '.webp');
+    const image = new Image();
+    image.alt = '';
+    image.src = poster;
+    standby.replaceChildren(image);
+    device.dataset.filmState = 'still';
+    play.hidden = true;
+    expand.textContent = 'Watch clip';
+  }
+
+  function removeVideo() {
+    const old = activeVideo;
+    activeVideo = null;
+    if (!old) return;
+    old.pause();
+    old.removeAttribute('src');
+    old.load();
+    old.remove();
+  }
+
+  function loadClip() {
+    removeVideo();
+    lastStep = -1;
+    const video = document.createElement('video');
+    activeVideo = video;
+    video.muted = true;
+    video.playsInline = true;
+    video.tabIndex = -1;
+    video.disablePictureInPicture = true;
+    video.preload = 'auto';
+    video.src = screenPlanForChapter(chapter.dataset).source;
+    detail.replaceChildren(video);
+
+    let scheduledFrame = false;
+    let revealing = false;
+    function draw() {
+      if (!shouldCommitVideoFrame(video, activeVideo) || video.readyState < 2 || !visible || document.hidden) return;
+      paint(video);
+      const frame = detailForTime(chapter.dataset.productProof, video.currentTime);
+      if (lastStep !== frame.start) {
+        lastStep = frame.start;
+        action.textContent = frame.label;
+        if (chapter === rhyme) {
+          for (const cut of cuts) {
+            cut.setAttribute('aria-pressed', String(detailForTime('rhyme', Number(cut.dataset.cut)).start === frame.start));
+          }
+        }
+        video.style.setProperty('--zoom', frame.zoom+'%');
+        video.style.transform = 'translate(-'+frame.x+'%,-'+frame.y+'%)';
+      }
+      progress.value = video.currentTime / video.duration || 0;
+      if (viewer.dataset.screenFrame !== video.currentSrc) viewer.dataset.screenFrame = video.currentSrc;
+      if (!revealed) {
+        revealing = true;
+        revealed = true;
+        viewer.dismissPoster();
+        requestAnimationFrame(() => requestAnimationFrame(reveal));
+      } else if (!revealing && play.hidden) reveal();
+      if (scheduledFrame || video.paused) return;
+      scheduledFrame = true;
+      const next = () => { scheduledFrame = false; draw(); };
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(next);
+      else requestAnimationFrame(next);
+    }
+    function reveal() {
+      if (activeVideo !== video) return;
+      revealing = false;
+      device.dataset.filmState = 'ready';
+      play.hidden = false;
+      expand.textContent = 'Enlarge';
+      buttonState();
+    }
+    video.addEventListener('loadeddata', draw);
+    video.addEventListener('playing', draw);
+    video.addEventListener('seeked', draw);
+    video.addEventListener('pause', draw);
+    for (const event of ['play','pause','ended']) video.addEventListener(event, buttonState);
     video.addEventListener('error', () => {
-      viewer.dataset.screenError = video.error?.message || 'screen video failed';
+      if (activeVideo !== video) return;
+      viewer.dataset.screenError = 'Recording unavailable';
+      removeVideo();
+      showPoster();
     });
-    video.load();
-    videos.set(chapter, video);
-    return video;
-  };
+    playback();
+  }
 
-  const update = () => {
-    frameRequested = false;
-    if (!onScreen || document.hidden) return;
-    viewer.dataset.updateCount = String(Number(viewer.dataset.updateCount || 0) + 1);
-    const candidates = chapters.map((chapter) => {
-      const bounds = chapter.getBoundingClientRect();
-      return { chapter, top: bounds.top, bottom: bounds.bottom };
-    });
-    const chapter = selectActiveChapter(candidates, window.innerHeight);
-    if (!chapter) return;
-
-    const progress = progressAcrossBounds(candidates.find(item => item.chapter === chapter), window.innerHeight);
-    const physicalProgress = story
-      ? progressAcrossBounds(story.getBoundingClientRect(), window.innerHeight)
-      : progress;
-    const motionProgress = smoothMotionProgress(physicalProgress);
-    const motionSource = story || chapter;
-    viewer.dataset.screenProgress = progress.toFixed(3);
-    viewer.dataset.motionProgress = physicalProgress.toFixed(3);
-    viewer.cameraOrbit = cameraOrbitForProgress(parsePose(motionSource), motionProgress);
-    viewer.orientation = modelOrientationForProgress(parseOrientation(motionSource), motionProgress);
-    viewer.fieldOfView = `${(25 - motionProgress * 2).toFixed(2)}deg`;
-    viewer.dataset.modelOrientation = viewer.orientation;
-
-    const chapterChanged = activeChapter !== chapter;
-    if (chapterChanged) {
-      activeChapter = chapter;
-      pendingSeek = null;
-      story?.querySelectorAll('[data-phone-chapter]').forEach((item) => {
-        item.classList.toggle('is-active', item === chapter);
-      });
-      const status = story?.querySelector('[data-phone-status]');
-      if (status) status.textContent = chapter.dataset.phoneStatus || '';
-    }
-
-    const screenPlan = screenPlanForChapter(chapter.dataset);
-    if (screenPlan?.kind === 'image') {
-      if (!chapterChanged) return;
-      activeVideo = null;
-      imageFor(chapter).then((texture) => {
-        if (activeChapter !== chapter) return;
-        setScreenTexture(texture);
-        viewer.dataset.screenFrame = screenPlan.source;
-        if (viewer.getAttribute('reveal') === 'manual') viewer.dismissPoster();
-      }).catch(error => {
-        images.delete(chapter);
-        if (activeChapter !== chapter) return;
-        viewer.dataset.screenError = error.message;
-        viewer.showPoster();
-      });
-    } else if (screenPlan?.kind === 'video') {
-      const video = videoFor(chapter);
-      if (chapterChanged) setScreenTexture(canvasTexture);
-      activeVideo = video;
-      viewer.dataset.screenRequested = video.src;
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        const targetTime = Math.max(0, Math.min(video.duration - 0.04, video.duration * progress));
-        viewer.dataset.screenTarget = targetTime.toFixed(2);
-        if (video.seeking) pendingSeek = targetTime;
-        else if (needsScreenSeek(video, targetTime)) video.currentTime = targetTime;
-        else if (chapterChanged && !video.seeking) drawFrame(video);
+  function update() {
+    scheduled = false;
+    if (cinema.open) return;
+    const next = selectActiveChapter(chapters.map(item => {
+      const {top, bottom} = item.getBoundingClientRect();
+      return {chapter:item, top, bottom};
+    }), window.innerHeight, coveredTop(device));
+    if (chapter !== next) {
+      chapter = next;
+      removeVideo();
+      pinned = false;
+      highlightCue(story, chapter);
+      chapters.forEach(item => item.classList.toggle('is-active', item === chapter));
+      title.textContent = chapter.dataset.phoneStatus;
+      action.textContent = details[chapter.dataset.productProof][0][1];
+      progress.value = 0;
+      if (document.documentElement.dataset.phoneStage === 'poster') showPoster();
+      else {
+        if (!revealed || device.dataset.filmState === 'still') device.dataset.filmState = 'loading';
+        play.hidden = true;
+        expand.textContent = 'Watch clip';
       }
     }
-  };
-
-  const requestUpdate = () => {
-    if (!onScreen || document.hidden || frameRequested) return;
-    frameRequested = true;
-    window.requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate, { passive: true });
-  viewer.closest('.cadence-live-device')?.addEventListener('cadence-phone-ready', requestUpdate);
+    if (!visible || !paint) return;
+    const progressAlongStory = progressAcrossBounds(story.getBoundingClientRect(), innerHeight);
+    const orbit = cameraOrbitForProgress(camera, smoothMotionProgress(progressAlongStory));
+    if (viewer.cameraOrbit !== orbit) viewer.cameraOrbit = orbit;
+    if (!activeVideo && device.dataset.filmState !== 'still') loadClip();
+  }
+  function refresh() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(update);
+  }
+  device.querySelector('.film-desk').hidden = false;
+  play.addEventListener('click', () => {
+    if (!activeVideo) return;
+    pinned = !activeVideo.paused;
+    if (activeVideo.ended) activeVideo.currentTime = 0;
+    playback();
+  });
+  function showClip(source, time) {
+    cinema.querySelector('strong').textContent = source.dataset.phoneStatus;
+    full.src = source.dataset.screenVideo;
+    full.currentTime = time;
+    cinema.showModal();
+    playback();
+    full.play().catch(() => full.focus());
+  }
+  expand.addEventListener('click', () => showClip(chapter, activeVideo && !activeVideo.ended ? activeVideo.currentTime : 0));
+  for (const cut of cuts) {
+    cut.addEventListener('click', () => {
+      const time = Number(cut.dataset.cut);
+      if (chapter !== rhyme || !activeVideo || !activeVideo.readyState) {
+        showClip(rhyme, time);
+        return;
+      }
+      pinned = true;
+      activeVideo.pause();
+      activeVideo.currentTime = time;
+    });
+  }
+  cinema.addEventListener('close', () => {
+    if (full.paused && full.src === activeVideo?.src) pinned = true;
+    full.pause();
+    if (activeVideo && activeVideo.src === full.src && full.readyState >= 1) {
+      activeVideo.currentTime = full.currentTime;
+      if (full.ended) pinned = true;
+    }
+    full.removeAttribute('src');
+    full.load();
+    refresh();
+    playback();
+  });
   const observer = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    requestUpdate();
-  });
-  observer.observe(story || viewer);
-  document.addEventListener('visibilitychange', requestUpdate);
-  viewer.dataset.controllerReady = 'true';
+    visible = entry.intersectionRatio >= .35;
+    update();
+    playback();
+  }, {threshold: .35});
+  observer.observe(device);
+  document.addEventListener('visibilitychange', playback);
+  window.addEventListener('scroll', refresh, {passive:true});
+  window.addEventListener('resize', refresh);
+  update();
+  return draw => {
+    paint = draw;
+    if (!paint) showPoster();
+    else update();
+  };
 }
 
-function posterSourceForChapter(chapter) {
-  if (chapter.dataset.screenImage) return chapter.dataset.screenImage;
-  return chapter.dataset.screenVideo?.replace(/\.mp4(?:\?.*)?$/, '.webp') || '';
-}
-
-function startPosterStory() {
-  document.querySelectorAll('[data-phone-story]').forEach((story) => {
-    const chapters = [...story.querySelectorAll('[data-phone-chapter]')];
-    const device = story.querySelector('.cadence-live-device');
-    const primaryPoster = device?.querySelector('.cadence-phone-model--primary > img[slot="poster"]');
-    let frameRequested = false;
-
-    const update = () => {
-      frameRequested = false;
-      const chapter = selectActiveChapter(chapters.map((item) => {
-        const bounds = item.getBoundingClientRect();
-        return { chapter: item, top: bounds.top, bottom: bounds.bottom };
-      }), window.innerHeight);
-      if (!chapter) return;
-      chapters.forEach((item) => item.classList.toggle('is-active', item === chapter));
-      const status = device?.querySelector('[data-phone-status]');
-      if (status) status.textContent = chapter.dataset.phoneStatus || '';
-      const source = posterSourceForChapter(chapter);
-      if (primaryPoster && source && primaryPoster.getAttribute('src') !== source) {
-        primaryPoster.setAttribute('src', source);
-      }
-    };
-    const requestUpdate = () => {
-      if (frameRequested) return;
-      frameRequested = true;
-      window.requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate, { passive: true });
-    requestUpdate();
-  });
-}
-
-async function startPhoneStages() {
+function startPhoneStages() {
   const viewers = [...document.querySelectorAll('model-viewer[data-live-phone]')];
   if (!viewers.length) return;
   const mode = visitorMode();
   document.documentElement.dataset.phoneStage = mode;
-  if (mode !== 'live') {
-    startPosterStory();
-    return;
-  }
+  const story = document.querySelector('[data-phone-story]');
+  const connect = story && startStory(story, story.querySelector('[data-live-phone]'));
+  if (mode !== 'live') return;
 
-  await new Promise((resolve) => {
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      resolve();
-    }, { rootMargin: '400px' });
-    viewers.forEach((viewer) => observer.observe(viewer));
-  });
-
-  await import('../assets/vendor/model-viewer.min.js');
-  await customElements.whenDefined('model-viewer');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const viewer = entry.target;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target:viewer, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
       observer.unobserve(viewer);
-      initialiseViewer(viewer).catch((error) => {
-        viewer.dataset.failed = 'true';
-        viewer.dataset.screenError = error instanceof Error ? error.message : 'Cadence phone failed';
-        if (viewers.every((item) => item.dataset.failed === 'true')) {
+      import('../assets/vendor/model-viewer.min.js')
+        .then(() => initialiseViewer(viewer))
+        .then(paint => {
+          viewer.dataset.controllerReady = 'true';
+          if (connect) connect(paint);
+          else {
+            const parent = viewer.closest('[data-phone-chapter]');
+            const camera = parsePose(parent);
+            viewer.orientation = modelOrientationForProgress(parseOrientation(parent), 1);
+            const orbit = () => {
+              viewer.cameraOrbit = cameraOrbitForProgress(camera, smoothMotionProgress(progressAcrossBounds(parent.getBoundingClientRect(), innerHeight)));
+            };
+            window.addEventListener('scroll', orbit, {passive:true});
+            orbit();
+          }
+        })
+        .catch(error => {
+          viewer.dataset.screenError = error.message;
           document.documentElement.dataset.phoneStage = 'poster';
-        }
-      });
-    });
-  }, { rootMargin: '400px' });
+          connect?.(null);
+        });
+    }
+  }, {rootMargin:'400px'});
   viewers.forEach((viewer) => observer.observe(viewer));
 }
 
-if (typeof document !== 'undefined') startPhoneStages();
+if (typeof document !== 'undefined') {
+  // The vendor reads this configuration as the custom element is defined.
+  window.ModelViewerElement ??= {};
+  window.ModelViewerElement.dracoDecoderLocation = new URL('../assets/vendor/three/draco/', import.meta.url).href;
+  startPhoneStages();
+  const skip = document.querySelector('[data-export-start]');
+  if (skip) {
+    const film = skip.closest('figure').querySelector('video');
+    skip.hidden = false;
+    skip.addEventListener('click', () => {
+      film.currentTime = 66;
+      film.scrollIntoView({block:'nearest'});
+      film.play().catch(() => film.focus({preventScroll:true}));
+    });
+  }
+}

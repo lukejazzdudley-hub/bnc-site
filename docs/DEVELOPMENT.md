@@ -9,8 +9,8 @@
 
 No frontend package install is required. Editorial source changes must be
 regenerated with `node scripts/build_search_pages.mjs` followed by
-`node scripts/build_resource_hub.mjs` and finally
-`node scripts/build_international_pages.mjs`; commit generated HTML and sitemap too.
+`node scripts/build_resource_hub.mjs`,
+`node scripts/build_international_pages.mjs` and `node scripts/build_growth_pages.mjs`. Keep generated pages with their sources.
 
 Resource content lives in `content/resources/guides/` and
 `content/resources/comparisons/`. Keep source checks truthful and update their
@@ -24,6 +24,36 @@ testing from a vendor-documentation comparison or invent ratings and authors.
 3. Run the validation block in `README.md`.
 4. Exercise affected pages at 320, 375, 390, 430, 768, 1024 and 1440 pixels.
 5. Stage only named files and inspect the staged diff.
+
+## Storefront checks
+
+For an offer change, compare the current public listing and its version with the platform-specific copy. The Apple copy uses App Store 1.0.1. Check each regional name against Apple’s catalogue for ID 6778554520. Keep Google Play plan language tied to its own listing. Check the limits on the linked Songcraft and Song Cage plan pages and the Rhymer’s Block Pro inclusions before updating review dates.
+
+The Android local writing update is described without a rollout date. The offer comes from the product owner and applies to builds with that update. Verify a publicly available Google Play build on an unsubscribed device before treating the offer as live. Save four separate lyric drafts, close the app, reopen and edit the fourth offline. Check the listing and actual plan terms for the absence of a note cap. Keep recording, arrangement, export and sync separate. A free download alone cannot verify those features.
+
+After rebuilding, run `node --test tests/download_intent.test.mjs tests/android_discovery.test.mjs tests/app_shortlist_model.test.mjs` and `node scripts/verify_app_shortlist.cjs` with the loopback settings below. Check the store links on mobile and desktop. On the songwriting and rap pages, verify that each ten-second recording waits for play and can be paused and scrubbed without scripts. The two rhyme lessons should lead with the lesson and offer the stores after the exercise. No migration or external setup is required.
+
+## Artist session checks
+
+Run the generators in the README and the existing studio builder. Then run the README tests and these checks from the repository root.
+
+```sh
+python3 scripts/audit_crawl.py
+deno test supabase/functions/*/*.test.ts
+deno check supabase/functions/*/index.ts
+node scripts/verify_artist_sessions.cjs
+node scripts/verify_phone_scroll.cjs
+```
+
+The browser checks need Chrome, Playwright and the local server. Set `BNC_PREVIEW_URL` to its loopback origin and `BNC_PLAYWRIGHT_PATH` if Playwright is installed outside the repository. The artist check covers seven widths, chapter jumps, timed beat walkthrough navigation, both Romance dictionaries and preview consent. The phone check stalls the model download, blocks third-party network requests, checks the four clips and rhyme cues, and exercises pause, enlarge, export and lightweight fallbacks. The recordings predate the current app UI. Check menu names against the current guide and review screen contents before replacing a clip. The native player remains available without JavaScript on the two longer films. Unit tests inject email responses. No signup or provider access is needed.
+
+Keep a separate review for the product, price and comparison copy, the two dictionaries, and the language sessions. Check the referenced app versions, links, natural phrasing and pronunciation. Check the Android writing offer separately from audio and cloud features. Update `content/published-page-updates.json` after actual publication only.
+
+### Optional email activation
+
+The release template defaults to `data-enabled="false"` in `content/resources/studio.mjs`. Only loopback or other non-production previews show the simulated form. They save and send nothing. After separate approval, verify the Brevo sender, confirmation template, list, suppression rules, privacy text and unsubscribe link. Configure the function environment with `LETTERS_BREVO_KEY`, `LETTERS_LIST_ID`, `LETTERS_TEMPLATE_ID` and a unique random `LETTERS_RATE_SALT` of at least 32 characters. Never put values in the repository.
+
+Confirm the existing rate-limit RPC and trusted proxy address are available. Check confirmation, duplicate, unsubscribe and provider failure paths using an authorised test address before opening signup. Enable the template only once the function and list are ready. Regenerate the hub. A 202 response acknowledges a request. Only a confirmed contact counts towards list growth.
 
 ## Cadence product media
 
@@ -216,10 +246,9 @@ Do not send private preview URLs, queries, analytics or every unchanged page.
 A 200 means received, 202 means pending validation; neither proves indexing.
 Google discovery continues through the existing sitemap and internal links.
 
-The planned cloud/multiple-device pricing model was confirmed as UPCOMING on
-5 November 2026. Keep present three-note/Pro limits until release verification;
-do not publish future free creation as today's offer. Product FAQ data is in
-content/regions.mjs; visible FAQ and schema must agree.
+Follow the [storefront checks](#storefront-checks) for each platform release.
+Product FAQ data comes from `content/regions.mjs` and `content/local-writing.mjs`.
+Visible answers and structured data must agree.
 
 
 ### Query-led refinements, 6 November 2026

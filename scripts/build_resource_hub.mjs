@@ -1,3 +1,5 @@
+import {storeIcon} from './store-icons.mjs';
+import {freeStudio, letters} from '../content/resources/studio.mjs';
 import { pageOpenings } from '../content/resources/page-openings.mjs';
 import {workflowRoutes} from '../content/resources/workflow-routes.mjs';
 import {renderShortlist} from '../content/resources/comparisons/shortlist.mjs';
@@ -261,8 +263,8 @@ function itemListSchema(articles) {
 
 export function renderHub(articles) {
   validateArticles(articles);
-  const title = 'Songwriting resources: practical guides and comparisons | Cadence';
-  const description = 'Practical guides for writing lyrics, finding rhymes, organising voice memos, choosing songwriting tools and finishing a song demo.';
+  const title = 'Free songwriting tools, beat walkthrough and guides | Cadence';
+  const description = 'Learn to loop your own beat, record a take and find rhymes in English, French or Spanish. Try a lyric exercise or compare songwriting apps.';
   const canonical = `${DOMAIN}/cadence/resources/`;
   const schema = [
     {
@@ -312,6 +314,9 @@ export function renderHub(articles) {
 <html lang="en">
 <head>
   ${renderHead({ title, description, canonical, schema, ogType: 'website' })}
+  <link rel="stylesheet" href="/cadence/resources/studio.css">
+  <script type="module" src="/cadence/resources/beat-chapters.mjs"></script>
+  <script type="module" src="/cadence/resources/letters.mjs"></script>
   <script type="module" src="/cadence/resources/filters.mjs"></script>
 </head>
 <body class="resource-page resource-hub">
@@ -320,9 +325,9 @@ export function renderHub(articles) {
     <section class="resource-hero resource-shell" aria-labelledby="resource-title">
       <div class="resource-hero__copy">
         <p class="resource-breadcrumb"><a href="/cadence/">Cadence</a><span aria-hidden="true">/</span>Resources</p>
-        <h1 id="resource-title">Start anywhere.<br>Make it a song.</h1>
-        <p>Practical guides for the messy middle of songwriting—from choosing a workspace and shaping a rhyme to turning a voice memo into a demo.</p>
-        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
+        <h1 id="resource-title">Free songwriting tools<br>and guides.</h1>
+        <p>Start anywhere. Loop a beat you already have, find the right rhyme or turn a voice memo into a demo. No signup required.</p>
+        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="#free-studio">Watch the beat walkthrough</a><a href="#artist-letters">Get writing exercises</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
       </div>
       <figure class="resource-hero__evidence">
         <picture>
@@ -337,6 +342,7 @@ export function renderHub(articles) {
       <nav class="resource-existing__list" aria-label="Songwriting workflows">${workflowRoutes.map(item=>`<a href="${escapeHtml(item.href)}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.description)}</span></a>`).join('')}</nav>
     </section>
 
+    ${freeStudio}
     <div class="resource-filter-wrap">
       <nav class="resource-shell resource-filter-bar" aria-label="Filter resources by topic">${filters}</nav>
       <p class="resource-shell resource-filter-status" data-resource-status aria-live="polite">Showing all ${articles.length} new resources.</p>
@@ -352,6 +358,7 @@ export function renderHub(articles) {
       <div class="resource-existing__list">${EXISTING_RESOURCES.map((resource) => `<a href="${resource.href}"><strong>${escapeHtml(resource.title)}</strong><span>${escapeHtml(resource.description)}</span></a>`).join('')}</div>
     </section>
 
+    ${letters}
     <aside class="resource-shell resource-product" aria-label="Continue in Cadence">
       <div><p>From page to playback</p><h2>Keep the lyric, beat and take in one place.</h2></div>
       <a href="/cadence/">See the Cadence workspace</a>
@@ -393,8 +400,15 @@ export function renderFieldNote(guide) {
   const image = renders[guide.image];
   return `<aside id="workflow-in-practice" class="field-note" aria-label="${escapeHtml(guide.title)}">
     <figure><img src="${image.src}" alt="${escapeHtml(image.alt)}" width="900" height="1650" loading="lazy"><figcaption>Cadence workflow illustration. Interface may vary by version.</figcaption></figure>
-    <div><h2>${escapeHtml(guide.title)}</h2><ol class="workflow-route">${guide.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><p>${escapeHtml(guide.takeaway)}</p><a href="${guide.href}">${escapeHtml(guide.action)}</a></div>
+    <div><h2>${escapeHtml(guide.title)}</h2><ol class="workflow-route">${guide.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><p>${escapeHtml(guide.takeaway)}</p><a href="${guide.href}">${escapeHtml(guide.action)}</a>${downloadActions(guide.stores)}</div>
   </aside>`;
+}
+
+function downloadActions(stores) {
+  if (!stores) return '';
+  const apple = `<a href="https://apps.apple.com/app/id6778554520">${storeIcon('apple')}Free on the App Store</a>`;
+  const google = `<a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">${storeIcon('google')}${stores === 'google' ? 'Get Cadence on Google Play' : 'Google Play'}</a>`;
+  return `<div class="guide-downloads">${stores === 'google' ? google : stores === 'both' ? apple + google : apple}</div>`;
 }
 
 export function renderArticle(article, allArticles = []) {
@@ -429,6 +443,9 @@ export function renderArticle(article, allArticles = []) {
       ],
     },
   ];
+  if (['best-songwriting-apps-for-android', 'best-songwriting-app-ios-android', 'choosing-a-songwriting-app'].includes(article.slug)) {
+    schema[0].mentions = [{'@id': DOMAIN + '/cadence/#app'}];
+  }
   const contents = article.sections.map((section, index) => `${guide && index === 2 ? '<li><a href="#workflow-in-practice">The workflow in practice</a></li>' : ''}<li><a href="#${section.id}">${escapeHtml(section.heading)}</a></li>`).join('');
   const related = allArticles.filter(candidate => candidate.slug !== article.slug && candidate.category === article.category).slice(0, 2);
   const sections = article.sections.map((section, index) => `${index === 2 ? renderFieldNote(guide) : ''}<section id="${section.id}" class="article-section" aria-labelledby="${section.id}-heading">
@@ -450,7 +467,7 @@ export function renderArticle(article, allArticles = []) {
         <p class="resource-breadcrumb"><a href="/cadence/">Cadence</a><span aria-hidden="true">/</span><a href="/cadence/resources/">Resources</a><span aria-hidden="true">/</span>${escapeHtml(article.category)}</p>
         <h1>${escapeHtml(article.title)}</h1>
         <p>${escapeHtml(article.intro)}</p>
-        <div class="resource-actions"><a href="#${opening?.action[0] ?? article.sections[0].id}">${escapeHtml(opening?.action[1] ?? 'Read the guide')}</a>${article.slug === 'writing-rap-lyrics-over-a-beat' ? '<a href="#beat-to-demo-worksheet">Use the free worksheet</a>' : ''}${article.slug==='choosing-a-songwriting-app'?'<a href="#app-shortlist">Find your shortlist</a><a href="#compare-apps">Compare the 13 apps</a><a href="#free-songwriting-apps">Free apps &amp; plan limits</a>':''}<span>${readingMinutes(article)} min read</span></div>
+        <div class="resource-actions"><a href="#${opening?.action[0] ?? article.sections[0].id}">${escapeHtml(opening?.action[1] ?? 'Read the guide')}</a>${article.slug === 'writing-rap-lyrics-over-a-beat' ? '<a href="#beat-to-demo-worksheet">Use the free worksheet</a>' : ''}${article.slug==='choosing-a-songwriting-app'?'<a href="#app-shortlist">Filter by device</a>':''}${opening?.stores ? '' : `<span>${readingMinutes(article)} min read</span>`}</div>${downloadActions(opening?.stores)}
       </div>
       ${opening ? `<section class="guide-opening${article.category === 'Improve your writing' ? ' guide-opening--lesson' : ''}" aria-labelledby="opening-title"><h2 id="opening-title">${escapeHtml(opening.title)}</h2>${opening.html}</section>` : `<figure>
         <img src="${image.src}" alt="${escapeHtml(image.alt)}" width="900" height="1650">

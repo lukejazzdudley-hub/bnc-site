@@ -1,5 +1,25 @@
 # Architecture
 
+## Writing exercises and recordings
+
+The international generator renders language examples from `content/artist-sessions.mjs` and storefront activities from `content/regional-sessions.mjs`. Local pages carry the writing exercise. English pack guides provide pronunciation and setup context. Both are usable without scripting. No new search URLs or private dictionary data are needed.
+
+The resource hub preserves the free-studio anchor. Its captioned After the Last Bus recording and transcript replace the practice loop. Four optional chapter buttons in `cadence/resources/beat-chapters.mjs` use the boundaries in the VTT. Playback uses native media controls and requires no upload.
+
+The product tour uses one scroll-driven camera and one active recording. The same local MP4 supplies the magnified control detail and the handset material. Decoded frames update the texture independently of scroll speed. The model has no flat image poster. An empty handset outline stays in place until a decoded frame has been bound. Manual playback works in the dialog even if the model fails. The clips in `assets/cadence/screens/` are earlier development recordings. The separate Springtime Showers film demonstrates export. No recorded Listen interaction is claimed.
+
+The [optional email design](decisions/0008-optional-writing-emails.md) separates opt-in from the tools and existing search counters.
+
+## Store links and demonstrations
+
+`content/local-writing.mjs` supplies the Android answer, pricing summary and guide anchor. Search and international builders render the same Android answer in HTML and FAQ markup. The product, Android guide and comparisons use the same application identifier. The official store names and URLs are ordinary visible links. Each translated plan paragraph is authored in its own language.
+
+The shortlist serialises each offer’s optional `freeTasks` by device. With Android and free selected, Cadence matches lyric writing and the unfiltered task view. The free filter makes no claim for recording or production on Android. Task and device filters leave the full comparison available without JavaScript.
+
+The static comparison openings and two writing exercises specify which store links to show. The resource generator renders them as ordinary anchors. Localised comparisons use country-specific Apple slugs and Google Play storefronts, with the app name pointing to the plan section so either platform is reachable. The existing optional counter recognises Cadence by the public store IDs. No new tracking, storage, redirect service or client dependency is involved.
+
+Two search pages reuse the silent recordings from the product tour with native controls, a poster, an earlier-build label and a written equivalent. The videos request no preload and need no script to play. Short navigation labels are independent of the page titles so changes to the search snippets can be reviewed separately.
+
 ## Resource publishing
 
 The buyer guide adds a static seven-option shortlist from
@@ -40,7 +60,7 @@ on interaction; no-JavaScript and failed-worker readers retain the same examples
 
 The public product page remains a static deployment while presenting browser-rendered Blender scenes. The middle workflow and feedback handset use independently addressed Draco-compressed GLBs through a pinned local `@google/model-viewer` bundle. The source-locked V3 Library and Themes families use separately authored desktop/mobile GLBs, cameras and animation through a pinned local Three.js runtime. No production scene depends on a runtime CDN.
 
-`cadence/phone-stage.js` binds verified Cadence captures to the workflow handset, chooses the chapter nearest the viewport centre, seeks the active recording and interpolates the camera orbit. `cadence/v3-scenes.js` drives each authored V3 clip from one reversible scroll value, preserves the exported camera and disposes its renderer off-screen so only one V3 WebGL scene is normally resident. `cadence/media-policy.js` continues to coordinate non-3D media. Reduced-motion, data-saving and unavailable-WebGL modes retain verified posters, so product meaning survives renderer or media failure.
+`cadence/phone-stage.js` binds verified Cadence captures to the workflow handset, chooses the chapter nearest the viewport centre, plays the visible recording and interpolates the camera orbit. `cadence/v3-scenes.js` drives each authored V3 clip from one reversible scroll value, preserves the exported camera and disposes its renderer off-screen so only one V3 WebGL scene is normally resident. `cadence/media-policy.js` continues to coordinate non-3D media. Reduced-motion, data-saving and unavailable-WebGL modes retain verified posters, so product meaning survives renderer or media failure.
 
 ## Feedback flow
 

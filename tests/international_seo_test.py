@@ -29,7 +29,7 @@ class InternationalSEO(unittest.TestCase):
         for code, language in MARKETS.items():
             html = (ROOT / f'cadence/regions/{code}/index.html').read_text()
             self.assertIn(f'<html lang="{language}">', html)
-            self.assertIn(f'https://apps.apple.com/{code}/app/cadence-lyrics-rhymes/id6778554520', html)
+            self.assertIn(f'https://apps.apple.com/{code}/app/cadence-songwriting-studio/id6778554520', html)
             self.assertIn(f'&amp;hl=en&amp;gl={code.upper()}', html)
             self.assertIn(f'/cadence/regions/{code}/', hub)
             self.assertEqual(len(re.findall(r'<h1(?:\s[^>]*)?>', html)), 1)

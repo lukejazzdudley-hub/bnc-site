@@ -50,6 +50,15 @@ test('the chapter nearest the viewport centre controls the persistent phone', ()
   ], 800), arrange);
 });
 
+test('on a phone the visible chapter below the sticky viewer controls the cue strip', () => {
+  const chapters = [
+    { chapter: 'capture', top: -90, bottom: 342 },
+    { chapter: 'write', top: 342, bottom: 800 },
+  ];
+  assert.equal(selectActiveChapter(chapters, 667), 'capture');
+  assert.equal(selectActiveChapter(chapters, 667, 342), 'write');
+});
+
 test('camera motion interpolates and clamps to the authored chapter pose', () => {
   const pose = {
     from: { theta: -18, phi: 78, radius: 108 },
@@ -111,9 +120,8 @@ test('late media events cannot overwrite the active chapter screen', () => {
   assert.equal(shouldCommitVideoFrame(library, null), false);
 });
 
-test('rapid scroll keeps the newest seek pending until the decoder finishes', async () => {
-  const { needsScreenSeek } = await import('../cadence/phone-stage.js');
-  assert.equal(needsScreenSeek({ seeking: true, currentTime: 1 }, 2), false);
-  assert.equal(needsScreenSeek({ seeking: false, currentTime: 1 }, 2), true);
-  assert.equal(needsScreenSeek({ seeking: false, currentTime: 2.01 }, 2), false);
+test('rhyme close-ups follow the clip and reset when replayed', async () => {
+  const {detailForTime} = await import('../cadence/phone-stage.js');
+  const titles = [0, 2.8, 6, 9.6, 0].map(time => detailForTime('rhyme', time).label);
+  assert.deepEqual(titles, ['Perfect', 'Slant', 'Multi-syllable', 'Multi-word', 'Perfect']);
 });

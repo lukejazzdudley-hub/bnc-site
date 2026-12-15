@@ -1,5 +1,21 @@
 # Changelog
 
+## Cadence writing and recording
+
+- Find apps that let you keep unlimited lyrics on Android. Try the fourth-draft offline check and open Cadence directly in Google Play from the Android comparison.
+- Check which features are free on each device in the local writing guides, including translated versions.
+
+- See how many songs you can keep for free, check what membership covers and open the right app store from the comparison.
+- Watch a short memo or rhyme demonstration on demand. Try a line from the sample song to hear how vowels and consonants repeat.
+- Find local download links in the Spanish, French and Brazilian Portuguese comparisons and follow listening exercises in six regional guides.
+
+- Jump to any step in a recorded session, from importing your own beat and looping the hook to saving a take.
+- Try a writing exercise in each of the 20 downloadable rhyme pack languages. Explore free references and activities for six regions.
+- Compare vocal entrances, follow an English and Spanish verse through a session and check what you can finish for free on your device.
+- Watch four Cadence screen recordings with close-ups, pause on a rhyme result or enlarge the clip. Reduced-motion and data-saving modes wait for you to press play. A separate recording shows how to export stems.
+
+## Earlier changes
+
 - Explore a rotating wine label, an architectural lighting installation and a cut-paper movement study. Each opens from a still preview on the studio website.
 
 - Choose a clinic visit and day, plan a meal with a running total, or combine electrical jobs into one estimate. Project previews stay still on hover.

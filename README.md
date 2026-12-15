@@ -5,6 +5,12 @@ The public website for **Brand Name Changes Ltd** and **Cadence**. The frontend 
 See [global search and regional rollout](docs/seo/GLOBAL-SEARCH.md),
 [architecture](docs/ARCHITECTURE.md) and [development](docs/DEVELOPMENT.md).
 
+## Cadence artist sessions
+
+Preview the [interactive feature recordings](cadence/index.html#session-rhyme), [beat walkthrough](cadence/resources/index.html#free-studio), [comparison exercise](cadence/resources/best-songwriting-app-ios-android/index.html#bilingual-test) and [language directory](cadence/languages/index.html) through the local server below. The optional email flow is disabled for public use. See [artist session checks](docs/DEVELOPMENT.md#artist-session-checks).
+
+The [Android guide](cadence/songwriting-app-android/index.html#free-local-writing) and [iPhone and iPad guide](cadence/songwriting-app/index.html) explain free local writing. The [buyer guide](cadence/resources/choosing-a-songwriting-app/index.html) compares song limits and filters by device, task and access. Android users with a note limit can check Google Play for the local writing update. See [the storefront checks](docs/DEVELOPMENT.md#storefront-checks) before publishing.
+
 ## What is here
 
 The [organic-search guide](docs/SEARCH-GROWTH.md) covers the five Cadence search
@@ -77,10 +83,12 @@ python3 -m unittest discover -s tests -p '*test*.py' -v
 node --test tests/*.test.mjs
 deno test supabase/functions/cadence-beta-feedback/handler.test.ts \
   supabase/functions/cadence-beta-feedback/store.test.ts \
-  supabase/functions/cadence-search-events/handler.test.ts
+  supabase/functions/cadence-search-events/handler.test.ts \
+  supabase/functions/cadence-letters/handler.test.ts
 deno check cadence/feedback/feedback.js \
   cadence/media-policy.js \
-  supabase/functions/cadence-beta-feedback/index.ts
+  supabase/functions/cadence-beta-feedback/index.ts \
+  supabase/functions/cadence-letters/index.ts
 ```
 
 ## Deploy
@@ -205,7 +213,7 @@ GitHub Pages publishes the default branch and uses the checked-in `CNAME`. Befor
 
 ### Search content
 
-The search architecture groups related queries around useful workflows, with type-beat and Android entry pages, product introductions for all 20 downloadable packs, English pack-specific writing guides and regional download guidance. See `docs/seo/ALL-LANGUAGE-COVERAGE.md` for the 248-query hypothesis map, observed competitor reports and remaining evidence gaps; historical traffic bands remain in `docs/seo/GLOBAL-SEARCH.md`. After all generators, run `python3 scripts/audit_crawl.py`; the sitemap contains 78 indexable URLs. Published coverage is not proof of indexing or page-one rankings.
+The search architecture groups related queries around useful workflows, with type-beat and Android entry pages, product introductions for all 20 downloadable packs, English pack-specific writing guides and regional download guidance. See `docs/seo/ALL-LANGUAGE-COVERAGE.md` for the 248-query hypothesis map, observed competitor reports and remaining evidence gaps; historical traffic bands remain in `docs/seo/GLOBAL-SEARCH.md`. After all generators, run `python3 scripts/audit_crawl.py`; the sitemap lists 98 URLs. Published coverage is not proof of indexing or page-one rankings.
 
 ### Language tools and acquisition counts
 

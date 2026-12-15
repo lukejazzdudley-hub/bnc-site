@@ -1,5 +1,6 @@
 const form=document.querySelector('#romance-form');
 const locale=document.documentElement.lang;
+document.querySelector('[data-sound-actions]')?.removeAttribute?.('hidden');
 const status=document.querySelector('#romance-status');
 const results=document.querySelector('#romance-results');
 const messages=locale==='fr'?{loading:'Chargement du dictionnaire… Le premier téléchargement peut prendre quelques secondes.',unknown:'Mot absent du dictionnaire. Essayez une autre orthographe. Aucun résultat anglais ne remplace votre recherche.',invalid:'Entrez un seul mot (60 caractères maximum).',error:'Le dictionnaire ne peut pas être chargé. Vérifiez la connexion et réessayez.',ready:'résultats. Prononciations du dictionnaire ; vérifiez dans votre accent.'}:{loading:'Cargando el diccionario… La primera descarga puede tardar unos segundos.',unknown:'Palabra ausente del diccionario. Prueba otra escritura. No se sustituyen resultados en inglés.',invalid:'Introduce una sola palabra (máximo 60 caracteres).',error:'No se pudo cargar el diccionario. Comprueba tu conexión e inténtalo de nuevo.',ready:'resultados. Pronunciaciones del diccionario; comprueba tu acento.'};

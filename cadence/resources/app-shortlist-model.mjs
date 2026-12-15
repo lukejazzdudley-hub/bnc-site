@@ -5,6 +5,8 @@ export function matchesOption(option, selection) {
     return selected === 'all' || option[key].includes(selected);
   });
   if (!matches) return false;
+  const freeTasks = selection.access === 'free' && option.freeTasks?.[selection.device];
+  if (freeTasks && selection.task !== 'all' && !freeTasks.includes(selection.task)) return false;
   const offerDevices = option.accessDevices?.[selection.access];
   return !offerDevices || selection.device === 'all' || offerDevices.includes(selection.device);
 }

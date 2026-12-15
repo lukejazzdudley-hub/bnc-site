@@ -13,8 +13,18 @@ export const visualGuides = {
   'how-to-write-a-song-hook': {image: 'rhyme', title: 'Hear the same line in two positions', steps: ['Loop four bars', 'Move the stressed word', 'Record both versions'], takeaway: 'Keep the same melody and tempo while you compare the two deliveries.', action: 'Watch the beat-first workflow', href: '/cadence/type-beat-walkthrough/'},
   'best-songwriting-apps-for-android': {image: 'arrange', title: 'Run the same session in Cadence', steps: ['Import an instrumental', 'Record two takes', 'Check the handoff'], takeaway: 'Use the same files when you compare apps on your Android phone.', action: 'Follow the beat-first walkthrough', href: '/cadence/type-beat-walkthrough/'},
   'types-of-rhyme': {image: 'rhyme', title: 'Try it in Cadence', steps: ['Hear the ending', 'Check the stress', 'Try a new landing'], takeaway: 'Check the result against the same lyric or loop before choosing what to keep.', action: 'Open the feature walkthrough', href: '/cadence/guide/'},
-  'multi-word-rhymes': {image: 'rhyme', title: 'Try it in Cadence', steps: ['Mark the stresses', 'Match the phrase', 'Record both versions'], takeaway: 'Check the result against the same lyric or loop before choosing what to keep.', action: 'Open the feature walkthrough', href: '/cadence/guide/'},
-  'assonance-vs-consonance': {image: 'rhyme', title: 'Try it in Cadence', steps: ['Say the line', 'Listen for repetition', 'Try it on the beat'], takeaway: 'Check the result against the same lyric or loop before choosing what to keep.', action: 'Open the feature walkthrough', href: '/cadence/guide/'},
+  'multi-word-rhymes': {
+    image: 'rhyme', title: 'Find a rhyme for “is told”',
+    steps: ['Select both words at the end of “Each time the story is told”.', 'Open Song actions → Rhymes → Multi-word. Check the target includes “is”.', 'Try “his hold” in the reply. Sing “He loses a little more of his hold”.'],
+    takeaway: 'Told and hold share a strong ending. The softer syllables before them give the pair its rhythm. Try it in a new song for free on Android, iPhone and iPad.',
+    action: 'Watch “is told” become “his hold”', href: '/cadence/#session-rhyme', stores: 'both',
+  },
+  'assonance-vs-consonance': {
+    image: 'rhyme', title: 'Keep the vowel and lose the rhyme',
+    steps: ['In a Cadence note, type “We drove home slow”. Select “slow”.', 'Open Song actions → Rhymes → Assonance. Look for the same vowel with a different ending.', 'Try “We drove home alone”. Hold the last vowel and close it with the N.'],
+    takeaway: 'Home and alone echo one another even though they end on different consonants. Record both versions free on iPhone and iPad.',
+    action: 'See how to use Rhyme Inspector', href: '/cadence/#session-rhyme', stores: 'both',
+  },
   'best-songwriting-apps-for-iphone': {image: 'arrange', title: 'Try it in Cadence', steps: ['Import an idea', 'Record two takes', 'Check the export'], takeaway: 'Check the result against the same lyric or loop before choosing what to keep.', action: 'Open the feature walkthrough', href: '/cadence/guide/'},
 
   'choosing-a-songwriting-app': {image: 'takes', title: 'The first idea is only the beginning.', steps: ['Rehearse the idea', 'Keep the takes', 'Shape the arrangement'], takeaway: 'Start with a beat, a bar or a freestyle. Cadence keeps the next decisions connected to the same song.', action: 'Explore the connected workspace', href: '/cadence/'},

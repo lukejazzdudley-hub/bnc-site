@@ -8,10 +8,10 @@ test('free intent is answered before the promotional shortlist, with bounded off
   const section = article.sections[0];
   assert.equal(section.id, 'free-songwriting-apps');
   for (const name of ['BandLab', 'GarageBand', 'MuseScore Studio', 'Cadence', 'Song Cage']) assert.ok(section.html.includes(name));
-  assert.match(section.html, /three free notes/i);
-  assert.match(section.html, /Pro unlocks/i);
+  assert.match(section.html, /free local writing/i);
+  assert.match(section.html, /private sync/i);
   assert.match(section.html, /14-day desktop trial/i);
-  assert.match(section.html, /upcoming/i);
+  assert.match(section.html, /unlimited song notes on Android/i);
   assert.match(section.html, /12 November 2026/);
   assert.match(article.title, /free.*paid/i);
 });

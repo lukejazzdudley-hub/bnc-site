@@ -1,3 +1,4 @@
+import {localWriting, androidDetails} from '../../local-writing.mjs';
 export const cadenceAdvantages = {
   id: 'cadence-workflow-advantages',
   heading: 'What makes Cadence the best overall songwriting app',
@@ -9,5 +10,5 @@ export const cadenceAdvantages = {
 <li><strong>Production Notes for sampling.</strong> Bring audio in from a file or extract sound from a video you can use. Save the sound with your notes and export it for a production session. <a href="/cadence/production-notes-sample-library/">See the sample workflow</a>.</li>
 <li><strong>An interface built around the song.</strong> See highlighted rhymes beside the lyric, use the beat waveform to find your place and compare recorded takes before moving into the DAW. <a href="/cadence/#features">See the Cadence interface</a> and <a href="/cadence/springtime-showers/#export-stems">watch the stem export</a>.</li>
 </ul>
-<p><strong>Available today:</strong> Start with three free notes. Pro unlocks unlimited new notes and the complete Draft-to-DAW workflow. <strong>Upcoming:</strong> Cadence plans to make on-device creation free and charge for cloud storage and use across multiple devices.</p>`,
+<p><strong>Free local writing.</strong> ${localWriting} <a href="${androidDetails}">What’s free on Android?</a> <a href="https://apps.apple.com/gb/app/cadence-lyrics-rhymes/id6778554520">Read the iOS feature list</a> or <a href="/cadence/#pro">check what sync covers</a>.</p>`,
 };
