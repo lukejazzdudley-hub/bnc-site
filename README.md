@@ -251,3 +251,5 @@ includes anonymised workflow experiences and a blank comparison scorecard; neith
 is presented as an independent controlled benchmark.
 
 Homepage performance assets: run `node scripts/build_home_performance.mjs` after shared CSS/script/image changes (also called by the studio builder). See [development instructions](docs/DEVELOPMENT.md#homepage-loading-and-asset-versions) and [cache deployment scope](docs/services/STATIC-ASSET-CACHE.md).
+
+The studio opens with Cadence. Its three recordings play on demand. The fictional websites demonstrate reservations, lighting estimates and appointment selection without sending data.

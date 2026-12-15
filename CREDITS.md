@@ -21,3 +21,9 @@ Motion 12.23.24, by Motion / Framer contributors, MIT. Pinned distribution: http
 ## Original imagery
 
 `harbour-wine.webp`, `volt-architecture.webp` and `still-movement.webp` are original images generated for these fictional studies with OpenAI image generation on 26 October 2026. They are not photographs of a real business, medical provider, client or customer. The image-refraction, lighting and particle fields are authored in the repository. The rejected plug model has been removed. Concept thumbnail images are screenshots of the actual fictional pages. The Open Graph card is original authored SVG exported to PNG. No client relationship or real-world result is implied.
+
+## Studio concepts
+
+The three v2 concept images are original Krea generations depicting fictional businesses.
+
+The fictional business concepts use independently self-hosted Latin WOFF2 subsets from Google Fonts: [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond), [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed), and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). Each is distributed under the SIL Open Font License 1.1; copies are stored in `assets/fonts/studio-wine-OFL.txt`, `studio-volt-OFL.txt`, and `studio-clinic-OFL.txt`. Three.js/RoomEnvironment retain their existing MIT licence in `assets/vendor/three/LICENSE.txt`. The architectural luminaire geometry and its assembly/light interaction are original code, not a model taken from a reference site.
