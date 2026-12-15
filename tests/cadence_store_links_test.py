@@ -4,7 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CADENCE_PAGE = ROOT / "cadence" / "index.html"
-APPLE_APP_STORE_URL = "https://apps.apple.com/gb/app/cadence-lyrics-rhymes/id6778554520"
+APPLE_APP_STORE_URL = "https://apps.apple.com/app/id6778554520"
 GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=io.cadenceapp.mobile"
 LEGACY_TESTING_URL = "https://play.google.com/apps/testing/io.cadenceapp.mobile"
 LEGACY_TESTFLIGHT_URL = "https://testflight.apple.com/join/RdX9wmAq"

@@ -9,6 +9,8 @@ See [global search and regional rollout](docs/seo/GLOBAL-SEARCH.md),
 
 Preview the [interactive feature recordings](cadence/index.html#session-rhyme), [beat walkthrough](cadence/resources/index.html#free-studio), [comparison exercise](cadence/resources/best-songwriting-app-ios-android/index.html#bilingual-test) and [language directory](cadence/languages/index.html) through the local server below. The optional email flow is disabled for public use. See [artist session checks](docs/DEVELOPMENT.md#artist-session-checks).
 
+The [free songwriting guide](cadence/songwriting-app/index.html) shows the local iPhone and iPad offer. The [buyer guide](cadence/resources/choosing-a-songwriting-app/index.html) compares song limits, links to each store and keeps Android plan details separate. See [the storefront checks](docs/DEVELOPMENT.md#storefront-checks) before publishing.
+
 ## What is here
 
 The [organic-search guide](docs/SEARCH-GROWTH.md) covers the five Cadence search

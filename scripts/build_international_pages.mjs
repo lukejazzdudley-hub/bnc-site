@@ -33,7 +33,7 @@ const faqSchema = faqs => ({
   mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
 });
 const faqHtml = faqs => faqs.map(faq => `<details><summary>${escape(faq.question)}</summary><p>${escape(faq.answer)}</p></details>`).join('\n');
-const localApple = region => `https://apps.apple.com/${region.code}/app/cadence-lyrics-rhymes/id6778554520`;
+const localApple = region => `https://apps.apple.com/${region.code}/app/cadence-songwriting-studio/id6778554520`;
 const localGoogle = region => `https://play.google.com/store/apps/details?id=io.cadenceapp.mobile&hl=en&gl=${region.code.toUpperCase()}`;
 
 const storeLinks = region => `<div class="actions"><a class="button primary" href="${localApple(region)}">${storeIcon('apple')}<span>${escape(region.shortName)} App Store</span></a><a class="button" href="${escape(localGoogle(region))}">${storeIcon('google')}<span>Google Play · ${escape(region.shortName)}</span></a></div>`;
@@ -76,14 +76,14 @@ writeFileSync(path.join(root, 'cadence/regions/index.html'), render({
 
 for (const region of regions) {
   const session = regionalSessions[region.code];
-  const title = region.code === 'in' ? 'Songwriting tools for Hindi and English lyrics in India | Cadence' : `Songwriting app in ${region.shortName === 'US' ? 'the US' : region.shortName === 'UK' ? 'the UK' : region.shortName} | Cadence`;
+  const title = region.code === 'in' ? 'Songwriting app for Hindi and English lyrics in India | Cadence' : `Songwriting app in ${region.shortName === 'US' ? 'the US' : region.shortName === 'UK' ? 'the UK' : region.shortName} | Cadence`;
   const canonical = `${domain}${regionPath(region)}`;
   const faqs = [
     { question: `Where can I download Cadence in ${region.name === 'United Kingdom' || region.name === 'United States' ? 'the ' : ''}${region.name}?`, answer: `Use the ${region.name} App Store listing for iPhone and iPad, or the Google Play link on this page for Android. The store checks compatibility and availability for your account and device.` },
     { question: `How do I check the local subscription price?`, answer: region.purchase },
     productFaqs[4], productFaqs[5],
   ];
-  const body = `<section class="hero region-hero"><div><p class="crumb"><a href="/cadence/">Cadence</a> / <a href="/cadence/regions/">Regions</a> / ${escape(region.name)}</p><p class="note">Cadence for songwriters in ${region.name.startsWith('United') ? 'the ' : ''}${escape(region.name)}</p><h1>${escape(region.heading)}</h1><p class="intro">Start with a beat, a bar or a freestyle. Keep your lyrics, rhyme ideas, vocal takes and demo in one songwriting app for iPhone, iPad and Android.</p>${storeLinks(region)}<p class="note">Local storefront links · ${region.currency} for eligible local accounts</p></div><figure class="region-phone"><img src="/assets/cadence/studio-november/rhymes.webp" width="560" height="1218" alt="The Afterglow lyric and rhyme suggestions in Cadence"><figcaption>Rhyme choices stay beside your lyric.</figcaption></figure></section>
+  const body = `<section class="hero region-hero"><div><p class="crumb"><a href="/cadence/">Cadence</a> / <a href="/cadence/regions/">Regions</a> / ${escape(region.name)}</p><p class="note">Cadence for songwriters in ${region.name.startsWith('United') ? 'the ' : ''}${escape(region.name)}</p><h1>${escape(region.heading)}</h1><p class="intro">${escape(region.intro)}</p>${storeLinks(region)}<p class="note">Local storefront links · ${region.currency} for eligible local accounts</p></div><figure class="region-phone"><img src="/assets/cadence/studio-november/rhymes.webp" width="560" height="1218" alt="The Afterglow lyric and rhyme suggestions in Cadence"><figcaption>Rhyme choices stay beside your lyric.</figcaption></figure></section>
   <section class="content" id="local-session"><h2>${escape(session.heading)}</h2><p>${escape(session.prompt)}</p>${session.extra ? `<p>${session.extra}</p>` : ''}<p><a href="${escape(session.url)}">${escape(session.link)}</a> · <a href="${session.next}">${escape(session.action)}</a></p><p><a href="/cadence/resources/#free-studio">How to loop a beat and record a take</a></p></section>
   <section class="content"><h2>${escape(region.focus)}</h2>${region.paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}<p><a href="/cadence/rhyme-finder/">Try the free English rhyme finder</a> or <a href="/cadence/resources/${region.next}/">${escape(region.nextTitle.toLowerCase())}</a>.</p></section>
   <section class="content"><p class="note">Original writing exercise</p><h2>Make one take before you revise.</h2><p>${escape(region.exercise)}</p><p><a href="${region.workflowPath}">${escape(region.workflowLabel)}</a>.</p><p>Keep the first take, revise the line and record a second version. Compare the two in the context of the song. You can keep writing in <a href="/cadence/songwriting-app/">Cadence’s connected songwriting workflow</a>.</p></section>
@@ -137,20 +137,21 @@ for (const item of mobileComparisons) {
   const route = mobileComparisonPath(item);
   const canonical = domain + route;
   const google = localGoogle({code: item.country}).replace('hl=en', `hl=${item.lang}`);
-  const apple = localApple({code: item.country.toLowerCase()});
+  const apple = `https://apps.apple.com/${item.country.toLowerCase()}/app/${item.appleSlug}/id6778554520`;
+  const downloads = `<div class="actions"><a class="button primary" href="${apple}">${storeIcon('apple')}<span>${escape(locale.appStore)}</span></a><a class="button" href="${escape(google)}">${storeIcon('google')}<span>${escape(locale.playStore)}</span></a></div>`;
   const apps = [
-    ['Cadence', google],
+    ['Cadence', '#plans'],
     ['Song Cage', 'https://songcage.com/mobile/'],
     ['BandLab', 'https://help.bandlab.com/hc/en-us/articles/115002945433-Track-and-Project-Duration-Limits'],
     ['GarageBand', 'https://apps.apple.com/' + item.country.toLowerCase() + '/app/garageband/id408709785'],
   ];
   const languages = `<nav class="region-links" aria-label="${escape(locale.languages)}">${mobileComparisons.map(other =>
     `<a href="${mobileComparisonPath(other)}" lang="${other.lang}"${other === item ? ' aria-current="page"' : ''}>${escape(other.name)}</a>`).join('')}</nav>`;
-  const body = `<section class="hero mobile-comparison-hero"><div><h1>${escape(item.title)}</h1><p class="intro">${escape(item.intro)}</p><p class="comparison-jump"><a href="#comparison">${escape(item.compare)}</a></p></div><section class="guide-opening" aria-labelledby="opening-title"><h2 id="opening-title">${escape(item.practice.title)}</h2>${item.practice.html}</section></section>
+  const body = `<section class="hero mobile-comparison-hero"><div><h1>${escape(item.title)}</h1><p class="intro">${escape(item.intro)}</p><p class="comparison-jump"><a href="#comparison">${escape(item.compare)}</a></p>${downloads}</div><section class="guide-opening" aria-labelledby="opening-title"><h2 id="opening-title">${escape(item.practice.title)}</h2>${item.practice.html}</section></section>
 <section class="content" id="comparison"><h2>${escape(item.compare)}</h2><p>${escape(item.decision)}</p><dl class="mobile-app-choices">${apps.map(([name, href], index) =>
     `<div><dt><strong><a href="${escape(href)}">${name}</a></strong></dt><dd><p>${escape(item.choices[index])}</p></dd></div>`).join('')}</dl></section>
 <section class="content" id="exercise"><h2>${escape(item.exercise)}</h2><ol>${item.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol><p><a href="${item.tool[0]}">${escape(item.tool[1])}</a></p></section>
-<section class="content" id="plans"><h2>${escape(item.access)}</h2><p>${escape(item.limits)}</p><div class="actions"><a class="button primary" href="${escape(google)}">${storeIcon('google')}<span>${escape(locale.playStore)}</span></a><a class="button" href="${apple}">${storeIcon('apple')}<span>${escape(locale.appStore)}</span></a></div></section>`;
+<section class="content" id="plans"><h2>${escape(item.access)}</h2><p>${escape(item.limits)}</p>${downloads}</section>`;
   const html = render({
     title: `${item.title} | Cadence`, description: item.description, canonical, language: item.lang, body,
     pageAlternates: comparisonAlternates, comparison: true,

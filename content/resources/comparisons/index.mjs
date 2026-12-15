@@ -10,9 +10,9 @@ export const articles = [
   {
     slug: 'choosing-a-songwriting-app',
     title: 'Best songwriting apps: free & paid options compared',
-    description: 'Compare 13 songwriting apps for Android, iPhone and desktop. See free apps, plan limits, lyrics, beats, recording and export before choosing your workspace.',
+    description: 'Which free songwriting apps let you keep every draft? Compare 13 apps for iPhone, Android and desktop by song limits, rhyme tools, recording and export.',
     heading: '13 songwriting apps: choose by how you write',
-    intro: 'Our pick for writing and recording to an imported beat is Cadence. Compare 13 apps by what you need to finish: a performed lyric, a multitrack demo, a chord chart or a composition.',
+    intro: 'On iPhone and iPad, Cadence lets you keep unlimited song notes, record and export WAV files for free. Compare 13 apps for lyrics, beats, chords and sheet music.',
     category: 'Choose your tools',
     sections: [
       freeOptions,

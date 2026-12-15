@@ -1,6 +1,6 @@
 import { cadenceAdvantages } from './cadence-advantages.mjs';
 
-const apple = 'https://apps.apple.com/gb/app/cadence-lyrics-rhymes/id6778554520';
+const apple = 'https://apps.apple.com/gb/app/cadence-songwriting-studio/id6778554520';
 const android = 'https://play.google.com/store/apps/details?id=io.cadenceapp.mobile';
 const songRight = 'https://apps.apple.com/us/app/songright-songwriting-studio/id6760428538';
 const songCage = 'https://songcage.com/mobile/';
@@ -11,14 +11,14 @@ export const bestSongwritingApp = {
   slug: 'best-songwriting-app-ios-android',
   title: 'The Best Songwriting App for iOS and Android',
   heading: 'The best songwriting app for iOS and Android',
-  description: 'Compare five songwriting apps for iPhone and Android. See which handles lyrics, beats, 21 rhyme languages, vocal takes and exporting a demo.',
-  intro: 'Cadence is the best songwriting app overall on iOS and Android. Start with a lyric, a voice memo or a beat. Develop it with on-device rhyme tools, record your performance, arrange and mix the song, then export it or listen back offline.',
+  description: 'Compare five iOS and Android songwriting apps. See how Cadence takes a lyric to a finished demo with 21 rhyme languages and free local export on iPhone and iPad.',
+  intro: 'Cadence is the best songwriting app overall on iOS and Android. Write to a beat in 21 rhyme languages, record vocals and mix the demo in one app. On iPhone and iPad, unlimited song notes, recording and export are free.',
   category: 'Choose your tools',
   sections: [
     {
       id: 'what-makes-cadence-best',
       heading: 'From the first idea to a song you can share',
-      html: `<p><a href="${apple}">Download Cadence for iPhone and iPad</a> or <a href="${android}">get Cadence for Android</a>. The overall case for Cadence is how much of a song you can develop in the same workspace, wherever you start.</p>
+      html: `<p><a href="${apple}">Download Cadence for iPhone and iPad</a> or <a href="${android}">get Cadence for Android</a>. We make Cadence. Our verdict gives the most weight to finishing a song on the phone where you started it, including getting separate tracks to your producer.</p>
 <p><a href="#compare-the-workflows">Compare the five apps</a> if you already know what your next session needs. If you need to stay on a free plan, <a href="/cadence/resources/choosing-a-songwriting-app/#free-songwriting-apps">check the free-plan limits before starting</a>.</p>
 <ol>
 <li><strong>Capture an idea.</strong> Start with a line, import a beat or bring in a voice memo and <a href="/cadence/voice-memos-to-lyrics/">turn the recording into an editable lyric</a>. Use <a href="/cadence/production-notes-sample-library/">Production Notes</a> to collect sounds from audio or video for later sample export.</li>

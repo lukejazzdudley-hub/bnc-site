@@ -1,3 +1,4 @@
+import {storeIcon} from './store-icons.mjs';
 import {freeStudio, letters} from '../content/resources/studio.mjs';
 import { pageOpenings } from '../content/resources/page-openings.mjs';
 import {workflowRoutes} from '../content/resources/workflow-routes.mjs';
@@ -399,8 +400,15 @@ export function renderFieldNote(guide) {
   const image = renders[guide.image];
   return `<aside id="workflow-in-practice" class="field-note" aria-label="${escapeHtml(guide.title)}">
     <figure><img src="${image.src}" alt="${escapeHtml(image.alt)}" width="900" height="1650" loading="lazy"><figcaption>Cadence workflow illustration. Interface may vary by version.</figcaption></figure>
-    <div><h2>${escapeHtml(guide.title)}</h2><ol class="workflow-route">${guide.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><p>${escapeHtml(guide.takeaway)}</p><a href="${guide.href}">${escapeHtml(guide.action)}</a></div>
+    <div><h2>${escapeHtml(guide.title)}</h2><ol class="workflow-route">${guide.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><p>${escapeHtml(guide.takeaway)}</p><a href="${guide.href}">${escapeHtml(guide.action)}</a>${downloadActions(guide.stores)}</div>
   </aside>`;
+}
+
+function downloadActions(stores) {
+  if (!stores) return '';
+  const apple = `<a href="https://apps.apple.com/app/id6778554520">${storeIcon('apple')}Free on the App Store</a>`;
+  const google = `<a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">${storeIcon('google')}Google Play</a>`;
+  return `<div class="guide-downloads">${apple}${stores === 'both' ? google : ''}</div>`;
 }
 
 export function renderArticle(article, allArticles = []) {
@@ -456,7 +464,7 @@ export function renderArticle(article, allArticles = []) {
         <p class="resource-breadcrumb"><a href="/cadence/">Cadence</a><span aria-hidden="true">/</span><a href="/cadence/resources/">Resources</a><span aria-hidden="true">/</span>${escapeHtml(article.category)}</p>
         <h1>${escapeHtml(article.title)}</h1>
         <p>${escapeHtml(article.intro)}</p>
-        <div class="resource-actions"><a href="#${opening?.action[0] ?? article.sections[0].id}">${escapeHtml(opening?.action[1] ?? 'Read the guide')}</a>${article.slug === 'writing-rap-lyrics-over-a-beat' ? '<a href="#beat-to-demo-worksheet">Use the free worksheet</a>' : ''}${article.slug==='choosing-a-songwriting-app'?'<a href="#app-shortlist">Find your shortlist</a><a href="#compare-apps">Compare the 13 apps</a><a href="#free-songwriting-apps">Free apps &amp; plan limits</a>':''}<span>${readingMinutes(article)} min read</span></div>
+        <div class="resource-actions"><a href="#${opening?.action[0] ?? article.sections[0].id}">${escapeHtml(opening?.action[1] ?? 'Read the guide')}</a>${article.slug === 'writing-rap-lyrics-over-a-beat' ? '<a href="#beat-to-demo-worksheet">Use the free worksheet</a>' : ''}${article.slug==='choosing-a-songwriting-app'?'<a href="#app-shortlist">Filter by device</a>':''}${opening?.stores ? '' : `<span>${readingMinutes(article)} min read</span>`}</div>${downloadActions(opening?.stores)}
       </div>
       ${opening ? `<section class="guide-opening${article.category === 'Improve your writing' ? ' guide-opening--lesson' : ''}" aria-labelledby="opening-title"><h2 id="opening-title">${escapeHtml(opening.title)}</h2>${opening.html}</section>` : `<figure>
         <img src="${image.src}" alt="${escapeHtml(image.alt)}" width="900" height="1650">

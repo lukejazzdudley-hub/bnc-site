@@ -110,3 +110,39 @@
 .mobile-app-choices dt { font-size: 1.12rem; }
 .mobile-app-choices dd { margin: 0; }
 .mobile-app-choices dd p { margin: 8px 0 0; }
+
+/* The comparison links stay distinct from the two store destinations. */
+.guide-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.guide-downloads a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid #657084;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fc;
+  text-decoration: none;
+}
+.guide-downloads a:hover, .guide-downloads a:focus-visible {
+  color: #101720;
+  background: #dbe9ff;
+}
+.guide-downloads svg { width: 21px; height: 21px; flex: none; fill: currentColor; }
+.article-hero__copy:has(.guide-downloads) .resource-actions {
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+@media (max-width: 460px) {
+  .guide-downloads { gap: 8px; margin-top: 12px; }
+  .guide-downloads a { padding-inline: 10px; font-size: 14px; }
+  .article-hero__copy:has(.guide-downloads) .resource-actions a:first-child { padding-inline: 12px; }
+}

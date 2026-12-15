@@ -52,7 +52,7 @@ Rain on the glass and a hiss from the <strong>street</strong></p></blockquote>
     slug: 'multi-word-rhymes',
     title: 'Multi-Word Rhymes: Phrase Examples for Rap and Lyrics',
     heading: 'How to write multi-word rhymes',
-    description: 'Try multi-word rhymes such as “deep end / sleep in”. Hear where both stresses land, then look up phrase candidates with Cadence’s English rhyme finder.',
+    description: 'A multi-word rhyme connects sounds across a phrase, like “night train” and “light rain”. Try two bars, compare exact and near matches and find your own ending.',
     intro: 'In “night train” and “light rain,” both stressed vowels repeat. The words make different images, and the performance ties the two phrases together.',
     category: 'Improve your writing',
     sections: [
@@ -77,14 +77,17 @@ Rain on the glass and a hiss from the <strong>street</strong></p></blockquote>
     slug: 'assonance-vs-consonance',
     title: 'Assonance vs Consonance in Songs: Examples and Exercises',
     heading: 'Hear assonance and consonance in your lyrics',
-    description: 'Find assonance and consonance in song titles, hear the difference in original lyrics and test your ear on a four-beat line. Includes answers.',
-    intro: '“Wide white lights” repeats an eye vowel. “A stack of cracked clocks” repeats a K sound. You can carry a sound through a line even when the line endings do something else.',
+    description: 'Assonance repeats vowel sounds. Consonance repeats consonant sounds. Hear both in song titles and original lyrics, then try a four-beat exercise with answers.',
+    intro: 'Assonance repeats a vowel, like the long I in “wide white lights”. Consonance repeats a consonant, like the K in “a stack of cracked clocks”. A single lyric can do both.',
     category: 'Improve your writing',
     sections: [
       section('hear-the-difference', 'Repeat a vowel or repeat a consonant', `
 <p><a href="${vowels}">Assonance</a> is repetition of vowel sounds. In “slow boats roll home,” the stressed OH sound connects the words while the endings change. Consonance repeats consonant sounds, as in “a quick click in the lock,” where K keeps coming back. If the stressed vowel and the rest of the ending match closely, the same passage may also contain a <a href="${types}#rhyme-chart">perfect or near rhyme</a>.</p>`),
       section('listen-in-songs', 'Examples of assonance and consonance in songs', `
-<p>Start with the titles. Sing each one once on a single note, then listen to the recording and mark the words you can still hear when the melody changes.</p>
+<p>Take this line from <a href="/cadence/rap-writing-app/">the Cadence demo “Signal in the Gold”</a>.</p>
+<blockquote>City <strong>lights</strong> flicker <strong>while</strong> the <strong>night</strong> turns gold.</blockquote>
+<p>Sing the three words in bold on one note. The long I connects “lights”, “while” and “night” through assonance. Now speak just “lights”, “flicker” and “gold”. The L moves from the start of a word to a consonant cluster and then to the end of a syllable. That’s consonance.</p>
+<p>Change “night” to “sky”. The vowel survives. Change it to “street” and the vowel pattern breaks. Try the same listening test with these song titles.</p>
 <ul><li><strong>Assonance · “Blinding Lights” by The Weeknd.</strong> The first syllable of <em>blinding</em> and the word <em>lights</em> share the long I sound. Hold the vowel. The endings pull apart before you reach a full rhyme.</li>
 <li><strong>Consonance · “Blackbird” by the Beatles.</strong> Listen for the two B attacks in <em>black</em> and <em>bird</em>. This is also alliteration, since the consonant starts both parts of the compound.</li>
 <li><strong>Both · “Sweet Dreams (Are Made of This)” by Eurythmics.</strong> <em>Sweet</em> and <em>dreams</em> share a long EE. Now move to <em>dreams</em> and <em>made</em>. Listen for M inside one word and at the start of the next.</li></ul>
@@ -103,7 +106,7 @@ Rain on the glass and a hiss from the <strong>street</strong></p></blockquote>
   },
 ];
 
-const cadence = 'https://apps.apple.com/gb/app/cadence-lyrics-rhymes/id6778554520';
+const cadence = 'https://apps.apple.com/gb/app/cadence-songwriting-studio/id6778554520';
 const songRight = 'https://apps.apple.com/us/app/songright-songwriting-studio/id6760428538';
 const demo = 'https://apps.apple.com/us/app/demo-songwriting-studio/id1563264178';
 const songWriter = 'https://apps.apple.com/us/app/song-writer-write-note-lyrics/id422227894';
@@ -112,8 +115,8 @@ newGuides.push({
   slug: 'best-songwriting-apps-for-iphone',
   title: 'Best Songwriting Apps for iPhone and iPad, by Workflow',
   heading: 'Best songwriting apps for iPhone and iPad',
-  description: 'Compare five iPhone songwriting apps for lyrics, Voice Memos, beat loops, chord charts and recording. Check what you can finish free on iPhone or iPad.',
-  intro: 'Cadence is our pick for writing lyrics, recording over a beat and exporting a demo for free on iPhone. Here’s how five apps handle a Voice Memo, a chord idea or a vocal take, and what to move yourself when you switch to iPad.',
+  description: 'Compare five songwriting apps for iPhone and iPad. See how to turn a Voice Memo into a demo and which apps let you write, record and export for free.',
+  intro: 'On iPhone and iPad, Cadence gives you unlimited song notes for free. Turn a Voice Memo into a demo without a subscription, or compare five apps for lyrics, chords and recording.',
   category: 'Choose your tools',
   sections: [
     section('iphone-comparison', 'Compare five iPhone songwriting apps', `

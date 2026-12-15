@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- See how many songs you can keep for free, check what membership covers and open the right app store from the comparison.
+- Watch a short memo or rhyme demonstration on demand. Try a line from the sample song to hear how vowels and consonants repeat.
+- Find local download links in the Spanish, French and Brazilian Portuguese comparisons and follow listening exercises in six regional guides.
+
 - Jump to any step in a recorded session, from importing your own beat and looping the hook to saving a take.
 - Try a writing exercise in each of the 20 downloadable rhyme pack languages. Explore free references and activities for six regions.
 - Compare vocal entrances, follow an English and Spanish verse through a session and check what you can finish for free on your device.

@@ -1,5 +1,17 @@
 export const pageOpenings = {
+  'choosing-a-songwriting-app': {
+    title: 'Can I start a sixth song for free?',
+    action: ['free-songwriting-apps', 'Free apps & plan limits'],
+    next: ['/cadence/songwriting-app/', 'Move a draft from Notes to Cadence'],
+    stores: 'both',
+    html: `<dl class="opening-timeline">
+      <div><dt><a href="/cadence/songwriting-app/">Cadence</a> · Yes</dt><dd>Keep all six songs on your iPhone or iPad. Record and export each one without an account.</dd></div>
+      <div><dt><a href="https://songcraft.io/pricing">Songcraft</a> · Five songs</dt><dd>Co-writes count. You can still edit all five. To add another, free up a slot or upgrade.</dd></div>
+      <div><dt><a href="https://songcage.com/mobile/">Song Cage</a> · Three ideas</dt><dd>On a phone, the fourth idea needs a paid unlock.</dd></div>
+    </dl><p class="opening-note">We make Cadence. We checked these three offers on 15 December 2026.</p><p><a href="#compare-apps">See the 13-app comparison →</a></p>`,
+  },
   'best-songwriting-app-ios-android': {
+    stores: 'both',
     title: 'Follow a song through the workspace',
     action: ['compare-the-workflows', 'Compare the apps'],
     next: ['/cadence/springtime-showers/', 'Watch arrangement and export'],
@@ -9,6 +21,7 @@ export const pageOpenings = {
     </dl><p class="opening-note">Two separate demonstrations. Local arrangement and export are free on iPhone and iPad. Check your Android version.</p>`,
   },
   'best-songwriting-apps-for-iphone': {
+    stores: 'apple',
     title: 'Start with a Voice Memo',
     action: ['iphone-comparison', 'Compare five iPhone apps'],
     next: ['/cadence/resources/organise-voice-memos-into-songs/', 'Organise your voice memos'],

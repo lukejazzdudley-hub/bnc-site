@@ -10,6 +10,12 @@ The product tour uses one scroll-driven camera and one active recording. The sam
 
 The [optional email design](decisions/0008-optional-writing-emails.md) separates opt-in from the tools and existing search counters.
 
+## Store links and demonstrations
+
+The static comparison openings and two writing exercises specify which store links to show. The resource generator renders them as ordinary anchors. Localised comparisons use country-specific Apple slugs and Google Play storefronts, with the app name pointing to the plan section so either platform is reachable. The existing optional counter recognises Cadence by the public store IDs. No new tracking, storage, redirect service or client dependency is involved.
+
+Two search pages reuse the silent recordings from the product tour with native controls, a poster, an earlier-build label and a written equivalent. The videos request no preload and need no script to play. Short navigation labels are independent of the page titles so changes to the search snippets can be reviewed separately.
+
 ## Resource publishing
 
 The buyer guide adds a static seven-option shortlist from

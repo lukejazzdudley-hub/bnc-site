@@ -25,6 +25,12 @@ testing from a vendor-documentation comparison or invent ratings and authors.
 4. Exercise affected pages at 320, 375, 390, 430, 768, 1024 and 1440 pixels.
 5. Stage only named files and inspect the staged diff.
 
+## Storefront checks
+
+For an offer change, compare the current public listing and its version with the platform-specific copy. The December draft uses App Store 1.0.1. Check each regional name against Apple’s catalogue for ID 6778554520. Keep Google Play plan language tied to its own listing. Check the limits on the linked Songcraft and Song Cage plan pages and the Rhymer’s Block Pro inclusions before updating review dates.
+
+After rebuilding, run `node --test tests/download_intent.test.mjs` and `node scripts/verify_app_shortlist.cjs` with the loopback settings below. Check the store links on mobile and desktop. On the songwriting and rap pages, verify that each ten-second recording waits for play and can be paused and scrubbed without scripts. The two rhyme lessons should lead with the lesson and offer the stores after the exercise. No migration or external setup is required.
+
 ## Artist session checks
 
 Run the generators in the README and the existing studio builder. Then run the README tests and these checks from the repository root.

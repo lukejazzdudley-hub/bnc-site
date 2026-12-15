@@ -109,3 +109,65 @@
 html[lang=ar] .reader-page h1,html[lang=hi] .reader-page h1,html[lang=yo] .reader-page h1,html[lang=vi] .reader-page h1{line-height:1.3;letter-spacing:normal}
 
 .reader-page .lyric-session [hidden] {display:none}
+
+/* Short, opt-in recordings sit next to the two writing guides. */
+.writing-demo .writing-clip {
+  margin: 0;
+  width: min(100%, 320px);
+  justify-self: center;
+  text-align: center;
+}
+.writing-clip video {
+  display: block;
+  width: min(100%, 245px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px #617088, 0 20px 48px #05081188;
+}
+.writing-clip figcaption {
+  margin: 22px auto 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c4d0df;
+}
+.writing-clip strong, .writing-clip small { display: block; }
+.writing-clip strong { color: #f4f6fa; margin-bottom: 5px; }
+.writing-clip small { margin-top: 8px; }
+.reader-page .button:has(.locale-store-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.35;
+  text-align: start;
+}
+.reader-page .button .locale-store-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+@media (max-width: 750px) {
+  .reader-page:has(.writing-demo, #android-first-song, .region-hero) header .shell {
+    padding-block: 10px 6px;
+    gap: 2px;
+  }
+  .reader-page:has(.writing-demo, #android-first-song, .region-hero) header nav {
+    gap: 0 16px;
+  }
+  .reader-page:has(.writing-demo, #android-first-song, .region-hero) header nav a {
+    font-size: 13px;
+  }
+  .reader-page:has(.writing-demo, #android-first-song, .region-hero) .hero {
+    padding-block: 24px 36px;
+  }
+  .writing-clip video { width: min(100%, 225px); }
+}
+@media (max-width: 510px) {
+  .reader-page .actions:has(.locale-store-icon) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .reader-page .actions .button:has(.locale-store-icon) { justify-content: center; }
+}
