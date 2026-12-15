@@ -94,3 +94,21 @@
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
+
+/* A two-line lyric proof beside each lesson, with a visible beat grid. */
+.reader-page .lyric-session blockquote {
+  color:#f4f7ff; background-color:#182739;
+  background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#b8d8ff10 calc(12.5% - 1px) 12.5%);
+  margin:24px 0;padding:clamp(18px,4vw,40px);border:0;border-inline-start:4px solid #7c9fe0;
+  font-weight:550;font-size:clamp(1.1rem,2.1vw,1.7rem);line-height:1.6;text-wrap:pretty;overflow-wrap:anywhere;
+}
+.reader-page .lyric-session blockquote strong{color:#aacbff}
+.reader-page .lyric-session button {cursor:pointer;border:1px solid #395981;background:#fafcff;color:#1b3b61;padding:10px 16px;min-height:44px;border-radius:12px;font:inherit;margin-block:6px;max-width:100%}
+.reader-page .lyric-session button:is(:hover,:focus-visible){background:#1b3b61;color:#fff}
+.reader-page .lyric-session summary {cursor:pointer;min-height:44px;padding:10px 0;font-weight:650}
+html[lang=ar] .reader-page h1,html[lang=hi] .reader-page h1,html[lang=yo] .reader-page h1,html[lang=vi] .reader-page h1{line-height:1.3;letter-spacing:normal}
+
+.reader-page .lesson-beat {margin-block:1rem}
+.reader-page .lesson-beat audio {width:min(100%,420px);vertical-align:middle}
+.reader-page .lesson-beat a {padding:12px 0;margin-inline-start:.7em;white-space:nowrap}
+.reader-page .lyric-session [hidden] {display:none}

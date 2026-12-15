@@ -9,8 +9,8 @@
 
 No frontend package install is required. Editorial source changes must be
 regenerated with `node scripts/build_search_pages.mjs` followed by
-`node scripts/build_resource_hub.mjs` and finally
-`node scripts/build_international_pages.mjs`; commit generated HTML and sitemap too.
+`node scripts/build_resource_hub.mjs`,
+`node scripts/build_international_pages.mjs` and `node scripts/build_growth_pages.mjs`. Keep generated pages with their sources.
 
 Resource content lives in `content/resources/guides/` and
 `content/resources/comparisons/`. Keep source checks truthful and update their
@@ -24,6 +24,28 @@ testing from a vendor-documentation comparison or invent ratings and authors.
 3. Run the validation block in `README.md`.
 4. Exercise affected pages at 320, 375, 390, 430, 768, 1024 and 1440 pixels.
 5. Stage only named files and inspect the staged diff.
+
+## Artist session checks
+
+Run the generators in the README and the existing studio builder. Then run the README tests and these checks from the repository root.
+
+```sh
+python3 scripts/audit_crawl.py
+deno test supabase/functions/*/*.test.ts
+deno check supabase/functions/*/index.ts
+node scripts/verify_artist_sessions.cjs
+node scripts/verify_phone_scroll.cjs
+```
+
+The browser checks need Chrome, Playwright and the local server. Set `BNC_PREVIEW_URL` to its loopback origin and `BNC_PLAYWRIGHT_PATH` if Playwright is installed outside the repository. The artist check covers seven widths, chapter jumps, Arabic, Japanese and Spanish beat creation, bar seeking, WAV download, both romance dictionaries and preview consent. Unit tests inject email responses. No signup or provider access is needed.
+
+Keep a separate review for the product, price and comparison copy, the two dictionaries, and the language sessions. Check the referenced app versions, links, natural phrasing and pronunciation. Preserve the Android qualification until the downloadable version confirms the same offer. Update `content/published-page-updates.json` after actual publication only.
+
+### Optional email activation
+
+The release template defaults to `data-enabled="false"` in `content/resources/studio.mjs`. Only loopback or other non-production previews show the simulated form. They save and send nothing. After separate approval, verify the Brevo sender, confirmation template, list, suppression rules, privacy text and unsubscribe link. Configure the function environment with `LETTERS_BREVO_KEY`, `LETTERS_LIST_ID`, `LETTERS_TEMPLATE_ID` and a unique random `LETTERS_RATE_SALT` of at least 32 characters. Never put values in the repository.
+
+Confirm the existing rate-limit RPC and trusted proxy address are available. Check confirmation, duplicate, unsubscribe and provider failure paths using an authorised test address before opening signup. Enable the template only once the function and list are ready. Regenerate the hub. A 202 response acknowledges a request. Only a confirmed contact counts towards list growth.
 
 ## Cadence product media
 

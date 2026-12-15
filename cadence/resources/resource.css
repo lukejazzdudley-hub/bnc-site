@@ -574,7 +574,7 @@ body.resource-page {
 }
 
 .article-section {
-  scroll-margin-top: 106px;
+  scroll-margin-top: 10px;
 }
 
 .article-section + .article-section,
@@ -1044,3 +1044,24 @@ body.resource-page {
 }
 
 .workflow-routing .resource-existing__intro p:not(:first-child){font-size:16px;line-height:1.65;letter-spacing:0;font-weight:400;text-transform:none;color:var(--resource-silver);margin-top:18px}
+
+.article-hero > *, .article-layout > *, .article-section > * {min-inline-size:0;overflow-wrap:anywhere}
+.article-section tbody {overflow-wrap:normal}
+.article-section .take-sheet {
+  margin:1.6rem 0 2rem;padding:clamp(18px,4vw,32px);
+  color:#eff4ff;background:linear-gradient(135deg,#1c2b43,#101a2a);border:1px solid #344963;border-radius:18px;
+}
+.take-sheet figcaption {font-weight:650;color:#aecfff}
+.article-section .take-sheet ol {display:grid;list-style:none;padding:0;margin:20px 0;border-top:1px solid #425776}
+.article-section .take-sheet li {
+  display:grid;grid-template-columns:minmax(70px,24%) 1fr;align-items:center;gap:10px;margin:0;
+  border-bottom:1px solid #425776;padding-block:14px;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#9bc2fe0e calc(12.5% - 1px) 12.5%);
+}
+.take-sheet li span {font:500 .85rem ui-monospace,monospace;color:#bbd6ff}
+.take-sheet strong {color:#eef4ff;font-size:clamp(1.25rem,3vw,2rem);letter-spacing:-.035em}
+.take-sheet li:last-child strong {color:#8ce2ce}
+.take-sheet summary {cursor:pointer;color:#bfddff;min-height:44px;padding-block:10px;font-weight:600}
+.take-sheet summary:focus-visible {outline:solid 3px #abcfff}
+.take-sheet details p {margin-block:12px 0}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}

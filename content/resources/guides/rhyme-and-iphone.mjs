@@ -67,7 +67,7 @@ Rain on the glass and a hiss from the <strong>street</strong></p></blockquote>
 <blockquote><p>Your keys in my coat on the last train<br>Two stops from home in the fast lane</p></blockquote>
 <p>Stress LAST and TRAIN, then FAST and LANE. The second vowels match closely. Now ask whether “fast lane” belongs in a train scene. Return to a single-word ending if the phrase forces an image out of the song. Record each version over the same loop. The rhyme is doing its job when the listener can still picture what happened.</p>`),
       section('phrase-check', 'Check whether the rhyme survives the performance', `
-<p>Tap once on each intended stress before you put the words over the beat. If a connecting word lands louder than the word you meant to stress, move the phrase earlier or leave more room before it. A pair that sounds close when read slowly can pull apart once contracted or sung. Compare the same two bars with a single-word rhyme and keep the version whose rhythm is easiest to repeat.</p>`),
+<p>Try the <a href="/cadence/resources/#free-studio">practice beat</a> at 80 BPM. Say NIGHT on beat one and TRAIN on beat three. In bar two, keep LIGHT on one and delay RAIN until beat four. Does the listener still hear the pair? Tap once on each intended stress before you put the words over the beat. If a connecting word lands louder than the word you meant to stress, move the phrase earlier or leave more room before it. A pair that sounds close when read slowly can pull apart once contracted or sung. Compare the same two bars with a single-word rhyme and keep the version whose rhythm is easiest to repeat.</p>`),
       section('find-candidates', 'Find candidates for both stressed sounds', `
 <p>Start with the last stressed word, shortlist endings, then work backwards to the earlier stress. Use the <a href="/cadence/rhyme-finder/">English rhyme finder</a> for word candidates and its limited phrase bank, or open <a href="/cadence/guide/#rhyme-inspector">Multi-word suggestions in Cadence’s Rhyme Inspector</a>. For sound and placement terminology, see the <a href="${types}">types of rhyme chart</a>.</p>`),
     ],
@@ -77,12 +77,20 @@ Rain on the glass and a hiss from the <strong>street</strong></p></blockquote>
     slug: 'assonance-vs-consonance',
     title: 'Assonance vs Consonance in Songs: Examples and Exercises',
     heading: 'Hear assonance and consonance in your lyrics',
-    description: 'Hear assonance in “slow boats roll home” and consonance in “a quick click in the lock”. Try both sounds in original bars and compare them over a beat.',
+    description: 'Find assonance and consonance in song titles, hear the difference in original lyrics and test your ear on a four-beat line. Includes answers.',
     intro: '“Wide white lights” repeats an eye vowel. “A stack of cracked clocks” repeats a K sound. You can carry a sound through a line even when the line endings do something else.',
     category: 'Improve your writing',
     sections: [
       section('hear-the-difference', 'Repeat a vowel or repeat a consonant', `
 <p><a href="${vowels}">Assonance</a> is repetition of vowel sounds. In “slow boats roll home,” the stressed OH sound connects the words while the endings change. Consonance repeats consonant sounds, as in “a quick click in the lock,” where K keeps coming back. If the stressed vowel and the rest of the ending match closely, the same passage may also contain a <a href="${types}#rhyme-chart">perfect or near rhyme</a>.</p>`),
+      section('listen-in-songs', 'Examples of assonance and consonance in songs', `
+<p>Start with the titles. Sing each one once on a single note, then listen to the recording and mark the words you can still hear when the melody changes.</p>
+<ul><li><strong>Assonance · “Blinding Lights” by The Weeknd.</strong> The first syllable of <em>blinding</em> and the word <em>lights</em> share the long I sound. Hold the vowel. The endings pull apart before you reach a full rhyme.</li>
+<li><strong>Consonance · “Blackbird” by the Beatles.</strong> Listen for the two B attacks in <em>black</em> and <em>bird</em>. This is also alliteration, since the consonant starts both parts of the compound.</li>
+<li><strong>Both · “Sweet Dreams (Are Made of This)” by Eurythmics.</strong> <em>Sweet</em> and <em>dreams</em> share a long EE. Now move to <em>dreams</em> and <em>made</em>. Listen for M inside one word and at the start of the next.</li></ul>
+<h3>Can you hear it in a new lyric?</h3>
+<p>“The train brakes late. My ticket sticks.” Tap once on each of <strong>train · late · tick · sticks</strong>. Which vowel repeats before the stop? Which consonant comes back after it?</p>
+<details><summary>Check the sounds and try a rewrite</summary><p>Train, brakes and late carry AY. The K in ticket comes back in sticks. Change the last sentence to “My hands shake”. Shake carries the first vowel past the pause, so the line feels less divided. Try both versions with the <a href="/cadence/resources/#free-studio">free practice beat</a>.</p></details>`),
       section('compare-on-beat', 'Read the same idea three ways', `
 <ol><li><strong>Plain:</strong> “I took the road back to the house.”</li><li><strong>Vowel-led:</strong> “I drove home slow through the smoke.”</li><li><strong>Consonant-led:</strong> “I cut back quick before the clock struck.”</li></ol>
 <p>Record all three against the same loop. In the vowel-led line, try stretching “home.” In the consonant-led line, let the K sounds fall on the beat, then move one between beats. If the words start to tangle, remove one repeated consonant and compare. These are options for directing attention. You can use both patterns or leave a line plain so a later repeat stands out.</p>`),
@@ -103,9 +111,9 @@ const garageBand = 'https://support.apple.com/guide/garageband-iphone/welcome/io
 newGuides.push({
   slug: 'best-songwriting-apps-for-iphone',
   title: 'Best Songwriting Apps for iPhone and iPad, by Workflow',
-  heading: 'Choose a songwriting app for your iPhone workflow',
+  heading: 'Best songwriting apps for iPhone and iPad',
   description: 'Compare five iPhone songwriting apps for lyrics, Voice Memos, beat loops, chord charts and recording. Check what you can finish free on iPhone or iPad.',
-  intro: 'Choose based on how your songs begin. If you write lyrics to an imported beat and want to keep your takes with the draft, start with Cadence. If you start with chords, instruments or charts, compare the alternatives below.',
+  intro: 'Cadence is our pick for writing lyrics, recording over a beat and exporting a demo for free on iPhone. Here’s how five apps handle a Voice Memo, a chord idea or a vocal take, and what to move yourself when you switch to iPad.',
   category: 'Choose your tools',
   sections: [
     section('iphone-comparison', 'Compare five iPhone songwriting apps', `
@@ -123,15 +131,15 @@ newGuides.push({
 <ol><li><strong>Bring one idea.</strong> Start a draft with four lines, a Voice Memo or an instrumental you have permission to use.</li><li><strong>Loop the section.</strong> In Cadence, load the beat and set two <a href="/cadence/guide/#beat-loop">loop points</a>. Try the line ending out loud and adjust it before recording.</li><li><strong>Keep two takes.</strong> Record a straight delivery and one with a different rhythmic landing. Listen back and save the strongest line with its take.</li><li><strong>Check the handoff.</strong> If you finish in another DAW, check whether you need a single demo or aligned stems. Open a test export before moving your main project.</li></ol>
 <p>See the <a href="/cadence/type-beat-walkthrough/">beat-first walkthrough with video and transcript</a>, or <a href="${cadence}">view Cadence on the App Store</a>.</p>`),
     section('same-session', 'Compare the apps with one ten-minute session', `
-<p>Use the same four lines, spoken memo and instrumental in each app. Time how long it takes to have the words and the recording together. Record two deliveries, then reopen the project and find both versions. If your phone is often offline, save the project first and repeat the reopen test in airplane mode.</p>
+<p>Save a <a href="/cadence/resources/#free-studio">practice WAV</a> at 80 BPM to Files. The middle of the loop is exactly 12 seconds in. Sing a line into Voice Memos that ends just before that change. Use the same four lines, spoken memo and instrumental in each app. Time how long it takes to have the words and the recording together. Record two deliveries, then reopen the project and find both versions. If your phone is often offline, save the project first and repeat the reopen test in airplane mode.</p>
 <p>Finish by testing your actual handoff: a producer may need aligned stems, while a bandmate might need a chord chart. Write down any extra app or plan you needed. Android users can run the same exercise with our <a href="/cadence/resources/best-songwriting-apps-for-android/">Android songwriting app comparison</a>.</p>`),
     section('what-to-test-on-ipad', 'Check the same session on iPad', `
-<p>If you write on iPhone and finish on iPad, use the same small project on both devices before relying on that workflow. Check whether you can view the words beside the audio, find an earlier take, and open a test export. Test project and audio transfer separately. A lyric appearing on a second device does not prove that the recordings arrived with it. If you mostly finish at a desk, verify the exported file in the DAW you use there.</p>`),
+<p>In Cadence, private sync covers lyrics, covers and Song Map markers. Beats, recordings and arrangements stay on the device you used. Before leaving your iPhone, <a href="/cadence/guide/#export-audio">export a mix for listening or aligned stems for editing</a> and move those files to the iPad. Keep the original project if you may need to edit the arrangement. Check whether you can view the words beside the audio, find an earlier take, and open a test export. Test project and audio transfer separately. A lyric appearing on a second device does not prove that the recordings arrived with it. If you mostly finish at a desk, verify the exported file in the DAW you use there.</p>`),
     section('free-ios-options', 'What can you do for free?', `
-<p>GarageBand is Apple’s free recording and instrument workspace. Cadence currently starts with three free notes. Pro unlocks unlimited new work and the full Draft-to-DAW workflow, including exports. To decide what you can finish without paying, see the <a href="${guide('choosing-a-songwriting-app')}#free-songwriting-apps">free songwriting app and plan comparison</a>. Check the current in-app offer before paying.</p>`),
+<p>GarageBand is Apple’s free recording and instrument workspace. Cadence includes unlimited free local writing, arrangement and export on iPhone and iPad. Membership adds private sync and hosting shared songs. To decide what you can finish without paying, see the <a href="${guide('choosing-a-songwriting-app')}#free-songwriting-apps">free songwriting app and plan comparison</a>. Check the current in-app offer before paying.</p>`),
   ],
   sources: [
-    source('Cadence · App Store', cadence), source('SongRight · App Store', songRight),
+    {...source('Cadence · App Store', cadence),checked:'2026-12-15'}, {...source('SongRight · App Store', songRight),checked:'2026-12-15'},
     source('Demo · App Store', demo), source('Song-Writer · App Store', songWriter),
     source('GarageBand for iPhone · Apple user guide', garageBand),
   ],

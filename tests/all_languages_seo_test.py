@@ -70,7 +70,7 @@ class AllLanguageCoverage(unittest.TestCase):
             for anchor in ['languages','beat-loop','voice-memos','arrange-draft']:
                 self.assertIn('/cadence/guide/#' + anchor, page)
             self.assertIn('not a translation of every app screen', page)
-            self.assertIn('three free notes', page)
+            self.assertIn('write unlimited songs locally', page)
             self.assertNotIn('<link rel="alternate"', page)
 
     def test_google_alternate_codes_do_not_invent_supported_languages(self):

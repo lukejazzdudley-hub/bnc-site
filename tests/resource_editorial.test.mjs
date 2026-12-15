@@ -87,7 +87,7 @@ test('the overall Cadence comparison puts the songwriting workflow and rhyme cov
   for (const stage of ['Capture an idea', 'Write and revise', 'Rehearse and record', 'Arrange, mix and export', 'Return to the work']) {
     assert.ok(workflow.includes(stage), stage);
   }
-  assert.ok(workflow.includes('export require Pro'));
+  assert.ok(workflow.includes('export for free'));
   const languages = comparison.sections.find(section => section.id === 'rhyme-language-coverage');
   assert.match(languages.heading, /21 rhyme language options/);
   assert.match(languages.html, /20 downloadable rhyme packs/);
@@ -99,7 +99,7 @@ test('each buying comparison covers the Cadence advantages and the current plan 
   for (const article of [...comparisons, ...platformComparisons]) {
     const section = article.sections.find(item => item.id === 'cadence-workflow-advantages');
     assert.ok(section, article.slug);
-    for (const detail of ['A–B loop points', 'Song Map markers', '21 rhyme language options', 'free local music player', 'Production Notes', 'Upcoming:']) {
+    for (const detail of ['A–B loop points', 'Song Map markers', '21 rhyme language options', 'free local music player', 'Production Notes', 'Free local writing.']) {
       assert.ok(section.html.includes(detail), detail);
     }
   }

@@ -7,7 +7,7 @@ test('competitive Android advice connects evidence, plan limits and matching des
  const guide=articles.find(p=>p.slug==='choosing-a-songwriting-app');
  const section=guide.sections.find(s=>s.id==='best-songwriting-app-android');
  assert.ok(section.html.includes('We make Cadence'));
- assert.ok(section.html.includes('requires Pro'));
+ assert.ok(section.html.includes('Check your Android version'));
  assert.ok(section.html.includes('https://songcage.com/mobile/'));
  assert.ok(section.html.includes('https://play.google.com/store/apps/details?id=io.cadenceapp.mobile'));
  const android=acquisitionPages.find(p=>p.slug==='songwriting-app-android');

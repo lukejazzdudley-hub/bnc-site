@@ -6,7 +6,7 @@ export const pageOpenings = {
     html: `<dl class="opening-timeline">
       <div><dt>Find the performance</dt><dd><a href="/cadence/type-beat-walkthrough/">Watch a beat become a recorded draft</a>. Listen to what changes between the two deliveries.</dd></div>
       <div><dt>Prepare the handoff</dt><dd><a href="/cadence/springtime-showers/">Watch a project move from Arrange to the DAW</a>. Look for where the takes land before export.</dd></div>
-    </dl><p class="opening-note">Two separate demonstrations. Arrangement and export require Pro in the current release.</p>`,
+    </dl><p class="opening-note">Two separate demonstrations. Local arrangement and export are free on iPhone and iPad. Check your Android version.</p>`,
   },
   'best-songwriting-apps-for-iphone': {
     title: 'Start with a Voice Memo',
@@ -14,7 +14,7 @@ export const pageOpenings = {
     next: ['/cadence/resources/organise-voice-memos-into-songs/', 'Organise your voice memos'],
     html: `<p class="opening-lyric">Hum a chorus into Voice Memos. Save a copy to Files.</p>
     <dl class="opening-rows"><div><dt>Writing test</dt><dd>Bring that memo into the project. Can you find the lyric while the melody plays?</dd></div>
-    <div><dt>iPad handoff</dt><dd>Open a copy on iPad. Check that the audio arrived along with the words.</dd></div></dl>`,
+    <div><dt>iPad handoff</dt><dd>In Cadence, export the audio separately. Open the mix on iPad before leaving your phone behind.</dd></div></dl>`,
   },
   'best-songwriting-apps-for-android': {
     title: 'The Android offline check',

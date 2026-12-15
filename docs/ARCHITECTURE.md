@@ -1,5 +1,15 @@
 # Architecture
 
+## Writing exercises and local audio
+
+The international generator renders language examples from `content/artist-sessions.mjs` and storefront activities from `content/regional-sessions.mjs`. Local pages carry the writing exercise. English pack guides provide pronunciation and setup context. Both are usable without scripting. No new search URLs or private dictionary data are needed.
+
+The hub and language exercises load `cadence/resources/practice-beat.mjs`. It synthesises eight bars of mono PCM in the browser on demand. A Blob URL feeds the native player and the download. Changing tempo replaces the previous URL. Audio, playback position and tempo stay in the browser.
+
+A single sticky model uses one fixed mesh and a continuous camera path. Both render modes select the chapter in the visible reading area. Chapter links work as plain hash anchors. The still-image option bypasses WebGL on reduced motion or data saving.
+
+The [optional email design](decisions/0008-optional-writing-emails.md) separates opt-in from the tools and existing search counters.
+
 ## Resource publishing
 
 The buyer guide adds a static seven-option shortlist from

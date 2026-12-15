@@ -126,8 +126,8 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertNotIn("$35", html)
         self.assertNotIn("$80", html)
         self.assertIn("local storefront", html)
-        self.assertIn("three free notes", html)
-        self.assertIn("quarterly", html)
+        self.assertIn("write unlimited songs locally", html)
+        self.assertIn("check your version in google play", html)
 
     def test_company_page_does_not_promise_recording_backup(self) -> None:
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -232,7 +232,8 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertNotIn("mix-blend-mode", combined)
         self.assertNotIn("mask-image", combined)
         self.assertNotIn("filter:", combined)
-        self.assertIn("margin-top: -43vh", css)
+        self.assertIn("scroll-margin-top: calc(68px + var(--phone-height))", css)
+        self.assertNotIn("margin-top: -43vh", css)
         mobile_css = css.split("@media (max-width: 640px)", 1)[1]
         self.assertNotIn("width: calc(100% - 2 * var(--gut));", mobile_css)
 

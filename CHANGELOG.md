@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Make an eight-bar backing track at your tempo, jump to a bar and download the WAV without signing up.
+- Try a writing exercise with audio in each of the 20 downloadable rhyme pack languages. Explore free references and activities for six regions.
+- Compare vocal entrances, follow an English and Spanish verse through a session and check what you can finish for free on your device.
+- Jump between four real product screens on desktop or phone. Reduced-motion mode uses stills.
+
+## Earlier changes
+
 - Compare iPhone and Android songwriting options sooner, choose a workflow in Spanish, French or Brazilian Portuguese, and practise with additional rap and phrase-rhyme examples.
 
 - Try a songwriting app with a device-specific checklist, practise a rhyme or a four-bar hook, and see how the syllable counter handles pronunciation ranges. Spanish, French and Brazilian Portuguese comparisons now open with different writing and recording exercises.

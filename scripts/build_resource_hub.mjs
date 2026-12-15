@@ -1,3 +1,4 @@
+import {freeStudio, letters} from '../content/resources/studio.mjs';
 import { pageOpenings } from '../content/resources/page-openings.mjs';
 import {workflowRoutes} from '../content/resources/workflow-routes.mjs';
 import {renderShortlist} from '../content/resources/comparisons/shortlist.mjs';
@@ -261,8 +262,8 @@ function itemListSchema(articles) {
 
 export function renderHub(articles) {
   validateArticles(articles);
-  const title = 'Songwriting resources: practical guides and comparisons | Cadence';
-  const description = 'Practical guides for writing lyrics, finding rhymes, organising voice memos, choosing songwriting tools and finishing a song demo.';
+  const title = 'Free songwriting tools, practice beats and guides | Cadence';
+  const description = 'Make a free eight-bar beat, download a WAV and find rhymes in English, French or Spanish. Try a lyric exercise or compare songwriting apps.';
   const canonical = `${DOMAIN}/cadence/resources/`;
   const schema = [
     {
@@ -312,6 +313,9 @@ export function renderHub(articles) {
 <html lang="en">
 <head>
   ${renderHead({ title, description, canonical, schema, ogType: 'website' })}
+  <link rel="stylesheet" href="/cadence/resources/studio.css">
+  <script type="module" src="/cadence/resources/practice-beat.mjs"></script>
+  <script type="module" src="/cadence/resources/letters.mjs"></script>
   <script type="module" src="/cadence/resources/filters.mjs"></script>
 </head>
 <body class="resource-page resource-hub">
@@ -320,9 +324,9 @@ export function renderHub(articles) {
     <section class="resource-hero resource-shell" aria-labelledby="resource-title">
       <div class="resource-hero__copy">
         <p class="resource-breadcrumb"><a href="/cadence/">Cadence</a><span aria-hidden="true">/</span>Resources</p>
-        <h1 id="resource-title">Start anywhere.<br>Make it a song.</h1>
-        <p>Practical guides for the messy middle of songwriting—from choosing a workspace and shaping a rhyme to turning a voice memo into a demo.</p>
-        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
+        <h1 id="resource-title">Free songwriting tools<br>and guides.</h1>
+        <p>Start anywhere. Make a beat you can keep, find the right rhyme or turn a voice memo into a demo. No signup required.</p>
+        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="#free-studio">Make a free beat</a><a href="#artist-letters">Get writing exercises</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
       </div>
       <figure class="resource-hero__evidence">
         <picture>
@@ -337,6 +341,7 @@ export function renderHub(articles) {
       <nav class="resource-existing__list" aria-label="Songwriting workflows">${workflowRoutes.map(item=>`<a href="${escapeHtml(item.href)}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.description)}</span></a>`).join('')}</nav>
     </section>
 
+    ${freeStudio}
     <div class="resource-filter-wrap">
       <nav class="resource-shell resource-filter-bar" aria-label="Filter resources by topic">${filters}</nav>
       <p class="resource-shell resource-filter-status" data-resource-status aria-live="polite">Showing all ${articles.length} new resources.</p>
@@ -352,6 +357,7 @@ export function renderHub(articles) {
       <div class="resource-existing__list">${EXISTING_RESOURCES.map((resource) => `<a href="${resource.href}"><strong>${escapeHtml(resource.title)}</strong><span>${escapeHtml(resource.description)}</span></a>`).join('')}</div>
     </section>
 
+    ${letters}
     <aside class="resource-shell resource-product" aria-label="Continue in Cadence">
       <div><p>From page to playback</p><h2>Keep the lyric, beat and take in one place.</h2></div>
       <a href="/cadence/">See the Cadence workspace</a>
