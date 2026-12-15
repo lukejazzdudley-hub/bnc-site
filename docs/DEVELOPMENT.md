@@ -37,7 +37,7 @@ node scripts/verify_artist_sessions.cjs
 node scripts/verify_phone_scroll.cjs
 ```
 
-The browser checks need Chrome, Playwright and the local server. Set `BNC_PREVIEW_URL` to its loopback origin and `BNC_PLAYWRIGHT_PATH` if Playwright is installed outside the repository. The artist check covers seven widths, chapter jumps, Arabic, Japanese and Spanish beat creation, bar seeking, WAV download, both romance dictionaries and preview consent. Unit tests inject email responses. No signup or provider access is needed.
+The browser checks need Chrome, Playwright and the local server. Set `BNC_PREVIEW_URL` to its loopback origin and `BNC_PLAYWRIGHT_PATH` if Playwright is installed outside the repository. The artist check covers seven widths, chapter jumps, timed beat walkthrough navigation, both Romance dictionaries and preview consent. The phone check stalls the model download, blocks third-party network requests, checks the four clips and rhyme cues, and exercises pause, enlarge, export and lightweight fallbacks. The recordings predate the current app UI. Check menu names against the current guide and review screen contents before replacing a clip. The native player remains available without JavaScript on the two longer films. Unit tests inject email responses. No signup or provider access is needed.
 
 Keep a separate review for the product, price and comparison copy, the two dictionaries, and the language sessions. Check the referenced app versions, links, natural phrasing and pronunciation. Preserve the Android qualification until the downloadable version confirms the same offer. Update `content/published-page-updates.json` after actual publication only.
 

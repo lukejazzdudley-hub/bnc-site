@@ -2,10 +2,10 @@
 
 ## Unreleased
 
-- Make an eight-bar backing track at your tempo, jump to a bar and download the WAV without signing up.
-- Try a writing exercise with audio in each of the 20 downloadable rhyme pack languages. Explore free references and activities for six regions.
+- Jump to any step in a recorded session, from importing your own beat and looping the hook to saving a take.
+- Try a writing exercise in each of the 20 downloadable rhyme pack languages. Explore free references and activities for six regions.
 - Compare vocal entrances, follow an English and Spanish verse through a session and check what you can finish for free on your device.
-- Jump between four real product screens on desktop or phone. Reduced-motion mode uses stills.
+- Watch four Cadence screen recordings with close-ups, pause on a rhyme result or enlarge the clip. Reduced-motion and data-saving modes wait for you to press play. A separate recording shows how to export stems.
 
 ## Earlier changes
 

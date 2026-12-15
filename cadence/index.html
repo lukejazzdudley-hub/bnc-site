@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://brandnamechanges.com/cadence/" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cadence","alternateName":"Flow by Cadence","@id":"https://brandnamechanges.com/cadence/#app","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, iPadOS","url":"https://brandnamechanges.com/cadence/","description":"Write lyrics over beats with built-in English and 20 downloadable rhyme packs. Local writing, recording and export are free on iPhone and iPad. Check the Android offer in Google Play.","sameAs":["https://apps.apple.com/gb/app/cadence-lyrics-rhymes/id6778554520","https://play.google.com/store/apps/details?id=io.cadenceapp.mobile"],"featureList":["On-device rhyme suggestions","A–B beat loops","Song Map markers","Local vocal recording","Multitrack arrangement","WAV stem export"]}</script>
   <link rel="stylesheet" href="../styles.css?v=3" />
-  <link rel="stylesheet" href="./cadence.css?v=session" />
+  <link rel="stylesheet" href="./cadence.css?v=film1" />
   <link rel="icon" type="image/webp" sizes="256x256" href="../assets/cadence/cadence-mark-static.webp" />
 <!-- international-seo:start -->
   <link rel="alternate" hreflang="x-default" href="https://brandnamechanges.com/cadence/">
@@ -145,15 +145,20 @@
       <div class="wrap cadence-story-head">
         <p class="cadence-label">Inside Cadence</p>
         <h2 id="workflow-title">From lyric to<br />last take.</h2>
-        <p>Follow the song from a voice memo to a mix. Scroll through the session or jump straight to a step.</p>
+        <p>Choose a step to watch it in Cadence. These silent recordings show earlier builds, so some controls may have moved.</p>
       </div>
 
-      <div id="features" class="cadence-product-journey" data-phone-story data-pose-from="-14,87,107" data-pose-to="12,93,99" data-orientation-from="15,0,0" data-orientation-to="15,0,0">
+      <dialog id="feature-cinema" aria-labelledby="film-name">
+        <form method="dialog"><strong id="film-name"></strong><button autofocus>Close</button></form>
+        <video playsinline controls muted preload="none" aria-labelledby="film-name"></video>
+        <p>Silent screen recording from an earlier build</p>
+      </dialog>
+      <noscript><p class="wrap"><a href="/cadence/guide/">Open the illustrated guide</a></p></noscript>
+      <div id="features" class="cadence-product-journey" data-phone-story data-pose-from="-8,89,103" data-pose-to="8,91,102" data-orientation-from="15,0,0" data-orientation-to="15,0,0">
         <figure class="cadence-live-device" aria-label="A persistent three-dimensional phone follows the Cadence workflow">
           <model-viewer
             class="cadence-phone-model cadence-phone-model--primary"
             src="../assets/cadence/cadence-phone-workflow.glb"
-            poster="../assets/cadence/studio-november/write.webp"
             loading="lazy"
             reveal="manual"
             interaction-prompt="none"
@@ -167,9 +172,19 @@
             field-of-view="25deg"
             data-live-phone
             aria-label="A live three-dimensional Cadence phone whose screen and angle change with each workflow step"
-          ><img slot="poster" src="../assets/cadence/studio-november/write.webp" alt="" /></model-viewer>
+          ></model-viewer>
+          <div class="film-standby" aria-hidden="true"><span>Cadence</span></div>
           <figcaption>
-            <span data-phone-status aria-live="polite">Capture · Lyric editor</span>
+            <div class="film-desk" hidden>
+              <span data-phone-status>Transcription</span>
+              <div class="film-detail" aria-hidden="true"></div>
+              <strong data-action-name>Transcribe to lyrics</strong>
+              <progress value="0" max="1" aria-label="Clip progress"></progress>
+              <div class="film-actions">
+                <button type="button" data-play hidden aria-label="Play clip">▶</button>
+                <button type="button" data-expand aria-haspopup="dialog">Watch clip</button>
+              </div>
+            </div>
             <nav class="cue-strip" aria-label="Jump to a songwriting step">
               <a href="#session-capture">Capture</a><a href="#session-rhyme">Write</a><a href="#session-arrange">Shape</a><a href="#session-finish">Finish</a>
             </nav>
@@ -177,44 +192,51 @@
         </figure>
 
         <div class="cadence-proof-list">
-        <article class="cadence-proof cadence-proof--capture" id="session-capture" data-product-proof="capture" data-phone-chapter data-screen-image="../assets/cadence/studio-november/write.webp" data-phone-status="Capture · Lyric editor">
+        <article class="cadence-proof cadence-proof--capture" id="session-capture" data-product-proof="capture" data-phone-chapter data-screen-video="../assets/cadence/screens/transcribe.mp4" data-phone-status="Voice memos">
           <div class="cadence-proof-copy">
             <p class="cadence-index">01 / Capture</p>
-            <h2>Start with what you already have.</h2>
-            <p>Open a new lyric, share a Voice Memo or audio file into Cadence, scan a handwritten page, or record the thought before it disappears.</p>
+            <h2>Turn a memo into a lyric.</h2>
+            <p>Open <strong>Song actions → Memo</strong>. Hold your take and choose <strong>Transcribe to lyrics</strong>. Listen back to check the words before adding them to your note.</p>
             <ul class="cadence-points">
               <li>Import text and audio</li>
               <li>Scan handwritten lyrics</li>
-              <li>Transcribe a take on-device</li>
+              <li>Choose from 27 theme families</li>
+              <li><a href="/cadence/guide/#transcription">Transcribe a take on-device →</a></li>
             </ul>
-            <p><a href="/cadence/production-notes-sample-library/">Collect production sounds and export samples →</a></p>
+            <p><a href="/cadence/production-notes-sample-library/">Collect production sounds and export samples →</a></p><p><a href="/cadence/songwriting-habit-tracker/">Track your writing routine →</a></p>
           </div>
         </article>
 
-        <article class="cadence-proof cadence-proof--rhyme" id="session-rhyme" data-product-proof="rhyme" data-phone-chapter data-screen-image="../assets/cadence/studio-november/rhymes.webp" data-phone-status="Write · Rhyme families">
+        <article class="cadence-proof cadence-proof--rhyme" id="session-rhyme" data-product-proof="rhyme" data-phone-chapter data-screen-video="../assets/cadence/screens/rhyme-families.mp4" data-phone-status="Rhyme Inspector">
           <div class="cadence-proof-copy">
             <p class="cadence-index">02 / Write</p>
-            <h2>Find the rhyme that earns its place.</h2>
-            <p>Search beyond obvious endings. Cadence separates Perfect, Slant, Multi-syllable, Multi-word and Assonance results—and keeps them beside the lyric.</p>
-            <p class="cadence-fact">The rhyme engine runs on-device. Choose from 27 theme families to set up your writing space.</p>
-            <p><a href="/cadence/rhyme-finder/">Try the free rhyme finder →</a></p><p><a href="/cadence/songwriting-habit-tracker/">Track your writing routine →</a></p>
+            <h2>What rhymes with <em>told?</em></h2>
+            <p>Select a word in the editor, then open <strong>Song actions → Rhymes</strong>. For a longer match, select <strong>is told</strong>. <span data-cut-hint hidden>Choose an ending to find it in the clip.</span></p>
+            <div class="rhyme-cuts" role="group" aria-label="Show a rhyme in the recording" hidden>
+              <button type="button" data-cut="0.5"><small>Perfect</small>gold</button>
+              <button type="button" data-cut="2.6"><small>Slant</small>bolt</button>
+              <button type="button" data-cut="5.2"><small>Multi-syllable</small>his cold</button>
+              <button type="button" data-cut="8.7"><small>Multi-word</small>his hold</button>
+            </div>
+            <p class="cadence-fact">“Each time the story <em>is told</em>,<br />he loses a little more of <em>his hold</em>.”</p>
+            <p><a href="/cadence/rhyme-finder/">Try the free rhyme finder →</a></p><p><a href="/cadence/guide/#rhyme-inspector">Find Rhyme Inspector in the app →</a></p>
           </div>
         </article>
 
-        <article class="cadence-proof cadence-proof--arrange" id="session-arrange" data-product-proof="arrange" data-phone-chapter data-screen-image="../assets/cadence/studio-november/mix.webp" data-phone-status="Shape · Draft to DAW">
+        <article class="cadence-proof cadence-proof--arrange" id="session-arrange" data-product-proof="arrange" data-phone-chapter data-screen-video="../assets/cadence/screens/arrange-to-daw.mp4" data-phone-status="Arrangement">
           <div class="cadence-proof-copy">
             <p class="cadence-index">03 / Shape</p>
-            <h2>Give the words somewhere to land.</h2>
-            <p>Load the real beat waveform, set independent A/B points and map selected lyrics into timed song sections. Build a Draft Demo before moving the song into the DAW.</p>
-            <p><a href="/cadence/resources/#free-studio">Make a free practice beat →</a></p><p><a href="/cadence/type-beat-songwriting-app/">Write and record to your type beat →</a></p>
+            <h2>Put the hook on the timeline.</h2>
+            <p>Open <strong>Arrange into a song draft</strong>. Add a hook, pick its first and last lines, then assign your favourite take. Play your Draft Demo against the beat. Choose <strong>Build in DAW</strong> to turn the sections into audio clips.</p>
+            <p><a href="/cadence/resources/#free-studio">Watch how to set a loop →</a></p><p><a href="/cadence/guide/#section-recording">Record a section and choose a take →</a></p>
           </div>
         </article>
 
-        <article class="cadence-proof cadence-proof--finish" id="session-finish" data-product-proof="finish" data-phone-chapter data-screen-image="../assets/cadence/studio-november/listen-gallery.webp" data-phone-status="Finish · Listen back">
+        <article class="cadence-proof cadence-proof--finish" id="session-finish" data-product-proof="finish" data-phone-chapter data-screen-video="../assets/cadence/screens/dry-wet.mp4" data-phone-status="Vocal effects">
           <div class="cadence-proof-copy">
             <p class="cadence-index">04 / Finish</p>
-            <h2>Make the decisions with your ears.</h2>
-            <p>Record final takes in the same multitrack DAW. Compare Dry and Wet at one play point, shape vocal FX, balance the live mixer, then export a demo or aligned stems.</p>
+            <h2>Hear what the effects change.</h2>
+            <p>Open the Mixer and choose FX on the lead vocal. Preview the same phrase Dry and Wet. If the last word disappears into the next line, try less reverb before turning the vocal up.</p>
             <ul class="cadence-points cadence-points--inline">
               <li>Multitrack DAW</li>
               <li>Vocal FX</li>
@@ -230,10 +252,24 @@
 
     <section class="listen-feature" aria-labelledby="listen-title">
       <div class="wrap">
-        <img src="../assets/cadence/studio-november/listen-gallery.webp" width="560" height="1131" loading="lazy" alt="Saved tracks and collections in the Cadence Listen gallery" />
-        <div><p class="cadence-label">Listen</p><h2 id="listen-title">Take the demo<br />out of the studio.</h2>
-        <p>Queue your beats and finished tracks. Hear the line again with the screen locked, even when you’re offline.</p>
-        <a href="/cadence/offline-music-player/">Explore the offline player →</a></div>
+        <div>
+          <p class="cadence-label">Springtime Showers / Export</p>
+          <h2 id="listen-title">One mix.<br />Or every track.</h2>
+          <p>Sending a track to a producer? Watch the verse and hook move into the DAW, then see six WAV files exported with the same starting point.</p>
+          <a href="/cadence/springtime-showers/#export-stems">Read the stem export walkthrough →</a>
+          <div class="listen-route">
+            <h3>Taking the demo for a walk?</h3>
+            <p>Choose Mixdown for a single WAV. In the Library, open Listen and choose Add music. Put two versions in a playlist and listen with the screen locked.</p>
+            <a href="/cadence/guide/#listen-offline">Set up offline playback →</a>
+            <a href="/cadence/offline-music-player/">Plan a listening session →</a>
+          </div>
+        </div>
+        <figure>
+          <video width="480" height="1044" controls muted playsinline preload="none" poster="../assets/cadence/type-beat/springtime-export-poster.jpg" src="../assets/cadence/type-beat/springtime-arrangement-export.mp4" aria-label="Springtime Showers, from arrangement to aligned stems">
+            <track kind="captions" srclang="en" label="English" src="../assets/cadence/type-beat/springtime-arrangement-export.vtt">
+          </video>
+          <figcaption>Silent recording · Earlier build <button type="button" data-export-start hidden>Skip to export at 1:06 →</button></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -312,7 +348,7 @@
   <div><dt>21 rhyme language options</dt><dd>English comes built in. Add any of <a href="/cadence/languages/">20 downloadable packs</a> and choose their order. The packs cover rhyme suggestions. Interface and transcription languages can differ.</dd></div>
   <div><dt>From a beat to a DAW</dt><dd>Watch an artist <a href="/cadence/type-beat-walkthrough/">loop a beat and record a vocal</a>. A separate session shows <a href="/cadence/springtime-showers/#export-stems">six aligned WAV exports</a>. Find the controls in the <a href="/cadence/guide/">feature guide</a>.</dd></div>
   <div><dt>What stays on the device?</dt><dd>Private sync on iPhone and iPad covers lyrics, cover art and Song Map markers. Beats, recordings and arrangements stay on the original device. <a href="/cadence/guide/#export-audio">Export your audio before switching devices</a>.</dd></div>
-  <div><dt>Free tools in your browser</dt><dd>Make an <a href="/cadence/resources/#free-studio">eight-bar practice beat</a> or look up rhymes in <a href="/cadence/rhyme-finder/">English</a>, <a href="/cadence/es/diccionario-rimas/">Spanish</a> or <a href="/cadence/fr/dictionnaire-rimes/">French</a>. Browser dictionaries use public data and a separate engine from the app.</dd></div>
+  <div><dt>Free tools in your browser</dt><dd>Explore <a href="/cadence/resources/#free-studio">free tools for working with a beat</a> or look up rhymes in <a href="/cadence/rhyme-finder/">English</a>, <a href="/cadence/es/diccionario-rimas/">Spanish</a> or <a href="/cadence/fr/dictionnaire-rimes/">French</a>. Browser dictionaries use public data and a separate engine from the app.</dd></div>
   <div><dt>How we compare apps</dt><dd>Brand Name Changes publishes the comparison. <a href="/cadence/resources/best-songwriting-app-ios-android/#bilingual-test">Try a bilingual session</a> with the same beat in each app. Read <a href="/cadence/resources/choosing-a-songwriting-app/#artist-workflow-evidence">anonymous artist feedback</a> alongside the demonstrations.</dd></div>
 </dl><p>For support, visit <a href="/support">Cadence support</a>.</p></section>
 <!-- product-faq:end -->
@@ -361,6 +397,6 @@
   <script src="../site.js" defer></script>
   <script type="module" src="./media-policy.js"></script>
   <script type="module" src="./studio-selector.js?v=3"></script>
-  <script type="module" src="./phone-stage.js?v=session"></script>
+  <script type="module" src="./phone-stage.js?v=film1"></script>
 </body>
 </html>

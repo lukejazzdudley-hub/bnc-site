@@ -120,9 +120,8 @@ test('late media events cannot overwrite the active chapter screen', () => {
   assert.equal(shouldCommitVideoFrame(library, null), false);
 });
 
-test('rapid scroll keeps the newest seek pending until the decoder finishes', async () => {
-  const { needsScreenSeek } = await import('../cadence/phone-stage.js');
-  assert.equal(needsScreenSeek({ seeking: true, currentTime: 1 }, 2), false);
-  assert.equal(needsScreenSeek({ seeking: false, currentTime: 1 }, 2), true);
-  assert.equal(needsScreenSeek({ seeking: false, currentTime: 2.01 }, 2), false);
+test('rhyme close-ups follow the clip and reset when replayed', async () => {
+  const {detailForTime} = await import('../cadence/phone-stage.js');
+  const titles = [0, 2.8, 6, 9.6, 0].map(time => detailForTime('rhyme', time).label);
+  assert.deepEqual(titles, ['Perfect', 'Slant', 'Multi-syllable', 'Multi-word', 'Perfect']);
 });

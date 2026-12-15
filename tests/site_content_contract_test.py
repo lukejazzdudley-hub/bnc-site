@@ -159,18 +159,19 @@ class SiteContentContractTest(unittest.TestCase):
         html = page.read_text(encoding="utf-8")
         self.assertEqual(html.count("<model-viewer"), 1)
         self.assertEqual(html.count("data-cadence-v3-scene"), 0)
-        self.assertEqual(html.count("data-screen-image"), 4)
+        self.assertEqual(html.count("data-screen-video"), 4)
 
-    def test_cadence_product_videos_are_scroll_scrubbed_not_looped(self) -> None:
+    def test_product_films_have_native_controls_and_load_on_demand(self) -> None:
         parser = CadenceExperienceParser()
         parser.feed((ROOT / "cadence" / "index.html").read_text(encoding="utf-8"))
 
+        self.assertGreaterEqual(len(parser.videos), 1)
         for video in parser.videos:
-            self.assertIn("data-scrub-video", video)
-            self.assertIn("data-src", video)
-            self.assertNotIn("src", video)
+            self.assertIn("controls", video)
+            self.assertIn("playsinline", video)
+            self.assertEqual(video.get("preload"), "none")
+            self.assertNotIn("autoplay", video)
             self.assertNotIn("loop", video)
-            self.assertNotIn("data-autoplay", video)
 
     def test_product_media_has_no_fake_controls_or_overlay_caption(self) -> None:
         html = (ROOT / "cadence" / "index.html").read_text(encoding="utf-8")
@@ -207,8 +208,8 @@ class SiteContentContractTest(unittest.TestCase):
 
         self.assertEqual(story.count("<model-viewer"), 1)
         self.assertEqual(story.count("data-phone-chapter"), 4)
-        self.assertEqual(story.count("data-screen-video"), 0)
-        self.assertEqual(story.count("data-screen-image"), 4)
+        self.assertEqual(story.count("data-screen-video"), 4)
+        self.assertEqual(story.count("data-screen-image"), 0)
         self.assertIn("phone-stage.js", html)
         stage_script = (ROOT / "cadence" / "phone-stage.js").read_text(encoding="utf-8")
         self.assertIn("model-viewer.min.js", stage_script)
@@ -249,10 +250,12 @@ class SiteContentContractTest(unittest.TestCase):
                 missing.append(source)
         self.assertEqual(missing, [])
 
-    def test_listen_section_uses_native_player_capture(self) -> None:
+    def test_listen_section_demonstrates_export_and_explains_playback(self) -> None:
         html = (ROOT / "cadence/index.html").read_text()
         feature = html.split('class="listen-feature"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('studio-november/listen-gallery.webp', feature)
+        self.assertIn('springtime-arrangement-export.mp4', feature)
+        self.assertIn('springtime-arrangement-export.vtt', feature)
+        self.assertIn('/cadence/guide/#listen-offline', feature)
         self.assertIn('/cadence/offline-music-player/', feature)
 
     def test_live_phone_fallbacks_use_current_product_frames(self) -> None:
@@ -269,21 +272,24 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertNotIn("hero-device.webp", head)
         self.assertIn("assets/cadence/studio-november/share-graphite.png", head)
         primary = html.split('class="cadence-phone-model cadence-phone-model--primary"', 1)[1].split("</model-viewer>", 1)[0]
-        self.assertEqual(primary.count("studio-november/write.webp"), 2)
+        self.assertNotIn("poster=", primary)
+        self.assertNotIn("<img", primary)
+        self.assertIn("viewer.dismissPoster()", script)
+        self.assertIn("data-film-state", css)
         self.assertIn('html[data-phone-stage="poster"] .cadence-proof', css)
-        self.assertIn("startPosterStory", script)
+        self.assertIn("requestVideoFrameCallback", script)
         self.assertIn("cadence-phone-ready", script)
 
     def test_live_screen_replaces_blenders_emissive_material_map(self) -> None:
         stage_script = (ROOT / "cadence" / "phone-stage.js").read_text(encoding="utf-8")
-        self.assertIn("material.emissiveTexture.setTexture(canvasTexture)", stage_script)
+        self.assertIn("material.emissiveTexture.setTexture(texture)", stage_script)
         self.assertIn("context.scale(1, -1)", stage_script)
         self.assertIn("viewer.model?.materials?.length", stage_script)
-        self.assertIn("window.requestAnimationFrame(checkReady)", stage_script)
+        self.assertIn("setTimeout(", stage_script)
         self.assertIn("viewer.dataset.screenError", stage_script)
-        self.assertIn("document.body.append(video)", stage_script)
-        self.assertIn("viewer.createTexture(imageChapter.dataset.screenImage)", stage_script)
-        self.assertIn("video.addEventListener('loadedmetadata', requestUpdate", stage_script)
+        self.assertIn("detail.replaceChildren(video)", stage_script)
+        self.assertIn("viewer.createTexture(still)", stage_script)
+        self.assertIn("video.addEventListener('loadeddata', draw", stage_script)
         self.assertIn("viewers.forEach((viewer) => observer.observe(viewer))", stage_script)
         self.assertIn("observer.unobserve(viewer)", stage_script)
 

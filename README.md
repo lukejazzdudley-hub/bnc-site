@@ -7,7 +7,7 @@ See [global search and regional rollout](docs/seo/GLOBAL-SEARCH.md),
 
 ## Cadence artist sessions
 
-Preview the [free practice studio](cadence/resources/index.html#free-studio), [comparison exercise](cadence/resources/best-songwriting-app-ios-android/index.html#bilingual-test) and [language directory](cadence/languages/index.html) through the local server below. The optional email flow is disabled for public use. See [artist session checks](docs/DEVELOPMENT.md#artist-session-checks).
+Preview the [interactive feature recordings](cadence/index.html#session-rhyme), [beat walkthrough](cadence/resources/index.html#free-studio), [comparison exercise](cadence/resources/best-songwriting-app-ios-android/index.html#bilingual-test) and [language directory](cadence/languages/index.html) through the local server below. The optional email flow is disabled for public use. See [artist session checks](docs/DEVELOPMENT.md#artist-session-checks).
 
 ## What is here
 
