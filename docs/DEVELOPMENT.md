@@ -351,4 +351,4 @@ The November product-page visuals use the release captures documented in `docs/P
 
 Run `node scripts/verify_studio_controls.cjs` with the installed Playwright path in `BNC_PLAYWRIGHT_PATH` and product URL in `BNC_PRODUCT_URL` to verify keyboard and touch selection, reduced-motion loading and tool card destinations.
 
-The studio browser suite checks playback of all three recordings and changes to sample availability. The motion suite checks the menu, lighting assembly, movement guide and fallback layouts. Regenerate concept preview WebPs from the 1440 × 900 viewport after fonts and motion settle.
+The studio browser suite checks that client pages exclude product demos, the studio artwork responds to input and changes to sample availability. The motion suite checks the menu, lighting assembly, movement guide and fallback layouts. Regenerate concept preview WebPs from the 1440 × 900 viewport after fonts and motion settle.

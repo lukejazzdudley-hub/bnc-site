@@ -18,7 +18,9 @@ test('service and contact share the exact same generated form',()=>{
  const form=s=>s.match(/<form[\s\S]*?<\/form>/)[0];
  assert.equal(form(services),form(contact));
  assert.match(form(services),/method="post"/); assert.match(form(services),/name="company_fax"/);
- assert.match(services,/From first sketch[\s\S]*shipped software/);
+ for(const route of ['work-with-us','work-with-us/bristol','work-with-us/london']){
+  assert.doesNotMatch(readFileSync(route+'/index.html','utf8'),/cadence|data-take/i);
+ }
 });
 test('fictional previews are excluded from search and sitemap',()=>{
  const sitemap=readFileSync('sitemap.xml','utf8');
@@ -33,7 +35,8 @@ test('fictional previews are excluded from search and sitemap',()=>{
 test('the homepage immediately offers client work rather than a product-only hero',()=>{
  const home=readFileSync('index.html','utf8');
  const hero=home.match(/<section[^>]*class="[^"]*hero home[^"]*"[\s\S]*?<\/section>/)[0];
- assert.match(hero,/Independent[\s\S]*software studio/);
+ assert.match(hero,/BNC<br>Studio/);
+ assert.doesNotMatch(home.match(/<main[\s\S]*?<\/main>/)[0],/cadence|data-take/i);
  assert.match(hero,/href="\/work-with-us\/"[^>]*>Work with us/);
  assert.match(hero,/href="\/contact\/"[^>]*>Start a project/);
  assert.doesNotMatch(hero,/wm-inner|Meet Cadence/);

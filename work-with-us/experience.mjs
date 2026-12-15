@@ -19,15 +19,30 @@ if(showcase){
  }));
 }
 
-const reel=document.querySelector('.reel video');
-if(reel){
- const takes=document.querySelectorAll('[data-take]');
- for(const button of takes)button.addEventListener('click',()=>{
-  for(const item of takes)item.setAttribute('aria-pressed',String(item===button));
-  const path='/assets/cadence/'+button.dataset.take;
-  reel.poster=path+'.webp';
-  reel.src=path+'.mp4';
-  reel.setAttribute('aria-label',button.innerText);
-  reel.play().catch(error=>{if(error.name!=='AbortError')console.warn('Use playback controls to start the recording.',error.name);});
+const sculpture=document.querySelector('.vanes');
+if(sculpture&&!navigator.connection?.saveData){
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const {vanes}=await import('/work-with-us/ribbon.mjs');
+ const blades=[...sculpture.children];
+ let phase=0,goal=0,frame,last=0,visible=false;
+ function tick(time){
+  frame=0;
+  if(!visible||reduced.matches||document.hidden)return;
+  if(time-last>32){
+   last=time;
+   phase+=(goal-phase)*.08;
+   vanes(phase,sculpture.dataset.study==='1').forEach(({p,ink},i)=>{
+    blades[i].setAttribute('points',p);
+    blades[i].setAttribute('fill',ink);
+   });
+  }
+  if(Math.abs(goal-phase)>.001)frame=requestAnimationFrame(tick);
+ }
+ function move(value){goal=value;if(!frame)frame=requestAnimationFrame(tick);}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)move(.42);}).observe(sculpture);
+ sculpture.addEventListener('pointermove',e=>{
+  const box=sculpture.getBoundingClientRect();
+  move((e.clientX-box.left)/box.width*2+(e.clientY-box.top)/box.height-.9);
  });
+ sculpture.addEventListener('pointerleave',()=>move(.42));
 }
