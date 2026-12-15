@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.studio-enquiry]
 verify_jwt = false
+
+[functions.cadence-letters]
+verify_jwt = false
