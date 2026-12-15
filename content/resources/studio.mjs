@@ -1,20 +1,21 @@
 export const freeStudio = `<section class="resource-shell session-desk" id="free-studio" aria-labelledby="desk-title">
-  <div>
-    <h2 id="desk-title">Make an eight-bar practice beat</h2>
-    <p>Choose a tempo. Sing a question over four bars and answer it over the next four. The low hit marks the downbeat. Leave the last bar empty once and listen for the pickup.</p>
-    <form id="practice-beat" hidden>
-      <label for="tempo">Tempo in BPM</label>
-      <div class="desk-row"><input type="number" min="60" max="160" id="tempo" name="tempo" value="90" required><button type="submit">Make beat</button></div>
-      <p role="status" id="practice-duration">60–160 BPM · Straight 4/4</p>
-      <div class="bar-map" hidden>
-        <div class="bar-titles" aria-hidden="true"><span>Question</span><span>Answer</span></div>
-        <div id="practice-bars" role="group" aria-label="Jump to a bar">${Array.from({length:8},(_,i)=>`<button type="button" aria-label="Jump to bar ${i+1}, ${i<4?'question':'answer'}">${i+1}</button>`).join('')}</div>
-      </div>
-      <audio id="practice-player" controls loop hidden aria-label="Eight-bar instrumental practice beat"></audio>
-      <a id="practice-download" hidden download>Download WAV</a>
-    </form>
-    <noscript>Use the free grid in <a href="https://learningmusic.ableton.com/">Ableton Learning Music</a> to tap out a beat. Enable JavaScript for the WAV generator.</noscript>
-    <p>Made in your browser with three synthesised sounds. No account or email needed. <a href="/cadence/guide/#beat-loop">Import the WAV into Cadence</a> and loop the change at bar five.</p>
+  <header>
+    <span class="session-credit">After the Last Bus / 01:43</span>
+    <h2 id="desk-title">Write to your beat.</h2>
+    <p>Pick a section you keep rewinding. Watch how to loop it in Cadence while you work on the last line.</p>
+  </header>
+  <video width="480" height="1044" controls muted playsinline preload="none" aria-label="After the Last Bus, a silent Cadence screen recording" poster="/assets/cadence/type-beat/beat-first-poster.jpg" src="/assets/cadence/type-beat/beat-first-workflow.mp4">
+    <track kind="captions" src="/assets/cadence/type-beat/beat-first-workflow.vtt" srclang="en" label="English">
+  </video>
+  <div class="session-chapters">
+    <div aria-label="Jump to a step" role="group" hidden>
+      <button type="button" data-start="0"><time datetime="PT0S">0:00</time><span>Import a beat</span></button>
+      <button type="button" data-start="25"><time datetime="PT25S">0:25</time><span>Draft four lines</span></button>
+      <button type="button" data-start="37"><time datetime="PT37S">0:37</time><span>Set the loop</span></button>
+      <button type="button" data-start="72"><time datetime="PT72S">1:12</time><span>Save a take</span></button>
+    </div>
+    <p>Try starting A one beat early if your first word comes in before the downbeat. Move B just past the final syllable so you can hear how the line ends.</p>
+    <p>Silent recording from an earlier build. Some steps run at 2× or 3× speed. <a href="/cadence/type-beat-walkthrough/#walkthrough-transcript">Read the transcript</a></p>
   </div>
   <div class="desk-sources">
     <h3>Free tools for the next take</h3>

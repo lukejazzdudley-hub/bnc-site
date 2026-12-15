@@ -12,9 +12,7 @@ test('every writing language has a distinct local exercise, tool and reciprocal 
    assert.ok(task,route);
    assert.match(task,/<a href="https:\/\//);
    assert.match(task,/<blockquote>/);
-   assert.match(task,/class="lesson-beat" hidden/);
-   assert.match(task,/download="cadence-8-bars-90bpm.wav"/);
-   assert.match(task,/practice-beat.mjs/);
+   assert.doesNotMatch(local,/lesson-beat|practice-beat|cadence-8-bars/);
    assert.match(task,/Cadence/);
    assert.ok(!tasks.has(task));
    tasks.add(task);
@@ -40,6 +38,10 @@ test('search journeys give usable answers before signup',()=>{
  const hub=html('resources/');
  assert.ok(hub.indexOf('id="artist-letters"')>hub.indexOf('id="free-studio"'));
  assert.ok(!hub.includes('autofocus'));
+ assert.doesNotMatch(hub,/Make beat|practice-beat|Download WAV/);
+ assert.match(hub,/beat-first-workflow\.mp4/);
+ assert.match(hub,/beat-first-workflow\.vtt/);
+ assert.deepEqual([...hub.matchAll(/data-start="(\d+)"/g)].map(match=>Number(match[1])),[0,25,37,72]);
 });
 test('legacy entitlements are absent from every public Cadence landing page',()=>{
  const xml=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');

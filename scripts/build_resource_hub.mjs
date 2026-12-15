@@ -262,8 +262,8 @@ function itemListSchema(articles) {
 
 export function renderHub(articles) {
   validateArticles(articles);
-  const title = 'Free songwriting tools, practice beats and guides | Cadence';
-  const description = 'Make a free eight-bar beat, download a WAV and find rhymes in English, French or Spanish. Try a lyric exercise or compare songwriting apps.';
+  const title = 'Free songwriting tools, beat walkthrough and guides | Cadence';
+  const description = 'Learn to loop your own beat, record a take and find rhymes in English, French or Spanish. Try a lyric exercise or compare songwriting apps.';
   const canonical = `${DOMAIN}/cadence/resources/`;
   const schema = [
     {
@@ -314,7 +314,7 @@ export function renderHub(articles) {
 <head>
   ${renderHead({ title, description, canonical, schema, ogType: 'website' })}
   <link rel="stylesheet" href="/cadence/resources/studio.css">
-  <script type="module" src="/cadence/resources/practice-beat.mjs"></script>
+  <script type="module" src="/cadence/resources/beat-chapters.mjs"></script>
   <script type="module" src="/cadence/resources/letters.mjs"></script>
   <script type="module" src="/cadence/resources/filters.mjs"></script>
 </head>
@@ -325,8 +325,8 @@ export function renderHub(articles) {
       <div class="resource-hero__copy">
         <p class="resource-breadcrumb"><a href="/cadence/">Cadence</a><span aria-hidden="true">/</span>Resources</p>
         <h1 id="resource-title">Free songwriting tools<br>and guides.</h1>
-        <p>Start anywhere. Make a beat you can keep, find the right rhyme or turn a voice memo into a demo. No signup required.</p>
-        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="#free-studio">Make a free beat</a><a href="#artist-letters">Get writing exercises</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
+        <p>Start anywhere. Loop a beat you already have, find the right rhyme or turn a voice memo into a demo. No signup required.</p>
+        <div class="resource-actions"><a href="#resource-list">Browse the guides</a><a href="#free-studio">Watch the beat walkthrough</a><a href="#artist-letters">Get writing exercises</a><a href="/cadence/rhyme-finder/">Try the free rhyme finder</a></div>
       </div>
       <figure class="resource-hero__evidence">
         <picture>

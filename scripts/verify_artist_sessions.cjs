@@ -73,29 +73,17 @@ async function verify() {
     }
     console.log('All chapter cues and reverse navigation passed.');
     await page.setViewportSize({width:375,height:805});
-    for(const locale of ['ar','ja','es']) {
-      await page.goto('/cadence/'+locale+'/#writing-session');
-      await page.locator('.lesson-beat button').click();
-      await page.waitForFunction(()=>document.querySelector('.lesson-beat audio').readyState>0);
-      const duration=await page.locator('.lesson-beat audio').evaluate(el=>el.duration);
-      assert(Math.abs(duration-64/3)<0.001);
-      assert.match(await page.locator('.lesson-beat a').getAttribute('href'),/^blob:/);
-    }
     await page.goto('/cadence/resources/#free-studio');
-    await page.locator('#tempo').fill('120');
-    await page.locator('#tempo').press('Enter');
-    await page.getByRole('button',{name:'Jump to bar 5, answer'}).click();
-    const audio=page.locator('#practice-player');
-    assert.equal(await audio.evaluate(el=>el.duration),16);
-    assert.equal(await audio.evaluate(el=>el.currentTime),8);
-    await audio.evaluate(el=>el.play());
-    await page.waitForFunction(()=>document.querySelector('audio').currentTime>8.1);
-    await audio.evaluate(el=>el.pause());
-    const download=page.waitForEvent('download');
-    await page.locator('#practice-download').click();
-    const wav=await download;
-    assert.equal(wav.suggestedFilename(),'cadence-8-bars-120bpm.wav');
-    assert.equal(require('node:fs').statSync(await wav.path()).size,44+22050*16*2);
+    for (const start of [37,72,25,0]) {
+      const jump = page.locator('#free-studio [data-start="'+start+'"]');
+      await jump.click();
+      await page.waitForFunction(time=>{
+        const player=document.querySelector('#free-studio video');
+        return !player.paused && !player.seeking && player.currentTime>time && player.currentTime<time+3;
+      },start);
+      assert.equal(await jump.getAttribute('aria-current'),'step');
+    }
+    await page.locator('#free-studio video').evaluate(video=>video.pause());
     await page.locator('#artist-email').fill('artist@example.org');
     await page.locator('#letters-form button').click();
     assert.equal(await page.locator('#letters-status').textContent(),'');
@@ -113,7 +101,7 @@ async function verify() {
       }
     }
     assert.deepEqual(errors, []);
-    console.log('Local WAV playback, timing, download, consent, preview isolation and both bilingual tool modes passed.');
+    console.log('Video chapters, consent, preview isolation and both bilingual tool modes passed.');
   } finally {await browser.close();}
 }
 verify().catch(error=>{console.error(error);process.exitCode=1;});

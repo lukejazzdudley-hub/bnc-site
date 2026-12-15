@@ -30,7 +30,7 @@ export const androidComparison = {
     {
       id: 'same-eight-bars',
       heading: 'A ten-minute test with the same eight bars',
-      html: `<p><a href="/cadence/resources/#free-studio">Download an eight-bar beat</a> at 120 BPM to your Android phone. Bring four lines of your own. Bar five starts eight seconds in. Put the hook there, then check whether you can return to that exact spot after reopening the song. Use the same headphones and files in each app.</p>
+      html: `<p><a href="/cadence/resources/#free-studio">Import your own beat</a> on Android. Choose eight bars and bring four lines of your own. In 4/4 at 120 BPM, bar five starts eight seconds after the first downbeat. Put the hook there, then check whether you can return to that exact spot after reopening the song. Use the same headphones and files in each app.</p>
 <ol><li><strong>Import and loop.</strong> Set a four-bar loop. Rewrite the last line while listening, then see how quickly you can get back to the loop start.</li><li><strong>Keep two takes.</strong> Try a late landing and an on-beat landing. Close the project, reopen it and find both recordings.</li><li><strong>Reopen offline.</strong> Once your project is saved, turn on airplane mode and reopen it. Check the lyric, beat and recordings separately.</li><li><strong>Test your output.</strong> If you send a demo to a collaborator, play the exported audio. If you send stems, import them at the same start time in your DAW and check alignment.</li></ol>
 <p>Write down where you had to switch apps, find an original file again or upgrade. That gives you a comparison of the workflow you actually need.</p>`,
     },

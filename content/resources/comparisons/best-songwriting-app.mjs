@@ -32,7 +32,7 @@ export const bestSongwritingApp = {
     {
       id: 'bilingual-test',
       heading: 'Which songwriting app keeps a bilingual verse in time?',
-      html: `<p>Make an <a href="/cadence/resources/#free-studio">eight-bar practice track</a> at 90 BPM. Hold <em>out</em> and <em lang="es">tren</em> on the same beat. Leave four bars for a reply in your own voice.</p>
+      html: `<p><a href="/cadence/resources/#free-studio">Loop eight bars of your own track</a>. The timings below assume 4/4 at 90 BPM, starting on the first downbeat. Hold <em>out</em> and <em lang="es">tren</em> on the same beat. Leave four bars for a reply in your own voice.</p>
 <figure class="take-sheet"><figcaption>Eight bars at 90 BPM</figcaption>
 <ol>
 <li><span>01 – 02</span><strong>Last train out</strong></li>
