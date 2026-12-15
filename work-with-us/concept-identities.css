@@ -64,3 +64,36 @@ body.concept-page.physio{--sans:'Still Manrope',Arial,sans-serif;background:#e8e
 @media(prefers-reduced-motion:reduce){.scene-film[data-film-state=playing]>video{display:block}}
 .wine .wine-masthead>a.wine-name{display:block;font-size:clamp(24px,3.2vw,54px)}
 @media(max-width:700px){.wine .wine-masthead>a.wine-name{font-size:clamp(19px,5.8vw,32px)}.wine .wine-masthead{gap:12px}.wine .wine-masthead button{gap:8px}}
+
+/* Visit selection */
+.physio .visit{margin:0 5vw 6vw;padding:0;display:grid;grid-template-columns:45% 55%;align-items:stretch}
+.visit-copy{align-self:center;padding:4vw 5vw 4vw 0}
+.physio .visit h1{font:500 clamp(48px,6.6vw,125px)/1.02 Manrope,var(--sans);letter-spacing:-.065em;max-width:8ch;margin:18px 0 22px}
+.visit-copy>p:first-child{font:12px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.visit-copy>p,.visit-picker p{font:16px/1.5 var(--sans);color:#294f43}
+.visit-photo{margin:0;position:relative;overflow:hidden;border-radius:42% 0 0 0}
+.visit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+.visit-picker{margin-top:26px;border-top:1px solid #294f4350;padding-top:20px;max-width:460px}
+.visit-picker label,.visit-picker small{font:13px/1.5 var(--sans);display:block}
+.visit-picker select{display:block;font:500 19px var(--sans);border:0;background:transparent;min-height:46px;width:100%;color:inherit;padding:0}
+.visit-days{display:flex;gap:5px;margin:20px 0 14px}
+.visit-picker button{font:14px var(--sans);color:inherit;min-height:46px;background:transparent;border:1px solid #294f4355;border-radius:6px;flex:1;cursor:pointer}
+.visit-picker [aria-pressed=true],.visit-picker [data-review-visit]{background:#244c40;color:white}
+.visit-picker [data-review-visit]{margin:18px 0 10px;width:100%;font-size:16px;min-height:53px}
+.visit-picker button:hover{box-shadow:inset 0 0 0 2px #648578}
+.visit-picker small{color:#47635b}
+.wine .bill,.wine .portion{display:flex;align-items:center;gap:12px;font:15px var(--sans)}
+.wine .bill{justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-block:1px solid #ffffff55;margin-bottom:28px}
+.wine .bill p{flex-basis:100%;font:14px/1.5 var(--sans)}
+.wine .bill p:empty{display:none}
+.wine .portion{grid-column:1/-1;margin-top:10px}
+.portion strong{margin-right:auto}
+.wine .portion button,.wine .bill button{background:none;color:inherit;border:1px solid #ffffff60;border-radius:30px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer;font-size:16px}
+.wine .portion button:disabled,.wine .bill button:disabled{opacity:.45;cursor:default}
+.volt .extras{border:1px solid currentColor;padding:12px 16px;margin:18px 0}
+.volt .extras label:not([hidden]){display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font:16px var(--sans)}
+.volt .extras label[hidden]{display:none}
+.volt .extras input{width:20px;height:20px;accent-color:#385035}
+.volt .quote-result{white-space:pre-line;line-height:1.6}
+@media(max-width:950px){.physio .visit{grid-template-columns:50% 50%;margin-inline:4vw}.visit-copy{padding-right:4vw}.visit-photo img{object-position:75% center}.visit-days button{font-size:13px;padding:0}}
+@media(max-width:700px){.physio .visit{display:flex;flex-direction:column;margin:0 6vw 46px}.visit-copy{width:100%;padding:10px 0 24px}.physio .visit h1{max-width:none;font-size:11vw;margin:12px 0}.visit-photo{height:105vw}.visit-picker{max-width:none;margin-top:18px}.visit-picker select{font-size:17px}.visit-copy>p{font-size:15px}}

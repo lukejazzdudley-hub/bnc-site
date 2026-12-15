@@ -1,5 +1,7 @@
 # Changelog
 
+- Choose a clinic visit and day, plan a meal with a running total, or combine electrical jobs into one estimate. Project previews stay still on hover.
+
 - Explore BNC Studio’s design and engineering services separately from Cadence, with interactive vector artwork and direct links to working studies.
 
 - Watch Cadence workflows on the studio page, explore a lighting assembly in 3D and try reservations and appointments with responsive example availability.

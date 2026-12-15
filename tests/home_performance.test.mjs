@@ -28,7 +28,7 @@ test('long-lived cache candidates have actual content hashes and unchanged sourc
     if (!asset.url.endsWith('6ee678c33f38.woff2')) assert.ok(html.includes(asset.url));
   }
   const experience = manifest.assets.find(asset => asset.source === 'work-with-us/experience.mjs');
-  assert.match(readFileSync(experience.url.slice(1), 'utf8'), /import\('\/work-with-us\/effects\/field.mjs'\)/);
+  assert.doesNotMatch(readFileSync(experience.url.slice(1), 'utf8'), /field\.mjs|imageField/);
   assert.match(html, /<script src="\/assets\/immutable\/site\.[a-f0-9]{12}\.js" defer>/);
 });
 
