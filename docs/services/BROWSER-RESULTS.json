@@ -197,6 +197,21 @@
     },
     {
       "name": "harbour",
+      "width": 600,
+      "scroll": 600
+    },
+    {
+      "name": "harbour",
+      "width": 714,
+      "scroll": 714
+    },
+    {
+      "name": "harbour",
+      "width": 790,
+      "scroll": 790
+    },
+    {
+      "name": "harbour",
       "width": 768,
       "scroll": 768
     },
@@ -232,6 +247,21 @@
     },
     {
       "name": "volt",
+      "width": 600,
+      "scroll": 600
+    },
+    {
+      "name": "volt",
+      "width": 714,
+      "scroll": 714
+    },
+    {
+      "name": "volt",
+      "width": 790,
+      "scroll": 790
+    },
+    {
+      "name": "volt",
       "width": 768,
       "scroll": 768
     },
@@ -264,6 +294,21 @@
       "name": "still-room",
       "width": 430,
       "scroll": 430
+    },
+    {
+      "name": "still-room",
+      "width": 600,
+      "scroll": 600
+    },
+    {
+      "name": "still-room",
+      "width": 714,
+      "scroll": 714
+    },
+    {
+      "name": "still-room",
+      "width": 790,
+      "scroll": 790
     },
     {
       "name": "still-room",
