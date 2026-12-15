@@ -35,7 +35,7 @@ body.concept-page.volt{--acid:#ff621b;--paper:#f5f2ea;background:#101011;color:v
 .volt .volt-wordmark span{color:var(--acid)}
 .volt .electric-nav nav button,.volt .booking-dialog{background:var(--acid);color:#130e0b}
 .volt .booking-dialog{background:#f5f2ea}
-.volt .current{position:relative;isolation:isolate;padding:0;overflow:hidden;height:clamp(620px,calc(100svh - 140px),1050px);background:#101011}
+.volt .current{position:relative;isolation:isolate;padding:0;overflow:hidden;height:clamp(620px,calc(100svh - 144px),1050px);background:#101011}
 .conduit{position:absolute;right:0;width:72%;height:100%;overflow:hidden}
 .conduit img,.conduit svg{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .conduit:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101011,transparent 43%)}
@@ -46,10 +46,10 @@ body.concept-page.volt{--acid:#ff621b;--paper:#f5f2ea;background:#101011;color:v
 .current h1>span{display:block}
 .current h1 span span{color:var(--acid)}
 .current>a{position:absolute;bottom:4%;left:4%;padding:14px 0}
-.volt .electric-opening,.volt .electric-services,.volt .electric-approach,.volt .electric-signoff{background:#101011;color:var(--paper);border-top:1px solid #ffffff40}
-.volt .electric-heading h2,.volt .electric-services h2,.volt .electric-approach h2{font:700 clamp(58px,8.2vw,165px)/.88 'Volt Barlow',sans-serif;color:#ff6729;letter-spacing:-.035em;margin:30px 0}
-.volt .electric-heading>p,.volt .volt-hero-summary p,.volt .volt-hero-summary button,.volt .electric-service-list button,.volt .electric-signoff button,.volt .electric-steps p,.volt .electric-service-detail p{color:var(--paper)}
-.volt .electric-service-list [aria-pressed=true],.volt .electric-steps span,.volt .electric-scroll{color:#ff803e}
+.volt .electric-opening,.volt .electric-services,.volt .electric-signoff{background:#101011;color:var(--paper);border-top:1px solid #ffffff40}
+.volt .electric-heading h2,.volt .electric-services h2{font:700 clamp(58px,8.2vw,165px)/.88 'Volt Barlow',sans-serif;color:#ff6729;letter-spacing:-.035em;margin:30px 0}
+.volt .electric-heading>p,.volt .volt-hero-summary p,.volt .volt-hero-summary button,.volt .electric-service-list button,.volt .electric-signoff button,.volt .electric-service-detail p{color:var(--paper)}
+
 .volt .electric-showcase,.volt .volt-live-panel{background:#19191a;color:var(--paper)}
 .volt .volt-live-panel input{accent-color:#ff6729}
 /* Still Room — a movement portrait in a continuous sky */
@@ -59,7 +59,7 @@ body.concept-page.physio,.physio .concept-notice,.physio .practice{background:#d
 .practice sup{font-size:.5em;vertical-align:top;margin-left:5px}
 .practice span{margin-right:auto}
 .practice button{border-radius:40px;background:#182c40}
-.physio .gesture{height:clamp(590px,calc(100svh - 126px),1100px);position:relative;isolation:isolate;padding:0;overflow:hidden}
+.physio .gesture{height:clamp(590px,calc(100svh - 130px),1100px);position:relative;isolation:isolate;padding:0;overflow:hidden}
 .exposure{position:absolute;bottom:0;right:2%;width:min(59vw,100svh - 135px,1080px);aspect-ratio:1}
 .exposure img,.exposure svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:56.93% 79.49%}
 .exposure img{z-index:1}
@@ -72,7 +72,7 @@ body.concept-page.physio,.physio .concept-notice,.physio .practice{background:#d
 .gesture a{display:inline-flex;align-items:center;gap:40px;font-size:17px;border-bottom:1px solid;padding:15px 0}
 .physio .visit{margin:0;background:#fcf9f0;padding:6vw;color:#182c40}
 .physio .visit h2,.physio .clinic-approach h2,.physio .clinic-appointments h2{font:500 clamp(43px,6.5vw,125px)/1 'Still Manrope',sans-serif;letter-spacing:-.075em;margin:20px 0}
-.physio .visit-photo{border-radius:0}
+
 .physio .visit-picker [aria-pressed=true],.physio .visit-picker [data-review-visit],.physio .clinic-approach,.physio .clinic-signoff{background:#182c40;color:#fcf9f0}
 .physio .clinic-approach p,.physio .clinic-signoff button{color:#fcf9f0}
 .physio .clinic-appointments{background:#d8e6ed;color:#182c40}
@@ -84,9 +84,9 @@ body.concept-page.physio,.physio .concept-notice,.physio .practice{background:#d
  .cellar header .stamp{font-size:36px}.cellar button,.practice button,.cellar header>a{font-size:12px;padding-inline:12px}
  .cellar header>a{padding:0}
  .wine .vintage{height:clamp(600px,calc(100svh - 112px),870px)}
- .wine .vintage h1{font-size:23.8vw;left:6%;top:4%;transform:none}
+ .wine .vintage h1{font-size:min(23.8vw,14svh,122px);left:6%;top:4%;transform:none}
  .vintage h1>span+span{margin-left:18vw}
- .vintage .pour{width:min(94vw,48svh,420px);left:50%;top:58%;transform:translate(-50%,-50%)}
+ .vintage .pour{width:min(94vw,44svh,398px);left:50%;top:58%;transform:translate(-50%,-50%)}
  .vintage p,.vintage>a{bottom:4%;left:6%}.vintage>a{left:auto;right:6%}
  .wine .wine-sequence.pairing{grid-template-columns:1fr;padding:12vw 7vw}
  .pair-text h2{font-size:13vw;margin:6vw 0}.pair-text p{font-size:13px}
@@ -96,24 +96,24 @@ body.concept-page.physio,.physio .concept-notice,.physio .practice{background:#d
  .conduit:after{background:linear-gradient(#101011,transparent 40%,transparent 72%,#101011)}
  .volt .current h1{font-size:min(23vw,15vh);margin-top:26px}
  .current-type{top:3%;left:6%}.current>a{left:6%;bottom:2%}.current-type p,.current>a{font-size:11px}
- .volt .electric-heading h2{font-size:15vw}
- .physio .gesture{height:clamp(640px,calc(100svh - 105px),940px)}
+ .volt .electric-heading h2{font-size:min(15vw,84px)}
+ .physio .gesture{height:clamp(640px,min(100svh - 105px,105vw + 290px),940px)}
  .gesture-copy{justify-content:start;padding:20px 6vw}
  .gesture-copy p{font-size:13px;max-width:none}
  .physio .gesture h1{font-size:18vw;margin:16px 0}.gesture a{font-size:14px;padding:10px 0}
  .exposure{width:min(96vw,100svh - 360px,565px);right:2%}
  .physio .visit{padding:10vw 6vw}
- .physio .visit-photo{height:94vw}
+
 }
 .gesture h1 i{display:inline-block}
 @media(prefers-reduced-motion:reduce){.conduit path{stroke-dashoffset:0!important}}
 body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
 .volt .concept-credit{background:#ff722e;color:#101011}
-.volt .electric-steps p span,.volt .electric-demo-note,.volt .electric-photo-label,.volt .volt-assembly,.volt .light-console,.volt .volt-power{color:#ede9db}
+.volt .electric-photo-label,.volt .volt-assembly,.volt .light-console,.volt .volt-power{color:#ede9db}
 .volt .electric-service-list button,.volt .volt-power-track,.volt .electric-signoff button,.volt .volt-live-panel{border-color:#ffffff55}
 .volt .electric-service-detail button{min-height:46px;font-size:14px}
 .volt .electric-service-list button[aria-pressed=true]{color:#ff803e}
-.volt .electric-heading>p,.volt .electric-photo-label,.volt .volt-power,.volt .volt-assembly,.volt .electric-scroll,.volt .electric-demo-note{font-size:11px}
+.volt .electric-heading>p,.volt .electric-photo-label,.volt .volt-power,.volt .volt-assembly{font-size:11px}
 .volt .electric-showcase .electric-light-scene{background:#19191a}
 .physio .concept-credit{background:#d8e6ed;color:#182c40}
 .physio .clinic-approach .clinic-fictional-note,.physio .clinic-signoff span{color:#d8e6ed}
@@ -131,7 +131,7 @@ body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
 }
 .exposure{transform-origin:56.93% 79.49%}
 @media(max-width:760px){.exposure{width:min(96vw,max(385px,100svh - 395px),565px)}}
-.volt .electric-scroll{width:max-content;max-width:100%;gap:18px}
+
 
 /* The booking surfaces use the same ink, paper and controls as their pages. */
 .wine .booking-dialog{--ink:#681123;--sheet:#f7f0de;--action:#681123;--on-action:#f7f0de;border-radius:0}
@@ -163,7 +163,7 @@ body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
 .physio .visit{background:#eaf1f6;grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:center}
 .physio .visit h2 i{font:italic 1.1em 'Instrument Serif',serif;letter-spacing:-.04em}
 .stride{margin:0;align-self:center;width:100%}
-.stride img{display:block;width:100%;height:auto}
+
 .physio .visit-picker{border-color:#182c4066}
 .physio .visit-picker p{color:#182c40}
 .physio .visit-picker button{border-radius:40px;border-color:#182c4055}
@@ -190,3 +190,128 @@ body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
 .volt-process h3{font:600 clamp(22px,2.15vw,42px)/1.1 var(--sans);letter-spacing:-.045em;margin:0}
 .volt-process p{grid-column:2;font:400 clamp(15px,1.15vw,20px)/1.5 var(--sans);color:#c5c4bf;max-width:44ch;margin:10px 0 0}
 @media(max-width:720px){.volt .volt-process{grid-template-columns:1fr;gap:42px;padding-inline:6vw}.volt-process h2{font-size:15vw}}
+
+/* Harbour — the menu is a printed place setting. */
+.wine .pairing .wine-sequence-art{display:block;border-radius:var(--arch,50%) var(--arch,50%) 0 0}
+.wine .pairing .wine-sequence-art img{display:block;object-position:60% center;transform:scale(var(--zoom,1))}
+.wine .pairing .wine-sequence-art span{color:#fff2db;text-shadow:0 1px 8px #240308}
+.wine .pair-text h2{font-size:clamp(48px,6vw,104px)}
+.wine .pair-text a{min-height:44px;text-underline-offset:6px}
+.wine .wine-menu,.wine .concept-credit{color:#f7f0de;background:#340b15}
+.wine .wine-menu-title{align-self:start}
+.wine .wine-menu-note,.wine .wine-menu-list article p{font-size:15px;color:#efd9c6;line-height:1.5}
+.wine .wine-menu-tabs{justify-content:space-between;gap:8px}
+.wine .wine-menu-tabs button{font-size:clamp(12px,1.05vw,17px);min-height:48px}
+.wine .wine-menu-list article h3{line-height:1.05}
+.place-setting{display:block;margin:3vw 0 0;width:min(85%,420px);color:#f3ce99}
+
+.wine .wine-menu-reserve,.wine .wine-signoff>button{color:inherit;gap:20px}
+.wine .portion button:enabled:hover,.wine .bill button:enabled:hover{background:#f7f0de;color:#681123}
+/* Volt — align the console and plans to the same amber controls. */
+.volt .electric-light-scene>img{filter:brightness(var(--poster-light,.86))}
+.volt .volt-power[aria-pressed=false] i{background:#aaa7a1}
+.volt .light-console input,.volt .volt-assembly input{accent-color:#ff722e;min-width:0;min-height:44px}
+.volt .volt-live-panel{grid-template-columns:85px minmax(0,1fr);gap:4px 16px;padding:14px 0}
+.volt .electric-light-scene{bottom:144px}
+.volt .volt-hero-summary p,.volt .electric-service-detail p{font:15px/1.55 var(--sans);color:#e4e1d9;max-width:36ch}
+.volt .volt-hero-summary button,.volt .electric-service-detail button{border-color:var(--acid);font-size:13px;max-width:none;color:var(--paper);margin-top:12px}
+.volt .electric-service-detail{border-color:#ffffff55}
+.volt .electric-service-list button[aria-pressed=true],.volt .electric-service-list button[aria-pressed=true] strong{color:#ff803e;background:transparent}
+.volt .electric-service-list button[aria-pressed=true]>span:last-child{transform:rotate(90deg)}
+.volt .electric-service-list button>span:last-child{transition:transform .32s var(--ease-out)}
+.volt .electric-service-list button:hover,.volt .electric-signoff button:hover{color:#ff985f}
+.volt :focus-visible,.volt .electric-services :focus-visible{outline-color:#ff803e}
+.volt .electric-services>div:first-child>p,.volt .electric-heading>p{font-size:12px;margin-bottom:12px}
+.plans{display:block;color:#ff803e;width:min(90%,395px);margin-top:3vw}
+.plans g{display:none}
+.plans[data-selected=lighting] [data-plan=lighting],.plans[data-selected=socket] [data-plan=socket],.plans[data-selected=rewire] [data-plan=rewire]{display:block}
+.volt .electric-signoff button{gap:24px;border-color:#ff803e;text-align:left}
+.volt .quote-result:not(:empty){padding:20px 0;border-block:1px solid #ff803e}
+.volt .demo-panel table,.volt .demo-panel summary{font-size:13px}
+/* Still Room — consecutive exposures follow the movement. */
+.stride svg{width:100%;display:block;overflow:visible}
+.physio .clinic-approach-layout{align-items:center;gap:6vw}
+.physio .clinic-approach h2 i,.physio .clinic-appointments h2 i,.signoff-type i{font:italic 1.08em 'Instrument Serif',serif;letter-spacing:-.04em}
+.reach{width:min(88%,440px);display:block;overflow:visible;margin-top:36px;fill:#ff6239}
+.reach use{transform-box:fill-box;transform-origin:center}
+.reach g:first-of-type use{fill:#849fbc}
+.reach g:nth-of-type(2) use{fill:#c8dce9}
+.physio .clinic-approach-layout>div>p{font:clamp(18px,1.55vw,28px)/1.5 'Still Manrope',var(--sans)}
+.physio .clinic-approach-layout .clinic-fictional-note{font:15px/1.55 var(--sans)}
+.physio .clinic-appointments>div:first-child{margin-bottom:24px}
+.physio .clinic-appointment-list{display:block}
+.physio .clinic-appointment-list>button{display:grid;grid-template-columns:1fr 1.2fr 32px;align-items:center;gap:24px;padding:28px 0;min-height:0;width:100%;border-top:1px solid #182c4055}
+.physio .clinic-appointment-list>button>span:first-child{max-width:none;font:500 clamp(24px,2.6vw,52px)/1.12 'Still Manrope',var(--sans);letter-spacing:-.055em}
+.physio .clinic-appointment-list>button>span:last-child{position:static}
+.physio .clinic-appointment-list small{font-size:15px;max-width:none;line-height:1.5}
+.clinic-appointment-list b{display:block;font-weight:600;color:#182c40}
+.physio .clinic-appointment-list>button:hover{background:transparent;color:#9e310c}
+.physio .clinic-signoff button{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.complete .demo-progress,.demo-panel:has(.complete) .demo-notice{display:none}
+.booking-dialog .demo-confirmation small{display:block;margin-top:18px;font-size:13px}
+.concept-page .concept-credit{font-size:12px;line-height:1.5}
+.concept-page .concept-credit>a,.concept-page .concept-credit>span{max-width:none}
+.concept-page .concept-notice{font-size:clamp(10px,.88vw,14px)}
+@media(max-width:760px){
+ .wine .wine-menu{grid-template-columns:minmax(0,1fr)}
+ .wine .wine-menu-title{position:relative}
+ .wine .wine-menu-title h2{font-size:15vw}
+ .wine .wine-menu-note{max-width:none}
+ .place-setting{position:absolute;right:0;top:15%;width:47%;margin:0}
+ .wine .pair-text h2{font-size:13vw}
+ .volt .volt-hero-summary{display:block;margin-top:0}
+ .volt .electric-services>div:first-child{position:relative}
+ .volt .electric-services h2{font-size:13vw;margin:15px 0 0}
+ .plans{position:absolute;width:43%;right:0;bottom:4%;margin:0}
+ .volt .electric-signoff button{font-size:10vw}
+ .physio .clinic-approach-layout{grid-template-columns:1fr}
+ .physio .clinic-appointment-list>button{grid-template-columns:minmax(0,1fr) 28px;gap:12px;padding:22px 0}
+ .physio .clinic-appointment-list small{grid-column:1}
+ .physio .clinic-appointment-list>button>span:last-child{grid-column:2;grid-row:1}
+ .concept-page .concept-credit{display:flex;flex-wrap:wrap;gap:4px 20px}
+ .concept-page .concept-credit a{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plans g path{stroke-dasharray:800;animation:wire-in .7s var(--ease-out)}
+ @keyframes wire-in{from{stroke-dashoffset:800}to{stroke-dashoffset:0}}
+ .wine [data-menu-items] article{animation:menu-in .38s var(--ease-out)}
+ @keyframes menu-in{from{opacity:.5;transform:translateY(8px)}}
+ .booking-dialog[open] .demo-step:not([hidden]),.demo-confirmation:not(:empty),.quote-result:not(:empty){animation:step-in .28s var(--ease-out)}
+ @keyframes step-in{from{opacity:.5;transform:translateY(6px)}}
+}
+@media(prefers-reduced-motion:reduce){.volt .electric-service-list button>span:last-child{transition:none}}
+.place-setting [data-course]{display:none;transform-origin:0 0}
+.place-setting[data-selected=plates] [data-course=plates],.place-setting[data-selected=wine] [data-course=wine],.place-setting[data-selected=table] [data-course=table]{display:block;animation:serve .48s var(--ease-out)}
+@keyframes serve{from{transform:rotate(-36deg) scale(.72);opacity:.3}}
+.ring-section{display:none;position:absolute;inset:0;width:100%;height:100%;background:#19191a}
+.show-section:not([data-motion-state=ready]) .ring-section{display:block}
+.ring-section .board{transform:translateY(var(--gap))}
+.ring-section .lens{transform:translateY(calc(2 * var(--gap)));filter:brightness(var(--poster-light,.86))}
+.current-type,.current>a{z-index:2}
+@media(max-width:760px){
+ .conduit{height:60%}
+ .conduit svg{mask-image:linear-gradient(transparent 12%,black 48%)}
+ .volt .current h1{font-size:min(21vw,11svh,96px)}
+}
+@media(min-width:761px){
+ .physio .clinic-appointment-list>button small{grid-column:2}
+ .physio .clinic-appointment-list>button>span:last-child{grid-column:3;grid-row:1}
+ .physio .gesture{height:clamp(550px,min(78vw,100svh - 130px),1100px)}
+}
+.volt .electric-opening{padding-bottom:45px}
+.volt .volt-assembly{grid-template-columns:auto minmax(0,1fr) auto}
+.volt .volt-live-panel{min-height:144px}
+.volt .light-console{min-width:0}
+.volt .light-console input,.volt .volt-assembly input{max-width:100%;margin:0}
+@media(max-width:760px){
+ .volt .electric-opening{display:block;height:auto;min-height:0;max-height:none;padding:40px 6vw!important}
+ .volt .electric-showcase{min-height:0;height:clamp(475px,96vw,590px);margin:0}
+ .volt .electric-services{grid-template-columns:1fr;padding:54px 6vw!important}
+ .volt .volt-live-panel{left:14px;right:14px;gap:3px 10px;grid-template-columns:72px minmax(0,1fr)}
+ .volt .volt-assembly{gap:8px}
+ .volt .light-console label{font-size:11px}
+ .volt .electric-photo-label{inset:14px 14px auto}
+ .physio .gesture h1{font-size:min(18vw,94px)}
+ .physio .gesture{min-height:calc(min(18vw,94px) * 2 + 550px)}
+ .physio .visit{padding:9vw 6vw}
+}

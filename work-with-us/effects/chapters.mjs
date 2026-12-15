@@ -10,12 +10,9 @@ export function chapters(){
  if(glass){
   track(glass.querySelector('svg'),p=>'rotate('+(-95*p)+'deg)');
   track(glass.querySelector('img'),p=>'rotate('+(48*p)+'deg)');
-  track(scene.querySelector('h1 span'),p=>'translateX('+(-9*p)+'vw)');
-  track(scene.querySelector('h1 span+span'),p=>'translateX('+(12*p)+'vw)');
  }
  if(light){
   for(const layer of light.querySelectorAll('img,svg'))track(layer,p=>'scale('+(1+.28*p)+')');
-  scene.querySelectorAll('h1>span').forEach((line,i)=>track(line,p=>'translateX('+(-p*(i+1)*6)+'vw)'));
  }
  if(portrait){
   track(portrait.querySelector('img'),p=>'rotate('+(-25*p)+'deg)');
@@ -24,8 +21,19 @@ export function chapters(){
    layer.style.transformOrigin='583px 814px';
    track(layer,p=>'rotate('+(angle+(1-Math.pow(1-p,4))*(-25-angle))+'deg)');
   });
-  track(scene.querySelector('h1 i'),p=>'translateX('+(p*13)+'vw)');
  }
+ // Each secondary illustration has its own viewport interval. Keep the
+ // finished pose as the baseline for print, reduced motion and deep links.
+ const pairing=document.querySelector('.wine-sequence-art');
+ const stride=document.querySelector('.stride');
+ const reach=document.querySelector('.reach');
+ const trail=stride?.querySelectorAll('use');
+ const poses=reach?.querySelectorAll('use');
+ const progress=node=>{
+  if(reduced.matches)return 1;
+  const rect=node.getBoundingClientRect();
+  return clamp((innerHeight-rect.top)/(Math.min(innerHeight,rect.height)*.86));
+ };
  const path=light?.querySelector('path');
  let frame=0;
  const draw=()=>{
@@ -34,6 +42,23 @@ export function chapters(){
   const p=reduced.matches?0:clamp(-box.top/box.height);
   for(const [node,paint] of elements)node.style.transform=paint(p);
   if(path)path.style.strokeDashoffset=String(p);
+  if(pairing){
+   const entry=progress(pairing);
+   pairing.style.setProperty('--arch',(12+38*entry)+'%');
+   pairing.style.setProperty('--zoom',1+.12*(1-entry));
+  }
+  if(stride){
+   const t=progress(stride);
+   trail.forEach((node,i)=>{
+    node.style.translate=((4-i)*38*(1-t))+'px 0';
+   });
+   const phase=progress(reach);
+   poses.forEach((node,i)=>{
+    const amount=clamp(phase*2-i*.5);
+    node.style.rotate=((i-1)*13*amount)+'deg';
+    node.style.opacity=.28+.72*amount;
+   });
+  }
  };
  const request=()=>{if(!frame)frame=requestAnimationFrame(draw);};
  addEventListener('scroll',request,{passive:true});
