@@ -187,3 +187,9 @@ normal browser lookup remains lazy in the existing worker. Scoped CSS affects
 only this page. Examples precede the optional app-download panel, whose text is
 excluded from search snippets while remaining visible and crawlable. No new
 acquisition URL, runtime dependency, app engine or analytics event is added.
+
+The studio builder owns the homepage hero and services showcase. The identity is rendered as inline SVG at build time. The same geometry responds to pointer movement when motion and data preferences allow. The Volt page imports Three.js on demand. Meal selections, sample availability and itemised estimates are local to each demo and independent of the live enquiry endpoint.
+
+### Studio studies
+
+The generator renders each business from `content/concept-layouts.mjs`. Concept-only CSS in `direction.css` and motion in `effects/chapters.mjs` keep the circular label, architectural trace and movement silhouettes off the marketing pages. Scroll position drives the compositions directly. The lighting assembly draws on demand while visible. The preview switcher uses still images, and the homepage build fingerprints its initial wine image at two widths.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Cadence writing and recording
 
 - Find apps that let you keep unlimited lyrics on Android. Try the fourth-draft offline check and open Cadence directly in Google Play from the Android comparison.
 - Check which features are free on each device in the local writing guides, including translated versions.
@@ -15,6 +15,14 @@
 - Watch four Cadence screen recordings with close-ups, pause on a rhyme result or enlarge the clip. Reduced-motion and data-saving modes wait for you to press play. A separate recording shows how to export stems.
 
 ## Earlier changes
+
+- Explore a rotating wine label, an architectural lighting installation and a cut-paper movement study. Each opens from a still preview on the studio website.
+
+- Choose a clinic visit and day, plan a meal with a running total, or combine electrical jobs into one estimate. Project previews stay still on hover.
+
+- Explore BNC Studio’s design and engineering services separately from Cadence, with interactive vector artwork and direct links to working studies.
+
+- Watch Cadence workflows on the studio page, explore a lighting assembly in 3D and try reservations and appointments with responsive example availability.
 
 - Compare iPhone and Android songwriting options sooner, choose a workflow in Spanish, French or Brazilian Portuguese, and practise with additional rap and phrase-rhyme examples.
 

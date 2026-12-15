@@ -134,8 +134,9 @@ class SiteContentContractTest(unittest.TestCase):
     def test_company_page_does_not_promise_recording_backup(self) -> None:
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertNotIn('automatic backup', html)
-        self.assertIn('Live · iOS &amp; Android', html)
-        self.assertIn('Export important recordings', html)
+        self.assertNotIn('Export important recordings', html)
+        product = (ROOT / 'cadence' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('Account sync is not a recording backup', product)
 
     def test_cadence_feature_copy_matches_the_current_catalogue(self) -> None:
         html = (ROOT / "cadence" / "index.html").read_text(encoding="utf-8").lower()

@@ -1,8 +1,11 @@
 {
   "motion": [
-    "home: static first paint; motion starts on interaction; project link follows selection",
+    "home: static first paint; hover keeps preview unchanged; project link follows selection",
+    "harbour-and-vine: reversible scroll composition",
     "harbour-and-vine: rendered pixels change; offscreen drawing stops",
+    "volt-and-co: reversible scroll composition",
     "volt-and-co: rendered pixels change; offscreen drawing stops",
+    "still-room: reversible scroll composition",
     "still-room: rendered pixels change; offscreen drawing stops"
   ],
   "fallbacks": [

@@ -7,13 +7,13 @@
   <meta name="description" content="We build websites, booking systems and the tools behind your business. A Bristol software studio working with Bristol, London and remote clients." />
   <meta name="theme-color" content="#0a0a0a" />
   <meta property="og:title" content="Brand Name Changes" />
-  <meta property="og:description" content="We build websites, booking systems and the tools behind your business. A Bristol software studio making products and building for clients." />
+  <meta property="og:description" content="We build websites, booking systems and the tools behind your business. Independent design and software development in Bristol and London." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://brandnamechanges.com" />
 <link rel="preload" href="/assets/fonts/9b6f5ff45b27.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/5f3d6ad60f29.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/60c06664b5a9.woff2" as="font" type="font/woff2" crossorigin>
-<!-- HOME-STYLES:START --><style id="home-styles" data-source-sha256="ad44047978aafbb805484c930e566a78d57e1e1e53c1e9a0f743f7ff72979e5b">
+<!-- HOME-STYLES:START --><style id="home-styles" data-source-sha256="ca07a3076f368dba6b254c4393b082eb6230abb34b4eca973c747c49a0f04dbd">
 /* styles.css */
 /* ============================================================================
    Brand Name Changes — site design system  (shared, all pages)
@@ -519,8 +519,74 @@ html:has(.studio-page){scroll-behavior:auto}
 
 .studio-footer-contact{display:flex;flex-direction:column;gap:15px}.studio-footer-contact a{min-height:30px;display:inline-flex;align-items:center}
 
+/* BNC kinetic identity */
+.business-home .hero.home.atelier,.studio-page .atelier{
+ display:grid;position:relative;grid-template-columns:42% 58%;align-items:center;
+ background:#edece6;color:#111215;margin:0;padding:0 0 0 5vw;overflow:hidden;
+ min-height:clamp(620px,53vw,1050px);isolation:isolate;text-align:left
+}
+.atelier .signature{z-index:1;padding:42px 0}
+.signature>p:first-child{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.business-home .atelier h1,.studio-page .atelier h1{font:600 13.4vw/.8 var(--sans);letter-spacing:-.095em;margin:3.2vw 0;color:inherit}
+.studio-page .services-opening h1{font-size:7.7vw;line-height:.95;letter-spacing:-.08em}
+.atelier h1 span{color:#102fee}
+.atelier .scope{font:400 clamp(16px,1.35vw,23px)/1.45 var(--sans);max-width:37ch;letter-spacing:-.02em;color:#303237}
+.atelier .vanes{width:110%;height:auto;max-width:none;margin-left:-7%;touch-action:pan-y}
+.atelier .vanes polygon{pointer-events:none}
+.business-home .atelier .actions,.atelier .actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:32px;justify-content:flex-start}
+.atelier .actions a{font:500 15px var(--sans);display:inline-flex;align-items:center;min-height:46px;text-decoration:none;border-bottom:1px solid;padding:0 2px;color:#111215}
+.atelier .actions a:first-child{background:#102ee3;color:white;border:0;padding:0 24px}
+.atelier .actions a:hover{background:#121317;color:white}
+.business-home .home-showcase-link,.studio-page .concept-art{border-radius:0}
+.business-home .home-showcase-heading h2,.studio-page .proof-head h2{font:500 clamp(40px,6vw,100px)/1 var(--sans);letter-spacing:-.07em}
+.business-home .nav .wrap{width:90%;max-width:none}
+.studio-page .concept-art>img{object-fit:cover}
+.studio-page .concept-card.physio .concept-art>img{object-position:65% 40%}
+@media(max-width:1000px){
+ .business-home .hero.home.atelier,.studio-page .atelier{min-height:560px}
+ .atelier .signature{padding:54px 0}.atelier .scope{font-size:16px}
+ .atelier .actions a{font-size:14px}.atelier .actions a:first-child{padding:0 16px}
+ .atelier .vanes{width:108%;margin-left:-2%}
+}
+@media(max-width:700px){
+ .business-home .hero.home.atelier,.studio-page .atelier{display:flex;flex-direction:column;align-items:stretch;padding:0 6vw;min-height:0}
+ .atelier .signature{padding:32px 0 0}
+ .business-home .atelier h1{font-size:24vw;margin:26px 0 22px}
+ .studio-page .services-opening h1{font-size:14vw;margin:26px 0 22px}
+ .atelier .vanes{width:106vw;align-self:center;margin:-3vw 0 -4vw}
+ .atelier .signature>p:first-child{font-size:10px}
+ .business-home .atelier .actions,.atelier .actions{margin-top:22px;gap:16px}
+}
+
+/* Project covers use the same stills as the three destination pages. */
+.home-showcase[data-active=wine] .home-showcase-image,.studio-page .crafted-site,.studio-page .concept-card.wine .concept-art{background:#f7f0de;color:#681123}
+.home-showcase[data-active=wine] .home-showcase-image>img,.studio-page .crafted-site>img{inset:0 0 0 auto;position:absolute;width:62%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.home-showcase[data-active=wine] .home-showcase-caption,.home-showcase[data-active=physio] .home-showcase-caption{color:#681123;text-shadow:none;flex-direction:column;align-items:flex-start;gap:20px;max-width:40%}
+.home-showcase[data-active=wine] .home-showcase-caption>span:first-child,.home-showcase[data-active=physio] .home-showcase-caption>span:first-child{max-width:7ch}
+.studio-page .crafted-site:after{display:none}
+.studio-page .crafted-site h3,.studio-page .crafted-site header,.studio-page .crafted-site footer{color:#681123}
+.studio-page .crafted-site header,.studio-page .crafted-site footer{background:#f7f0de;border-color:#68112355}
+.home-showcase[data-active=physio] .home-showcase-image{background:#d8e6ed}
+.home-showcase[data-active=physio] .home-showcase-image>img{position:absolute;right:0;width:70%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,black 28%)}
+.home-showcase[data-active=physio] .home-showcase-caption{color:#182c40}
+.home-showcase[data-active=physio] .home-showcase-caption>span:first-child{font-family:var(--sans);letter-spacing:-.085em}
+.studio-page .concept-card.wine .concept-art>img{object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:700px){
+ .home-showcase[data-active=wine] .home-showcase-image>img,.studio-page .crafted-site>img{width:100%;height:64%;top:0}
+ .home-showcase[data-active=physio] .home-showcase-image>img{width:100%;height:74%;mask-image:linear-gradient(black 65%,transparent)}
+ .home-showcase[data-active=wine] .home-showcase-caption,.home-showcase[data-active=physio] .home-showcase-caption{max-width:none;gap:0}
+ .home-showcase[data-active=wine] .home-showcase-caption>span:first-child,.home-showcase[data-active=physio] .home-showcase-caption>span:first-child{max-width:none;font-size:clamp(34px,10vw,52px)}
+ .studio-page .crafted-site>img{width:60%;height:55%;top:25%}
+ .studio-page .crafted-site h3{font-size:10vw}
+}
+.studio-page .crafted-site>img{height:74%;top:13%;object-position:center}
+.studio-page .crafted-site-copy p,.studio-page .crafted-site-copy>span{color:#681123}
+.home-showcase[data-active=physio] .home-showcase-image>img{object-fit:contain;object-position:bottom center;mask-image:none}
+.studio-page .concept-card.physio .concept-art{background:#d8e6ed}
+.studio-page .concept-card.physio .concept-art>img{object-fit:contain;object-position:bottom}
+
 </style><!-- HOME-STYLES:END -->
-  <script type="module" src="/assets/immutable/experience.ef631de261a4.mjs"></script>
+  <script type="module" src="/assets/immutable/experience.888927fbfe70.mjs"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath d='M20.5 7 L11.5 25' stroke='%23F4F1EA' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
     (function(){var d=document.documentElement;d.classList.add('js');
@@ -543,9 +609,8 @@ html:has(.studio-page){scroll-behavior:auto}
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#studio">Studio</a>
-        <a href="#products">Products</a>
-        <a href="/work-with-us/">Work with us</a>
-        <a href="/support">Support</a>
+        <a href="#work">Studies</a>
+        <a href="/work-with-us/">Services</a>
         <a class="btn btn-onyx nav-cta magnetic" href="/contact/">Start a project</a>
       </nav>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
@@ -554,144 +619,16 @@ html:has(.studio-page){scroll-behavior:auto}
   <main id="main">
 
   <!-- HERO -->
-  <section class="hero home" id="top">
-    <div class="wrap">
-      <div class="hero-inner">
-        <div class="hero-top anim-in">
-          <span class="eyebrow">Software studio — Bristol</span>
-          <span class="eyebrow">Products &amp; client work</span>
-        </div>
-        <h1 class="wordmark">We build the digital <br>side of your business.</h1>
-        <div class="wm-rule anim-in"></div>
-        <p class="hero-sub anim-in">Websites, booking, ordering, portals and the tools behind them, made properly by a small studio in Bristol. We make our own products, too.</p>
-        <div class="actions anim-in">
-          <a class="btn btn-primary magnetic" href="/work-with-us/">Work with us</a>
-          <a class="btn btn-ghost magnetic" href="/contact/">Start a project</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDIO-SHOWCASE:START -->
-<section class="home-showcase" data-project-switcher data-active="wine" aria-labelledby="home-showcase-title"><div class="home-showcase-heading"><h2 id="home-showcase-title">Craft you can explore.</h2><p>Three fictional businesses.<br>Three different ways to make a first impression.</p></div><a class="home-showcase-link" data-project-link href="/work-with-us/concepts/harbour-and-vine/" aria-label="Harbour & Vine Explore concept for a fictional business"><div class="home-showcase-image" data-showcase-field><img src="/assets/immutable/harbour-wine-768.a112fa58dc87.webp" srcset="/assets/immutable/harbour-wine-768.a112fa58dc87.webp 768w, /assets/immutable/harbour-wine.483875d730f0.webp 1536w" sizes="(max-width:700px) calc(100vw - 40px), 90vw" alt="Original candlelit wine-bar imagery for the Harbour and Vine fictional concept" width="1536" height="1024" loading="eager" fetchpriority="high"></div><div class="home-showcase-caption"><span data-project-name>Harbour & Vine</span><span>Explore concept <span aria-hidden="true">↗</span></span></div></a><div class="home-showcase-tabs" aria-label="Choose a fictional website concept"><button type="button" data-project="wine" aria-pressed="true">Harbour & Vine<span>Hospitality / Table booking</span></button><button type="button" data-project="volt" aria-pressed="false">Volt & Co.<span>Electrical / Quote tool</span></button><button type="button" data-project="physio" aria-pressed="false">Still Room<span>Healthcare / Appointments</span></button></div><p class="home-concept-note">Self-initiated concepts, not client commissions. <a href="/work-with-us/#proof">See the work and how we approach it.</a></p></section>
+<section class="hero home atelier" id="top"><div class="signature"><p>Bristol &nbsp; / &nbsp; London</p><h1>BNC<br>Studio<span>.</span></h1><p class="scope">An independent design and software studio. We build bespoke websites, mobile apps and business systems.</p><div class="actions"><a href="/work-with-us/">Work with us</a><a href="/contact/">Start a project</a></div></div><svg class="vanes" viewBox="0 0 680 660" data-study="0" aria-hidden="true" stroke="#f4f2eb" stroke-width=".85" stroke-linejoin="round"><polygon points="210.1,187.8 274.7,249.7 280.9,272.8 217.0,209.9" fill="rgb(20,20,21)"/><polygon points="197.3,206.2 267.8,257.4 275.8,280.7 205.8,228.2" fill="rgb(23,23,24)"/><polygon points="224.6,170.4 282.4,242.5 287.0,265.0 230.1,192.3" fill="rgb(19,19,20)"/><polygon points="186.4,225.1 261.9,265.3 271.7,288.7 196.6,246.9" fill="rgb(28,28,29)"/><polygon points="451.5,281.2 403.3,274.1 387.0,299.9 437.0,303.6" fill="rgb(19,19,20)"/><polygon points="240.8,153.9 290.8,235.9 294.0,257.7 244.9,175.6" fill="rgb(19,19,20)"/><polygon points="468.0,282.9 410.8,278.9 393.9,303.6 452.7,304.5" fill="rgb(19,19,20)"/><polygon points="435.5,280.3 395.9,269.1 380.6,296.0 422.0,303.5" fill="rgb(20,20,21)"/><polygon points="177.4,244.4 256.8,273.3 268.7,296.5 189.5,265.7" fill="rgb(37,37,38)"/><polygon points="485.0,285.6 418.4,283.8 401.1,307.3 469.0,306.3" fill="rgb(19,19,20)"/><polygon points="420.3,280.1 388.7,264.0 374.5,291.8 408.0,304.1" fill="rgb(23,23,24)"/><polygon points="258.3,138.8 299.8,230.0 301.9,250.9 261.2,160.1" fill="rgb(12,36,145)"/><polygon points="170.6,263.8 252.7,281.3 266.7,304.0 184.5,284.4" fill="rgb(50,50,51)"/><polygon points="405.8,280.6 381.6,258.6 368.9,287.2 394.9,305.2" fill="rgb(29,29,30)"/><polygon points="502.2,289.4 425.9,288.8 408.5,311.2 485.7,309.2" fill="rgb(19,19,20)"/><polygon points="277.0,125.2 309.3,225.1 310.4,244.8 278.8,145.8" fill="rgb(12,37,147)"/><polygon points="165.8,283.0 249.6,289.0 265.7,310.9 181.6,302.8" fill="rgb(67,67,68)"/><polygon points="392.3,281.5 374.7,252.9 363.7,282.2 382.9,306.6" fill="rgb(39,39,40)"/><polygon points="519.4,294.3 433.3,294.0 416.0,315.2 502.5,313.3" fill="rgb(19,19,20)"/><polygon points="163.1,301.8 247.3,296.3 265.5,317.1 180.8,320.4" fill="rgb(88,88,89)"/><polygon points="296.5,113.2 319.0,221.1 319.5,239.6 297.6,133.1" fill="rgb(12,38,151)"/><polygon points="379.7,282.7 367.8,246.8 358.7,276.5 371.9,308.3" fill="rgb(53,53,54)"/><polygon points="162.4,319.9 245.7,303.1 266.1,322.6 181.9,337.1" fill="rgb(111,111,112)"/><polygon points="536.4,300.4 440.4,299.4 423.5,319.5 519.4,318.5" fill="rgb(21,21,22)"/><polygon points="316.8,103.0 328.9,218.3 329.0,235.4 317.2,122.1" fill="rgb(12,41,156)"/><polygon points="368.1,284.1 361.0,240.2 354.0,270.1 362.2,309.9" fill="rgb(71,71,72)"/><polygon points="163.7,337.1 244.9,309.3 267.4,327.2 184.9,352.6" fill="rgb(136,136,137)"/><polygon points="337.3,94.8 338.7,216.7 338.7,232.4 337.4,112.9" fill="rgb(12,44,164)"/><polygon points="552.9,307.7 447.0,305.0 430.8,324.1 535.9,325.1" fill="rgb(24,24,25)"/><polygon points="357.4,285.5 354.0,233.2 349.3,262.9 353.5,311.5" fill="rgb(93,93,94)"/><polygon points="166.7,353.1 244.7,314.8 269.1,330.8 189.6,366.7" fill="rgb(159,159,160)"/><polygon points="357.9,88.6 348.3,216.3 348.5,230.4 357.8,105.7" fill="rgb(12,47,173)"/><polygon points="347.7,286.9 346.7,225.7 344.5,255.0 345.8,312.7" fill="rgb(116,116,117)"/><polygon points="568.7,316.2 453.0,311.0 437.7,329.1 551.9,332.9" fill="rgb(30,30,31)"/><polygon points="171.3,367.7 244.8,319.6 271.0,333.4 195.7,379.3" fill="rgb(178,178,179)"/><polygon points="378.2,84.5 357.4,217.2 358.1,229.7 378.2,100.5" fill="rgb(12,51,183)"/><polygon points="338.9,288.1 339.0,217.9 339.3,246.4 339.2,313.5" fill="rgb(140,140,141)"/><polygon points="177.4,380.9 245.4,323.8 273.2,335.1 203.1,390.1" fill="rgb(192,192,193)"/><polygon points="583.4,325.9 458.3,317.1 444.1,334.5 567.0,342.0" fill="rgb(40,40,41)"/><polygon points="397.9,82.6 365.9,219.4 367.4,230.2 398.3,97.4" fill="rgb(12,55,194)"/><polygon points="330.9,289.1 330.7,209.8 333.6,237.2 333.4,313.9" fill="rgb(163,163,164)"/><polygon points="184.6,392.5 246.0,327.3 275.3,335.8 211.4,399.2" fill="rgb(199,199,200)"/><polygon points="323.5,289.7 321.6,201.6 327.1,227.6 328.4,313.6" fill="rgb(181,181,182)"/><polygon points="192.8,402.4 246.8,330.2 277.2,335.8 220.5,406.4" fill="rgb(199,199,200)"/><polygon points="596.7,336.7 462.6,323.6 449.8,340.3 581.0,352.3" fill="rgb(55,55,56)"/><polygon points="416.6,82.9 373.7,222.8 376.3,232.0 417.7,96.5" fill="rgb(12,60,205)"/><polygon points="316.8,290.0 311.6,193.5 319.7,217.6 323.9,312.7" fill="rgb(194,194,195)"/><polygon points="201.7,410.5 247.5,332.6 278.8,335.1 230.0,411.7" fill="rgb(191,191,192)"/><polygon points="434.0,85.4 380.5,227.3 384.5,234.9 436.2,97.7" fill="rgb(12,64,215)"/><polygon points="608.3,348.6 465.9,330.1 454.5,346.4 593.4,363.8" fill="rgb(73,73,74)"/><polygon points="310.4,290.0 300.7,185.6 311.1,207.6 319.8,311.2" fill="rgb(200,200,201)"/><polygon points="211.1,417.1 248.2,334.7 280.0,333.9 239.6,415.3" fill="rgb(176,176,177)"/><polygon points="449.8,90.1 386.4,232.9 392.0,239.0 453.3,101.0" fill="rgb(12,68,225)"/><polygon points="304.4,289.6 288.6,178.3 301.3,197.9 315.9,309.1" fill="rgb(198,198,199)"/><polygon points="220.7,422.0 248.7,336.7 280.7,332.5 249.2,417.2" fill="rgb(156,156,157)"/><polygon points="617.7,361.2 467.8,336.8 458.2,352.8 603.9,376.3" fill="rgb(95,95,96)"/><polygon points="463.6,96.8 391.2,239.5 398.7,244.2 468.8,106.4" fill="rgb(12,71,233)"/><polygon points="298.6,289.1 275.3,171.9 290.0,188.8 312.1,306.6" fill="rgb(188,188,189)"/><polygon points="230.4,425.4 249.1,338.7 281.0,331.0 258.5,417.5" fill="rgb(133,133,134)"/><polygon points="292.8,288.4 260.8,166.5 277.3,180.5 308.1,303.6" fill="rgb(173,173,174)"/><polygon points="379.8,369.9 414.5,478.0 434.0,493.6 400.5,384.1" fill="rgb(23,23,24)"/><polygon points="475.2,105.5 395.0,246.8 404.6,250.3 482.4,113.7" fill="rgb(12,74,241)"/><polygon points="376.4,378.5 412.3,492.9 429.6,508.9 394.4,392.6" fill="rgb(29,29,30)"/><polygon points="383.3,361.2 415.3,463.5 436.8,478.4 406.6,375.3" fill="rgb(20,20,21)"/><polygon points="372.9,387.0 408.5,507.9 423.6,524.2 388.1,400.8" fill="rgb(38,38,39)"/><polygon points="387.1,352.4 415.0,449.4 438.4,463.5 412.9,366.1" fill="rgb(19,19,20)"/><polygon points="369.1,395.4 402.9,522.9 415.6,539.2 381.6,408.6" fill="rgb(51,51,52)"/><polygon points="391.4,343.5 413.8,435.9 438.9,449.1 419.5,356.7" fill="rgb(19,19,20)"/><polygon points="624.7,374.6 468.5,343.4 460.6,359.4 612.2,389.6" fill="rgb(12,67,223)"/><polygon points="286.9,287.8 245.2,162.6 263.1,173.6 303.9,300.5" fill="rgb(152,152,153)"/><polygon points="239.9,427.5 249.5,340.9 280.9,329.7 267.4,416.6" fill="rgb(109,109,110)"/><polygon points="396.3,334.4 412.0,422.9 438.6,435.1 426.5,346.9" fill="rgb(19,19,20)"/><polygon points="364.9,403.5 395.3,537.6 405.5,553.6 374.7,415.8" fill="rgb(69,69,70)"/><polygon points="484.4,115.9 397.7,254.9 409.5,257.2 493.9,122.9" fill="rgb(186,186,187)"/><polygon points="401.9,325.1 409.8,410.6 437.7,421.7 434.0,336.7" fill="rgb(19,19,20)"/><polygon points="360.0,411.2 385.5,551.6 393.2,567.2 367.2,422.5" fill="rgb(90,90,91)"/><polygon points="281.0,287.2 228.5,160.4 247.6,168.2 299.3,297.3" fill="rgb(129,129,130)"/><polygon points="408.4,315.5 407.5,398.9 436.4,408.8 442.0,326.0" fill="rgb(19,19,20)"/><polygon points="354.5,418.4 373.5,564.7 378.7,579.5 359.2,428.3" fill="rgb(114,114,115)"/><polygon points="491.1,127.8 399.5,263.5 413.7,264.9 503.1,133.7" fill="rgb(197,197,198)"/><polygon points="249.2,428.5 249.8,343.7 280.4,328.8 275.7,414.5" fill="rgb(86,86,87)"/><polygon points="274.9,287.1 211.0,160.3 230.8,164.8 294.3,294.3" fill="rgb(104,104,105)"/><polygon points="415.8,305.4 405.2,387.8 434.9,396.4 450.4,314.8" fill="rgb(21,21,22)"/><polygon points="348.2,425.0 359.1,576.5 361.8,590.2 350.5,433.3" fill="rgb(138,138,139)"/><polygon points="628.9,388.3 467.6,349.9 461.7,366.1 617.9,403.5" fill="rgb(12,71,232)"/><polygon points="495.1,141.0 400.5,272.4 417.0,273.2 509.9,145.9" fill="rgb(200,200,201)"/><polygon points="424.0,294.7 403.1,377.2 433.3,384.4 459.3,303.0" fill="rgb(24,24,25)"/><polygon points="268.6,287.4 192.8,162.4 213.0,163.7 288.7,291.7" fill="rgb(81,81,82)"/><polygon points="341.0,430.7 342.3,586.6 342.6,598.9 341.2,437.3" fill="rgb(161,161,162)"/><polygon points="432.9,283.4 401.3,366.9 431.7,373.0 468.4,290.5" fill="rgb(31,31,32)"/><polygon points="258.1,428.5 250.4,347.1 279.8,328.7 283.3,411.6" fill="rgb(65,65,66)"/><polygon points="496.5,155.2 400.8,281.6 419.7,281.9 514.1,159.3" fill="rgb(196,196,197)"/><polygon points="262.2,288.3 174.3,167.0 194.4,165.1 282.7,289.8" fill="rgb(62,62,63)"/><polygon points="442.4,271.3 400.0,357.1 430.3,361.9 477.5,277.4" fill="rgb(41,41,42)"/><polygon points="333.0,435.5 323.4,594.5 321.4,605.2 331.4,440.1" fill="rgb(180,180,181)"/><polygon points="495.3,170.1 400.6,290.9 421.7,291.1 516.0,173.5" fill="rgb(184,184,185)"/><polygon points="452.1,258.5 399.1,347.4 428.9,351.1 486.3,263.6" fill="rgb(56,56,57)"/><polygon points="255.7,290.1 155.6,174.3 175.4,169.3 276.3,288.6" fill="rgb(45,45,46)"/><polygon points="491.9,185.4 400.1,300.3 423.3,300.6 515.5,188.5" fill="rgb(167,167,168)"/><polygon points="461.8,245.0 398.6,337.9 427.8,340.6 494.6,249.2" fill="rgb(75,75,76)"/><polygon points="461.4,372.8 620.7,417.8 629.9,402.1 465.3,356.2" fill="rgb(12,74,239)"/><polygon points="266.5,427.7 251.3,351.3 279.1,329.4 290.2,408.1" fill="rgb(48,48,49)"/><polygon points="486.5,200.7 399.5,309.8 424.6,310.3 512.8,203.7" fill="rgb(145,145,146)"/><polygon points="471.0,230.8 398.6,328.5 426.7,330.3 502.1,234.3" fill="rgb(97,97,98)"/><polygon points="324.2,439.1 302.4,600.0 298.4,608.7 321.0,441.6" fill="rgb(193,193,194)"/><polygon points="479.4,215.9 399.0,319.1 425.7,320.2 508.2,219.1" fill="rgb(121,121,122)"/><polygon points="249.2,292.8 137.2,184.4 156.2,176.5 269.5,288.5" fill="rgb(34,34,35)"/><polygon points="314.7,441.4 279.7,602.6 273.8,609.0 310.2,441.6" fill="rgb(200,200,201)"/><polygon points="242.9,296.6 119.4,197.3 137.4,186.7 262.5,289.5" fill="rgb(26,26,27)"/><polygon points="274.6,426.4 252.9,356.6 278.8,331.3 296.4,404.1" fill="rgb(36,36,37)"/><polygon points="236.8,301.5 102.7,213.1 119.3,200.0 255.6,291.9" fill="rgb(22,22,23)"/><polygon points="304.7,442.3 255.7,602.0 248.1,606.0 299.2,440.2" fill="rgb(198,198,199)"/><polygon points="459.6,379.3 620.2,432.0 627.5,415.6 461.5,362.0" fill="rgb(12,76,245)"/><polygon points="231.3,307.6 87.6,231.7 102.4,216.4 248.8,295.6" fill="rgb(12,39,152)"/><polygon points="294.3,441.7 230.7,598.0 221.9,599.3 288.2,437.2" fill="rgb(190,190,191)"/><polygon points="226.5,314.7 74.3,252.9 87.2,235.8 242.4,300.7" fill="rgb(12,37,147)"/><polygon points="282.2,424.8 255.3,363.0 279.0,334.5 301.9,400.1" fill="rgb(27,27,28)"/><polygon points="283.8,439.5 205.2,590.4 195.6,588.9 277.4,432.6" fill="rgb(174,174,175)"/><polygon points="222.5,323.0 63.4,276.5 74.1,257.9 236.7,307.1" fill="rgb(12,36,145)"/><polygon points="273.3,435.8 180.0,579.1 170.0,574.8 267.1,426.6" fill="rgb(154,154,155)"/><polygon points="219.6,332.2 55.2,302.2 63.5,282.6 231.8,314.9" fill="rgb(12,36,145)"/><polygon points="217.8,342.2 50.1,329.7 55.9,309.3 227.9,323.8" fill="rgb(12,37,148)"/><polygon points="263.1,430.6 155.5,564.3 145.5,557.1 257.4,419.1" fill="rgb(12,69,228)"/><polygon points="456.3,385.6 616.4,445.9 621.5,428.5 456.2,367.4" fill="rgb(12,77,249)"/><polygon points="289.5,423.0 259.0,370.7 280.1,339.1 307.0,396.0" fill="rgb(22,22,23)"/><polygon points="217.4,352.8 48.3,358.3 51.6,337.8 225.3,333.8" fill="rgb(12,39,152)"/><polygon points="253.4,423.9 132.4,546.0 122.9,536.1 248.6,410.4" fill="rgb(12,65,218)"/><polygon points="218.4,363.9 50.0,387.7 50.9,367.5 224.1,344.5" fill="rgb(12,41,159)"/><polygon points="244.6,415.9 111.3,524.7 102.6,512.2 240.9,400.6" fill="rgb(12,61,208)"/><polygon points="220.8,375.0 55.4,417.2 53.9,397.7 224.4,355.7" fill="rgb(12,45,167)"/><polygon points="236.7,406.8 92.6,500.6 85.3,485.9 234.5,390.0" fill="rgb(12,57,197)"/><polygon points="224.7,386.1 64.4,446.3 60.6,428.0 226.2,367.3" fill="rgb(12,48,176)"/><polygon points="230.1,396.8 76.8,474.3 71.2,457.6 229.6,378.8" fill="rgb(12,52,186)"/><polygon points="296.6,421.2 264.2,379.6 282.5,345.3 311.6,392.3" fill="rgb(20,20,21)"/><polygon points="451.6,391.4 608.9,459.0 611.8,440.2 449.5,372.1" fill="rgb(12,78,250)"/><polygon points="303.5,419.6 271.2,389.7 286.6,353.0 316.0,389.0" fill="rgb(19,19,20)"/><polygon points="445.4,396.7 597.8,470.9 598.5,450.5 441.6,376.1" fill="rgb(12,78,249)"/><polygon points="310.5,418.2 280.4,401.0 292.6,362.2 320.3,386.2" fill="rgb(19,19,20)"/><polygon points="438.1,401.4 583.1,481.2 581.6,458.8 432.7,379.3" fill="rgb(12,76,246)"/><polygon points="317.6,417.1 292.1,413.1 300.9,372.8 324.8,384.0" fill="rgb(19,19,20)"/><polygon points="429.6,405.3 565.0,489.4 561.5,464.8 423.1,381.7" fill="rgb(12,74,241)"/><polygon points="325.0,416.3 306.3,425.9 311.9,384.4 329.6,382.5" fill="rgb(19,19,20)"/><polygon points="332.8,415.9 323.2,438.9 325.7,396.9 334.9,381.6" fill="rgb(20,20,21)"/><polygon points="420.4,408.6 544.0,495.3 538.7,468.2 412.9,383.3" fill="rgb(12,72,234)"/><polygon points="341.1,415.6 342.7,451.8 342.3,409.7 340.8,381.3" fill="rgb(21,21,22)"/><polygon points="410.4,411.1 520.4,498.6 513.7,468.9 402.5,384.1" fill="rgb(12,68,226)"/><polygon points="349.9,415.6 364.6,464.0 361.7,422.4 347.5,381.5" fill="rgb(25,25,26)"/><polygon points="400.1,413.0 494.9,499.0 487.4,466.8 392.0,384.4" fill="rgb(12,64,216)"/><polygon points="359.2,415.5 388.7,475.0 383.7,434.5 354.9,382.0" fill="rgb(33,33,34)"/><polygon points="389.6,414.3 468.2,496.8 460.4,462.0 381.9,384.1" fill="rgb(12,60,206)"/><polygon points="369.0,415.4 414.4,484.4 407.9,445.5 363.2,382.8" fill="rgb(44,44,45)"/><polygon points="379.2,415.0 441.2,491.8 433.7,454.8 372.2,383.5" fill="rgb(60,60,61)"/></svg></section>
+<!-- STUDIO-SHOWCASE:START -->
+<section id="work" class="home-showcase" data-project-switcher data-active="wine" aria-labelledby="home-showcase-title"><div class="home-showcase-heading"><h2 id="home-showcase-title">Selected studies</h2><p>Book a table, estimate an installation<br>or plan a first appointment.</p></div><a class="home-showcase-link" data-project-link href="/work-with-us/concepts/harbour-and-vine/" aria-label="Harbour & Vine Explore concept for a fictional business"><div class="home-showcase-image" data-showcase-field><img src="/assets/immutable/rouge-768.4768cff4895c.webp" srcset="/assets/immutable/rouge-768.4768cff4895c.webp 768w, /assets/immutable/rouge.b0798f3f9aa4.webp 1024w" sizes="(max-width:700px) calc(100vw - 40px), 90vw" alt="A glass of red wine from above" width="1024" height="1024" loading="eager" fetchpriority="high"></div><div class="home-showcase-caption"><span data-project-name>Harbour & Vine</span><span>Explore concept <span aria-hidden="true">↗</span></span></div></a><div class="home-showcase-tabs" aria-label="Choose a fictional website concept"><button type="button" data-project="wine" aria-pressed="true">Harbour & Vine<span>Hospitality / Table booking</span></button><button type="button" data-project="volt" aria-pressed="false">Volt & Co.<span>Electrical / Quote tool</span></button><button type="button" data-project="physio" aria-pressed="false">Still Room<span>Healthcare / Appointments</span></button></div><p class="home-concept-note">Self-initiated concepts, not client commissions. <a href="/work-with-us/#proof">See the work and how we approach it.</a></p></section>
 <!-- STUDIO-SHOWCASE:END -->
 
-  <!-- (01) THE STUDIO -->
-  <section id="studio">
-    <div class="wrap">
-      <div class="index-head reveal">
-        <span class="num">(01)</span>
-        <span class="lbl">The studio</span>
-      </div>
-      <div class="statement-grid">
-        <p class="statement reveal">We make a few things and try to make them <em>properly</em>. <span class="dim">No dark patterns, no data resale, no feature bloat.</span></p>
-        <p class="statement-note reveal">Brand Name Changes is an independent software studio. We work across music, markets, property and story — a handful of products, each built to feel fast and to get out of the way of the work.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- (02) PRODUCTS -->
-  <section id="products">
-    <div class="wrap">
-      <div class="index-head reveal">
-        <span class="num">(02)</span>
-        <span class="lbl">Products</span>
-      </div>
-      <!-- Only Cadence is live/linked. Others are in development — confirm the one-line descriptors. -->
-      <div class="products reveal">
-        <a class="product-row live" href="/cadence/">
-          <span class="p-num">01</span>
-          <span class="p-name">Cadence</span>
-          <span class="p-desc">The songwriter's workspace — rhymes, structure and recording in one editor.</span>
-          <span class="p-status">Live · iOS &amp; Android</span>
-          <span class="p-arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="product-row">
-          <span class="p-num">02</span>
-          <span class="p-name">Quantdesk</span>
-          <span class="p-desc">Systematic trading, risk-first.</span>
-          <span class="p-status">In development</span>
-        </div>
-        <div class="product-row">
-          <span class="p-num">03</span>
-          <span class="p-name">Propintel</span>
-          <span class="p-desc">Property intelligence and market data.</span>
-          <span class="p-status">In development</span>
-        </div>
-        <div class="product-row">
-          <span class="p-num">04</span>
-          <span class="p-name">Narrative Studio</span>
-          <span class="p-desc">Tools for storytellers and long-form writing.</span>
-          <span class="p-status">In development</span>
-        </div>
-        <div class="product-row">
-          <span class="p-num">05</span>
-          <span class="p-name">SolarReach</span>
-          <span class="p-desc">Software for the clean-energy transition.</span>
-          <span class="p-status">In development</span>
-        </div>
-        <div class="product-row">
-          <span class="p-num">06</span>
-          <span class="p-name">Loom</span>
-          <span class="p-desc">Infinite-canvas multi-agent harness — oversight for parallel local-model development.</span>
-          <span class="p-status">In development</span>
-        </div>
-        <div class="product-row">
-          <span class="p-num">07</span>
-          <span class="p-name">CloMe</span>
-          <span class="p-desc">Image-to-3D render and manufacturable tech-pack engine.</span>
-          <span class="p-status">In development</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="business-band" id="for-businesses">
-    <div class="wrap">
-      <div class="index-head"><span class="num">(03)</span><span class="lbl">For businesses</span></div>
-      <div class="business-inner"><h2>A useful first step.<br>At no cost.</h2><div><p>Tell us about your business. We’ll send a short video mock-up of what your site or tool could look like, at no cost and with no obligation.</p><a href="/work-with-us/#enquiry">Start with a free mock-up →</a></div></div>
-    </div>
-  </section>
+  <section id="studio"><div class="wrap">
+    <div class="index-head"><span class="lbl">The studio</span></div>
+    <div class="statement-grid"><p class="statement">One team for the interface and the <em>engineering.</em></p><p class="statement-note">Based in Bristol, we work in person in Bristol and London, and remotely across the UK. Bring us a brief, a prototype or a process you want to replace.</p></div>
+  </div></section>
 <!-- STUDIO-LOCAL:START --><nav class="studio-local-links" aria-label="Where we work"><span>BNC Studio is based in Bristol. Working with businesses in London and remotely.</span><a href="/work-with-us/bristol/">Bristol services ↗</a><a href="/work-with-us/london/">London services ↗</a><a href="tel:+447477774432">07477 774432</a></nav><!-- STUDIO-LOCAL:END -->
-  <!-- (04) PRACTICE -->
-  <section id="practice">
-    <div class="wrap">
-      <div class="index-head reveal">
-        <span class="num">(04)</span>
-        <span class="lbl">Practice</span>
-      </div>
-      <div class="features cols-3">
-        <div class="feature reveal tilt">
-          <div class="ic">✳</div>
-          <div><h3>Focus over features</h3><p>Every screen earns its place. The fastest path from idea to done.</p></div>
-        </div>
-        <div class="feature reveal tilt">
-          <div class="ic">◇</div>
-          <div><h3>Your data is yours</h3><p>Offline-first by design. We never sell data or load ad SDKs. Your work stays on your device.</p></div>
-        </div>
-        <div class="feature reveal tilt">
-          <div class="ic">↯</div>
-          <div><h3>Built to feel fast</h3><p>Native, responsive, quiet. Tools that respond at the speed of thought.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="inner reveal">
-        <span class="eyebrow" style="justify-content:center;">Get started</span>
-        <h2 style="margin-top:18px;">Start writing in Cadence.</h2>
-        <p class="lede">On iPhone and iPad, write unlimited songs locally, record, arrange and export for free. Private sync is optional and paid. On Android, check the offer in your installed version. Export important recordings before changing devices. Available now on iPhone, iPad and Android.</p>
-        <div class="actions">
-          <a class="btn btn-primary magnetic" href="/cadence/">Explore Cadence</a>
-          <a class="btn btn-ghost magnetic" href="/support">Get support</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   </main>
   <!-- FOOTER -->
   <footer class="footer">
@@ -702,13 +639,13 @@ html:has(.studio-page){scroll-behavior:auto}
           <a class="brand" href="/" aria-label="BNC — Brand Name Changes home">
             <span class="logotype">Brand Name Changes</span>
           </a>
-          <p style="max-width:38ch; font-size:0.92rem; margin-top:14px;">An independent software studio. The name keeps changing — the craft doesn't.</p>
+          <p style="max-width:38ch; font-size:0.92rem; margin-top:14px;">BNC Studio · Bristol, UK</p>
         </div>
         <div>
-          <h3 class="footer-label">Products</h3>
+          <h3 id="products" class="footer-label">Products</h3>
           <a href="/cadence/">Cadence</a>
-          <a href="/cadence/#pro">Local writing and sync</a>
-          <a href="#products">All products</a>
+
+
         </div>
         <div>
           <h3 class="footer-label">Company</h3>
