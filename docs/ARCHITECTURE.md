@@ -193,3 +193,5 @@ The studio builder owns the homepage hero and services showcase. The identity is
 ### Studio studies
 
 The generator renders each business from `content/concept-layouts.mjs`. Concept-only CSS in `direction.css` and motion in `effects/chapters.mjs` keep the circular label, architectural trace and movement silhouettes off the marketing pages. Scroll position drives the compositions directly. The lighting assembly draws on demand while visible. The preview switcher uses still images, and the homepage build fingerprints its initial wine image at two widths.
+
+The studio generator inlines the local stride SVG for individual pose control. Secondary scenes use the same scroll frame as the opening artwork. Menu and estimate selections drive matching SVG illustrations. Without a live renderer, Volt’s assembly control displays a static sectional drawing at the selected separation.

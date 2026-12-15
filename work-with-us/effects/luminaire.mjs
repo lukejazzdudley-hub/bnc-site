@@ -24,8 +24,8 @@ export async function mountLuminaire(host){
  const wire=(a,b,radius,material)=>{const direction=new T.Vector3().subVectors(b,a);const mesh=new T.Mesh(new T.CylinderGeometry(radius,radius,direction.length(),8),material);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),direction.normalize());return mesh;};
  const top=new T.Vector3(0,2.15,0);
  for(let i=0;i<3;i++){const a=i/3*Math.PI*2;housing.add(wire(new T.Vector3(Math.cos(a)*1.3,.11,Math.sin(a)*1.3),top,.006,brass));}
- const canopy=new T.Mesh(new T.CylinderGeometry(.19,.19,.09,48),metal);canopy.position.y=2.2;root.add(canopy);
- root.add(wire(new T.Vector3(0,2.24,0),new T.Vector3(0,3.5,0),.009,dark));
+ const canopy=new T.Mesh(new T.CylinderGeometry(.19,.19,.09,48),metal);canopy.position.y=2.2;housing.add(canopy);
+ housing.add(wire(new T.Vector3(0,2.24,0),new T.Vector3(0,3.5,0),.009,dark));
  const rim=new T.Mesh(new T.TorusGeometry(1.43,.012,8,128),brass);rim.rotation.x=Math.PI/2;rim.position.y=.09;housing.add(rim);
  const key=new T.DirectionalLight(0xeef8dc,3);key.position.set(-3,5,4);scene.add(key);
  const fill=new T.DirectionalLight(0xff7845,1.3);fill.position.set(5,1,-3);scene.add(fill);
@@ -39,7 +39,7 @@ export async function mountLuminaire(host){
   if(Math.max(Math.abs(tx-x),Math.abs(ty-y),Math.abs(energy-targetEnergy),Math.abs(assembly-targetAssembly))<.001)return;
  }frame=requestAnimationFrame(render);};
  const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};const start=()=>{if(!frame&&!disposed&&visible&&!document.hidden&&!preference.matches&&!lost)frame=requestAnimationFrame(render);};
- const resize=()=>{const box=host.getBoundingClientRect();if(!box.width||!box.height)return;renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;camera.position.z=box.width/box.height<.8?8.8:6.7;camera.updateProjectionMatrix();start();};
+ const resize=()=>{const box=host.getBoundingClientRect();if(!box.width||!box.height)return;renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;camera.position.z=camera.aspect<.8?8.8:6.7;camera.lookAt(0,.45,0);camera.updateProjectionMatrix();start();};
  const sizing=new ResizeObserver(resize);sizing.observe(host);resize();const observing=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;visible?start():stop();});observing.observe(host);
  const move=event=>{if(event.pointerType==='touch')return;const r=host.getBoundingClientRect();tx=(event.clientX-r.left)/r.width-.5;ty=(event.clientY-r.top)/r.height-.5;start();};const leave=()=>{tx=ty=0;start();};host.addEventListener('pointermove',move,{passive:true});host.addEventListener('pointerleave',leave);
  const visibility=()=>document.hidden?stop():start();document.addEventListener('visibilitychange',visibility);const reduced=()=>{canvas.hidden=preference.matches;preference.matches?stop():start();};preference.addEventListener('change',reduced);

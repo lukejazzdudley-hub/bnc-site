@@ -1,6 +1,8 @@
 const form=document.querySelector('.concept-demo');
 if(form){
  const steps=[...form.querySelectorAll('.demo-step')],confirmation=form.querySelector('.demo-confirmation'),reset=form.querySelector('[data-reset]');
+ const title=document.querySelector('#demo-title');
+ const originalTitle=title.textContent;
  let current=0;
  form.addEventListener('submit',e=>e.preventDefault());
  const value=name=>form.elements.namedItem(name)?.value||'';
@@ -23,6 +25,8 @@ if(form){
  };
  const show=()=>{
   availability();
+  form.classList.remove('complete');
+  title.textContent=originalTitle;
   form.querySelectorAll('.demo-progress span').forEach((label,i)=>label.classList.toggle('active',i===current));
   steps.forEach((step,i)=>{step.hidden=i!==current;});
   const summary=form.querySelector('[data-summary]');
@@ -78,10 +82,16 @@ if(form){
   };
  }
  form.querySelector('[data-confirm]')?.addEventListener('click',()=>{
+  form.classList.add('complete');
   steps.forEach(step=>{step.hidden=true;});
   const details=form.dataset.demo==='wine'?`${value('party')} · ${value('date')} · ${value('time')}${meal()}`:`${value('treatment')} · ${value('practitioner')} · ${value('slot')}`;
-  confirmation.textContent=`${details}. This is a demo. No appointment or table has been booked.`;
-  confirmation.focus();reset.hidden=false;
+  const dining=form.dataset.demo==='wine';
+  title.textContent=dining?'Your table plan':'Your visit plan';
+  const note=document.createElement('small');
+  note.textContent=dining?'This is a demo. No table has been reserved.':'This is a demo. No appointment has been booked.';
+  confirmation.replaceChildren(details,note);
+  reset.textContent=dining?'Plan another evening':'Choose another visit';
+  reset.hidden=false;confirmation.focus();
  });
  form.addEventListener('change',()=>{const result=form.querySelector('.quote-result');if(result)result.textContent='';});
  form.addEventListener('prepare',event=>{
@@ -102,5 +112,5 @@ document.querySelector('[data-close-demo]')?.addEventListener('click',()=>dialog
 dialog?.addEventListener('close',()=>{document.documentElement.style.removeProperty('overflow');opener?.focus();});
 dialog?.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
 
-import {mountConceptMotion} from './effects/concept-motion.mjs?v=20261215-process';
+import {mountConceptMotion} from './effects/concept-motion.mjs?v=20261215-chapters';
 mountConceptMotion({openDemo});

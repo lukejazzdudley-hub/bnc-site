@@ -44,7 +44,12 @@ const base=process.env.BNC_PREVIEW_URL||'http://127.0.0.1:8000';
    const ctx=await browser.newContext({reducedMotion:fallback==='reduced'?'reduce':'no-preference'});
    if(fallback==='no-webgl')await ctx.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:original.call(this,type,...args);};});
    if(fallback==='save-data')await ctx.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
-   const p=await ctx.newPage();for(const slug of ['harbour-and-vine','volt-and-co','still-room']){await p.goto(`${base}/work-with-us/concepts/${slug}/`);assert.equal(await p.locator('canvas:visible').count(),0);const image=p.locator('.pour>img,.electric-light-scene>img,.exposure>img');await image.evaluate(e=>e.decode());assert.ok(await image.isVisible());await p.locator('[data-open-demo]').first().click();assert.ok(await p.getByRole('dialog').isVisible());}
+   const p=await ctx.newPage();for(const slug of ['harbour-and-vine','volt-and-co','still-room']){await p.goto(`${base}/work-with-us/concepts/${slug}/`);assert.equal(await p.locator('canvas:visible').count(),0);const image=p.locator('.pour>img,.electric-light-scene>img,.exposure>img');await image.evaluate(e=>e.decode());assert.ok(await image.isVisible());if(slug==='volt-and-co'){
+     await p.locator('#assembly-level').fill('0');
+     await p.locator('#assembly-level').dispatchEvent('input');
+     assert.ok(await p.locator('.ring-section').isVisible());
+    }
+    await p.locator('[data-open-demo]').first().click();assert.ok(await p.getByRole('dialog').isVisible());}
    report.fallbacks.push(`${fallback}: three complete poster layouts and working dialogs`);await ctx.close();
   }
   fs.writeFileSync('docs/services/MOTION-RESULTS.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

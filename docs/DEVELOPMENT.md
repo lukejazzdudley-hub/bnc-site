@@ -385,3 +385,5 @@ Run `node scripts/verify_studio_controls.cjs` with the installed Playwright path
 The studio browser suite checks that client pages exclude product demos, the studio artwork responds to input and changes to sample availability. The motion suite checks unchanged preview pixels on hover, menu changes, lighting, appointment selection and fallback layouts. Regenerate concept preview WebPs from the 1440 × 900 viewport after fonts and motion settle.
 
 For changes to the studies, run `node scripts/build_studio_pages.mjs` and set `BNC_PREVIEW_URL` to the local preview origin. Run `node scripts/verify_studio_browser.cjs` and `node scripts/verify_studio_motion.cjs`. Review both endpoints of the comparison, the opening frames at phone and desktop widths and the return to the top after scrolling. Keep the trace aligned with the photograph using the same centred crop on both layers.
+
+The concept browser checks include 600, 714 and 790 px widths to catch intermediate layout changes. Review the wine image width, console clearance and visit row alignment. The motion suite also checks the exploded view with WebGL disabled, data saving and reduced motion.

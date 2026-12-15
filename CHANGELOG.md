@@ -2,6 +2,8 @@
 
 ## BNC Studio
 
+- Explore a menu with illustrated place settings, switch between electrical plans and follow Still Room’s movement drawings through appointment selection. The light assembly also works as a diagram without WebGL.
+
 - Read the three stages of a Volt & Co. installation in order, with clear spacing on phones and tablets.
 
 - Follow each study’s visual style through booking and estimates. Still Room now carries its movement illustrations into appointment selection.

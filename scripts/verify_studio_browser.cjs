@@ -13,10 +13,20 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
  const routes=[['home','/'],['services','/work-with-us/'],['contact','/contact/'],['bristol','/work-with-us/bristol/'],['london','/work-with-us/london/'],['harbour','/work-with-us/concepts/harbour-and-vine/'],['volt','/work-with-us/concepts/volt-and-co/'],['still-room','/work-with-us/concepts/still-room/']];
  for(const [name,route]of routes){
-  for(const width of [320,375,390,430,768,1024,1440]){
+  for(const width of [320,375,390,430,...(['volt','harbour','still-room'].includes(name)?[600,714,790]:[]),768,1024,1440]){
    await page.setViewportSize({width,height:width<700?844:1000});await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
    const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dimensions.scroll<=dimensions.width,`${name} overflow at ${width}`);report.responsive.push({name,width,...dimensions});
+   if(name==='harbour'){
+    const art=page.locator('.wine-sequence-art');
+    assert.ok((await art.locator('img').boundingBox()).width>=(await art.boundingBox()).width-1);
+   }
+   if(name==='still-room'){
+    const arrows=await page.locator('[data-treatment]').evaluateAll(rows=>rows.map(row=>row.getBoundingClientRect().right-row.lastElementChild.getBoundingClientRect().right));
+    assert.ok(arrows.every(gap=>gap>=-1&&gap<45));
+   }
    if(name==='volt'){
+    const consoleBox=await page.locator('.volt-live-panel').boundingBox();
+    assert.ok(consoleBox.y+consoleBox.height<=(await page.locator('.electric-services').boundingBox()).y);
     const process=page.locator('#electrical-approach');
     assert.equal(await process.locator('svg').count(),0);
     const boxes=await process.locator('li').evaluateAll(rows=>rows.map(r=>r.getBoundingClientRect()));
@@ -63,7 +73,7 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await page.locator('[data-treatment="Follow-up"]').click();
  await page.locator('[data-next]').first().click();
  await checkDialog('rgb(24, 44, 64)','rgb(216, 230, 237)','rgb(24, 44, 64)');
- await page.locator('.stride img').evaluate(img=>img.decode());
+ assert.equal(await page.locator('.stride svg use').count(),5);
  await page.selectOption('#practitioner',{index:1});
  await page.locator('[data-next]').last().click();
  assert.match(await page.locator('[data-summary]').innerText(),/Sam.*£55/);
@@ -72,11 +82,16 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  const nativeContext=await browser.newContext({javaScriptEnabled:false});await wire(nativeContext);const native=await nativeContext.newPage();await native.goto(base+'/contact/');await fill(native);await native.getByRole('button',{name:'Send enquiry'}).click();await native.waitForURL('**/contact/thanks/');assert.match(await native.locator('h1').innerText(),/one working day/);report.forms.push('native no-JS POST and fixed success redirect passed');await nativeContext.close();
  for(const [slug,label]of [['harbour-and-vine','Reserve a table'],['still-room','Find an appointment']]){
   await page.goto(`${base}/work-with-us/concepts/${slug}/`);await page.getByRole('button',{name:label,exact:false}).click();const dialog=page.getByRole('dialog');
-  await dialog.locator('[data-next]').first().click();await dialog.locator('.demo-step:not([hidden]) [data-next]').click();await dialog.locator('[data-confirm]').click();assert.match(await dialog.locator('.demo-confirmation').innerText(),/This is a demo/);await page.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);assert.equal(await page.getByRole('button',{name:label,exact:false}).evaluate(el=>el===document.activeElement),true);report.concepts.push(`${slug}: complete flow, Escape, focus return`);
+  await dialog.locator('[data-next]').first().click();await dialog.locator('.demo-step:not([hidden]) [data-next]').click();await dialog.locator('[data-confirm]').click();assert.match(await dialog.locator('.demo-confirmation').innerText(),/This is a demo/);
+  assert.equal(await dialog.locator('h2').innerText(),slug==='still-room'?'Your visit plan':'Your table plan');
+  await dialog.locator('[data-reset]').click();
+  assert.ok(await dialog.locator('.demo-step').first().isVisible());
+  await page.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);assert.equal(await page.getByRole('button',{name:label,exact:false}).evaluate(el=>el===document.activeElement),true);report.concepts.push(`${slug}: complete flow, Escape, focus return`);
  }
  await page.goto(base+'/work-with-us/concepts/volt-and-co/');
  await page.locator('[data-power-toggle]').click();assert.equal(await page.locator('#light-level').inputValue(),'0');assert.equal(await page.locator('[data-power-toggle]').getAttribute('aria-pressed'),'false');await page.locator('[data-power-toggle]').click();assert.equal(await page.locator('#light-level').inputValue(),'80');await page.locator('#light-level').fill('20');await page.locator('#light-level').dispatchEvent('input');assert.equal(await page.locator('output[for=light-level]').innerText(),'20%');
  await page.locator('#assembly-level').fill('0');await page.locator('#assembly-level').dispatchEvent('input');assert.equal(await page.locator('[data-luminaire]').getAttribute('data-assembly'),'0');await page.locator('#assembly-level').fill('100');await page.locator('#assembly-level').dispatchEvent('input');assert.equal(await page.locator('[data-luminaire]').getAttribute('data-assembly'),'100');await page.locator('[data-electrical-service=rewire]').click();assert.equal(await page.locator('[data-electrical-service=rewire]').getAttribute('aria-pressed'),'true');await page.getByRole('button',{name:'Get a quote',exact:false}).click();assert.equal(await page.locator('#job').inputValue(),'rewire');await page.getByRole('button',{name:'See demo estimate',exact:false}).click();assert.match(await page.locator('.quote-result').innerText(),/£3,000–4,500/);await page.check('.extras [value="lighting"]');await page.click('[data-quote]');
+ assert.equal(await page.locator('.plans').getAttribute('data-selected'),'rewire');
  await checkDialog('rgb(245, 242, 234)','rgb(16, 16, 17)','rgb(255, 98, 27)');
  assert.match(await page.locator('.quote-result').innerText(),/£3,180–4,800/);
  report.concepts.push('volt: accessible lighting and assembly controls, service selection and matching example estimate');
@@ -90,6 +105,7 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await page.locator('[data-menu=wine]').click();
  await page.getByRole('button',{name:'Add Albariño'}).click();
  assert.match(await page.locator('[data-bill]').innerText(),/£22/);
+ assert.equal(await page.locator('.place-setting').getAttribute('data-selected'),'wine');
  await page.click('.wine-menu-reserve');await page.click('[data-next]:visible');await page.click('[data-next]:visible');
  assert.match(await page.locator('[data-summary]').innerText(),/Crab on toast.*Albariño.*£22/);await page.keyboard.press('Escape');
  await page.click('[data-clear]');assert.match(await page.locator('[data-bill]').innerText(),/£0/);
