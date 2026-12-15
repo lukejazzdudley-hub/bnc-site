@@ -17,6 +17,7 @@ test('the launch copy explains free local notes without promising free cloud or 
     const faq = schema(page).find(node => node['@type'] === 'FAQPage');
     const answer = faq.mainEntity.find(q => /free.*Android|Android.*free/i.test(q.name))?.acceptedAnswer.text;
     assert.ok(answer);
+    assert.match(answer, /local writing update/i);
     assert.match(answer, /unlimited.*free|free.*unlimited/i);
     assert.match(answer, /on (?:your|the) (?:device|phone)/i);
     assert.doesNotMatch(answer, /planned|2026|this week|coming soon|Android.*export for free/i);
@@ -24,6 +25,7 @@ test('the launch copy explains free local notes without promising free cloud or 
     assert.doesNotMatch(page, /three free notes|free (?:this|next) week|now free on Android/i);
     assert.ok(schema(page).every(node=>!node.offers));
   }
+  assert.match(android.split('<h1>')[1].split('</header>')[0], /local writing update/i);
   assert.match(android, /io\.cadenceapp\.mobile/);
   assert.match(android, /Cadence: Rap Lyrics &amp; Rhymes/);
   assert.ok(android.includes('/cadence/#for-ai-agents'));
@@ -39,6 +41,7 @@ test('official product, publisher and Android guide references are consistent', 
   assert.ok(guide.description.includes('Android'));
   assert.ok(schema(comparison).find(node=>node['@type']==='Article').mentions.some(node=>node['@id']===productId));
   assert.ok(product.includes('href="#for-ai-agents"'));
+  assert.ok(!product.includes('Get free writing exercises by email'));
   assert.ok(product.includes('/cadence/songwriting-app-android/#free-local-writing'));
 });
 

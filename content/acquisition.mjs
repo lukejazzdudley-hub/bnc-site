@@ -24,7 +24,7 @@ export const acquisitionPages = [
     slug:'songwriting-app-android', linkTitle:'Songwriting app for Android: lyrics, beats & takes', title:'Free songwriting app for Android | Cadence',
     heading:'Write songs for free on Android.', android:true,
     description:'Keep unlimited song notes for free on Android. Write lyrics offline, find rhymes and loop your own beat in Cadence. Follow a verse from first line to demo.',
-    intro:'Write lyrics offline and keep unlimited drafts on your phone. Find rhymes while you loop the four bars where your verse comes in.',
+    intro:'With the local writing update, you can write lyrics offline and keep unlimited drafts on your phone. Find rhymes as you loop your verse.',
     body:`<section class="content" id="free-local-writing"><h2>What’s free in Cadence for Android?</h2>
 <p><strong>Write and save unlimited song notes on your phone.</strong> Start a new verse without deleting an old one. You can keep separate drafts of the same chorus without paying for more writing space.</p>
 <p>Look for <a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">Cadence: Rap Lyrics &amp; Rhymes on Google Play</a> by Brand Name Changes. Check recording, export and sync options in your version before a studio session. Keep a separate copy of any work you want to move to another phone.</p>
