@@ -52,7 +52,6 @@ body.concept-page.volt{--acid:#ff621b;--paper:#f5f2ea;background:#101011;color:v
 .volt .electric-service-list [aria-pressed=true],.volt .electric-steps span,.volt .electric-scroll{color:#ff803e}
 .volt .electric-showcase,.volt .volt-live-panel{background:#19191a;color:var(--paper)}
 .volt .volt-live-panel input{accent-color:#ff6729}
-.volt .electric-route .route-current{stroke:var(--acid)}
 /* Still Room — a movement portrait in a continuous sky */
 body.concept-page.physio,.physio .concept-notice,.physio .practice{background:#d8e6ed;color:#182c40}
 .practice{padding:24px 4vw;border-top:1px solid #172c4030}
@@ -113,8 +112,6 @@ body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
 .volt .electric-steps p span,.volt .electric-demo-note,.volt .electric-photo-label,.volt .volt-assembly,.volt .light-console,.volt .volt-power{color:#ede9db}
 .volt .electric-service-list button,.volt .volt-power-track,.volt .electric-signoff button,.volt .volt-live-panel{border-color:#ffffff55}
 .volt .electric-service-detail button{min-height:46px;font-size:14px}
-.volt .electric-route path{stroke:#ffffff38}
-.volt .electric-route path.route-current{stroke:#ff6729}
 .volt .electric-service-list button[aria-pressed=true]{color:#ff803e}
 .volt .electric-heading>p,.volt .electric-photo-label,.volt .volt-power,.volt .volt-assembly,.volt .electric-scroll,.volt .electric-demo-note{font-size:11px}
 .volt .electric-showcase .electric-light-scene{background:#19191a}
@@ -181,3 +178,15 @@ body.concept-page.volt{--volt-lime:#ff722e;--volt-dark:#101011}
  .demo-progress span{font-size:11px}
 }
 .concept-page .studio-skip:not(:focus){top:-100vh}
+
+/* Volt's process reads down a single numbered column. */
+.volt .volt-process{background:#101011;color:#f5f2ea;border-top:1px solid #ffffff40;padding:clamp(54px,7vw,126px) 5vw;display:grid;grid-template-columns:40% 1fr;gap:5vw;align-items:start}
+.volt-process h2{margin:0;font:700 clamp(55px,7.5vw,150px)/.89 'Volt Barlow',sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#ff6729}
+.volt-process ol{margin:0;padding:0;list-style:none;counter-reset:stage}
+.volt-process li{display:grid;grid-template-columns:clamp(38px,4vw,76px) 1fr;counter-increment:stage;border-top:1px solid #ffffff38;padding:clamp(20px,2vw,38px) 0}
+.volt-process li:first-child{border:none;padding-top:0}
+.volt-process li:last-child{padding-bottom:0}
+.volt-process li:before{content:counter(stage,decimal-leading-zero);font:13px/1.2 var(--mono);color:#ff803e;padding-top:.4em}
+.volt-process h3{font:600 clamp(22px,2.15vw,42px)/1.1 var(--sans);letter-spacing:-.045em;margin:0}
+.volt-process p{grid-column:2;font:400 clamp(15px,1.15vw,20px)/1.5 var(--sans);color:#c5c4bf;max-width:44ch;margin:10px 0 0}
+@media(max-width:720px){.volt .volt-process{grid-template-columns:1fr;gap:42px;padding-inline:6vw}.volt-process h2{font-size:15vw}}
