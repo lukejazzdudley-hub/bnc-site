@@ -23,6 +23,7 @@ if(form){
  };
  const show=()=>{
   availability();
+  form.querySelectorAll('.demo-progress span').forEach((label,i)=>label.classList.toggle('active',i===current));
   steps.forEach((step,i)=>{step.hidden=i!==current;});
   const summary=form.querySelector('[data-summary]');
   if(summary)summary.textContent=form.dataset.demo==='wine'?`${value('party')} · ${value('date')} · ${value('time')}${meal()}`:`${value('treatment')} with ${value('practitioner')} · ${visits[value('treatment')]}. `;

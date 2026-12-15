@@ -42,6 +42,11 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  }
  await page.goto(base+'/work-with-us/concepts/harbour-and-vine/');
  await page.locator('[data-open-demo]').first().click();
+ const checkDialog=async (ink,paper,action)=>{
+  const colours=await page.locator('dialog').evaluate(d=>[getComputedStyle(d).color,getComputedStyle(d).backgroundColor,getComputedStyle(d.querySelector('select')).color,getComputedStyle(d.querySelector('[data-next],[data-quote]')).backgroundColor]);
+  assert.deepEqual(colours,[ink,paper,ink,action]);
+ };
+ await checkDialog('rgb(104, 17, 35)','rgb(247, 240, 222)','rgb(104, 17, 35)');
  await page.selectOption('#party','6 people');
  await page.locator('[data-next]').first().click();
  assert.deepEqual(await page.locator('#dining-time option').allTextContents(),['18:00','20:30']);
@@ -50,6 +55,8 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await page.goto(base+'/work-with-us/concepts/still-room/');
  await page.locator('[data-treatment="Follow-up"]').click();
  await page.locator('[data-next]').first().click();
+ await checkDialog('rgb(24, 44, 64)','rgb(216, 230, 237)','rgb(24, 44, 64)');
+ await page.locator('.stride img').evaluate(img=>img.decode());
  await page.selectOption('#practitioner',{index:1});
  await page.locator('[data-next]').last().click();
  assert.match(await page.locator('[data-summary]').innerText(),/Sam.*£55/);
@@ -63,6 +70,7 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await page.goto(base+'/work-with-us/concepts/volt-and-co/');
  await page.locator('[data-power-toggle]').click();assert.equal(await page.locator('#light-level').inputValue(),'0');assert.equal(await page.locator('[data-power-toggle]').getAttribute('aria-pressed'),'false');await page.locator('[data-power-toggle]').click();assert.equal(await page.locator('#light-level').inputValue(),'80');await page.locator('#light-level').fill('20');await page.locator('#light-level').dispatchEvent('input');assert.equal(await page.locator('output[for=light-level]').innerText(),'20%');
  await page.locator('#assembly-level').fill('0');await page.locator('#assembly-level').dispatchEvent('input');assert.equal(await page.locator('[data-luminaire]').getAttribute('data-assembly'),'0');await page.locator('#assembly-level').fill('100');await page.locator('#assembly-level').dispatchEvent('input');assert.equal(await page.locator('[data-luminaire]').getAttribute('data-assembly'),'100');await page.locator('[data-electrical-service=rewire]').click();assert.equal(await page.locator('[data-electrical-service=rewire]').getAttribute('aria-pressed'),'true');await page.getByRole('button',{name:'Get a quote',exact:false}).click();assert.equal(await page.locator('#job').inputValue(),'rewire');await page.getByRole('button',{name:'See demo estimate',exact:false}).click();assert.match(await page.locator('.quote-result').innerText(),/£3,000–4,500/);await page.check('.extras [value="lighting"]');await page.click('[data-quote]');
+ await checkDialog('rgb(245, 242, 234)','rgb(16, 16, 17)','rgb(255, 98, 27)');
  assert.match(await page.locator('.quote-result').innerText(),/£3,180–4,800/);
  report.concepts.push('volt: accessible lighting and assembly controls, service selection and matching example estimate');
  await page.keyboard.press('Escape');await page.goto(base+'/work-with-us/concepts/still-room/');await page.selectOption('#visit-kind','Follow-up');
