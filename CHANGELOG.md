@@ -1,5 +1,7 @@
 # Changelog
 
+- Explore BNC Studio’s design and engineering services separately from Cadence, with interactive vector artwork and direct links to working studies.
+
 - Watch Cadence workflows on the studio page, explore a lighting assembly in 3D and try reservations and appointments with responsive example availability.
 
 - Compare iPhone and Android songwriting options sooner, choose a workflow in Spanish, French or Brazilian Portuguese, and practise with additional rap and phrase-rhyme examples.

@@ -168,4 +168,4 @@ only this page. Examples precede the optional app-download panel, whose text is
 excluded from search snippets while remaining visible and crawlable. No new
 acquisition URL, runtime dependency, app engine or analytics event is added.
 
-The studio builder owns the homepage hero and services showcase. Native video controls handle product recordings. The Volt page imports Three.js on demand. Booking availability and illustrative quotes are local to each demo and independent of the live enquiry endpoint.
+The studio builder owns the homepage hero and services showcase. The identity is rendered as inline SVG at build time. The same geometry responds to pointer movement when motion and data preferences allow. The Volt page imports Three.js on demand. Booking availability and illustrative quotes are local to each demo and independent of the live enquiry endpoint.

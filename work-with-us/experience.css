@@ -11,44 +11,41 @@
 
 .studio-footer-contact{display:flex;flex-direction:column;gap:15px}.studio-footer-contact a{min-height:30px;display:inline-flex;align-items:center}
 
-/* Studio frontispiece and product recordings */
-.business-home .hero.home.edition,.studio-page .edition{
- display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3vw;
- margin:0;padding:3vw 6vw 6vw;min-height:0;text-align:left;overflow:hidden;
- background:#0a0a0a;color:#f6f1e9
+/* BNC kinetic identity */
+.business-home .hero.home.atelier,.studio-page .atelier{
+ display:grid;position:relative;grid-template-columns:42% 58%;align-items:center;
+ background:#edece6;color:#111215;margin:0;padding:0 0 0 5vw;overflow:hidden;
+ min-height:clamp(620px,53vw,1050px);isolation:isolate;text-align:left
 }
-.edition .folio,.instrument span{font:11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d9c9b1}
-.business-home .edition h1,.studio-page .edition h1{font:400 clamp(52px,6.25vw,125px)/.96 var(--serif);letter-spacing:-.04em;margin:38px 0 24px;color:inherit}
-.edition h1 em{font-family:inherit;color:#e8ccaa;font-style:italic}
-.edition .deck{font:400 clamp(16px,1.23vw,21px)/1.6 var(--sans);max-width:40ch;color:#c2bfb8;margin:0 0 34px}
-.edition .actions,.edition .studio-actions{justify-content:flex-start;display:flex;gap:16px;flex-wrap:wrap;margin:0;align-items:center}
-.edition .studio-local-links{margin:22px 0 0;padding:10px 0;gap:14px}
-.edition .instrument{display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:1/1.05;background:radial-gradient(ellipse at 48% 44%,#9d7350,#482f24 46%,#1e1512 78%);overflow:hidden}
-.instrument svg,.instrument img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.instrument svg{stroke:#efc397;stroke-width:.8;fill:none;opacity:.67;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.instrument img{height:84%;top:5%;filter:drop-shadow(18px 28px 18px #10080399);transition:transform 1s ease}
-.instrument:hover img,.instrument:focus-visible img{transform:rotate(-5deg) scale(1.045)}
-.instrument:hover svg,.instrument:focus-visible svg{transform:rotate(35deg)}
-.instrument span{position:absolute;bottom:4%;font-size:10px}
-.studio-page .cadence-proof{background:#131314;border:0;border-radius:0;padding:4vw 6vw;gap:6vw}
-.reel video{width:100%;height:min(63vh,610px);object-fit:contain;display:block}
-.takes{margin:25px 0}
-.takes button{display:block;background:none;border:none;border-top:1px solid #ffffff38;color:#bbb;text-align:left;width:100%;padding:18px 0;font:400 23px var(--sans);cursor:pointer}
-.takes button[aria-pressed=true]{color:#f5d5ac}
-.takes button[aria-pressed=true]:before{content:'▷ ';font-size:17px}
-.takes small{display:block;font:14px/1.5 var(--sans);margin-top:6px}
-.studio-page .proof-head h2,.studio-page .concept-head h3{font:400 clamp(45px,6vw,105px)/1 var(--serif);letter-spacing:-.035em}
-@media(max-width:800px){
- .business-home .hero.home.edition,.studio-page .edition{grid-template-columns:1fr;padding:36px 6vw;gap:38px}
- .business-home .edition h1,.studio-page .edition h1{font-size:clamp(42px,11.4vw,78px);margin:24px 0 18px}
- .edition .deck{margin-bottom:22px}.edition .actions .btn{font-size:13px;padding:12px 16px}
- .edition .actions{gap:9px}.edition .folio{font-size:9px}
- .studio-page .cadence-proof{grid-template-columns:1fr;padding:24px}.reel video{height:46vh}
+.atelier .signature{z-index:1;padding:42px 0}
+.signature>p:first-child{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.business-home .atelier h1,.studio-page .atelier h1{font:600 13.4vw/.8 var(--sans);letter-spacing:-.095em;margin:3.2vw 0;color:inherit}
+.studio-page .services-opening h1{font-size:7.7vw;line-height:.95;letter-spacing:-.08em}
+.atelier h1 span{color:#102fee}
+.atelier .scope{font:400 clamp(16px,1.35vw,23px)/1.45 var(--sans);max-width:37ch;letter-spacing:-.02em;color:#303237}
+.atelier .vanes{width:110%;height:auto;max-width:none;margin-left:-7%;touch-action:pan-y}
+.atelier .vanes polygon{pointer-events:none}
+.business-home .atelier .actions,.atelier .actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:32px;justify-content:flex-start}
+.atelier .actions a{font:500 15px var(--sans);display:inline-flex;align-items:center;min-height:46px;text-decoration:none;border-bottom:1px solid;padding:0 2px;color:#111215}
+.atelier .actions a:first-child{background:#102ee3;color:white;border:0;padding:0 24px}
+.atelier .actions a:hover{background:#121317;color:white}
+.business-home .home-showcase-link,.studio-page .concept-art{border-radius:0}
+.business-home .home-showcase-heading h2,.studio-page .proof-head h2{font:500 clamp(40px,6vw,100px)/1 var(--sans);letter-spacing:-.07em}
+.business-home .nav .wrap{width:90%;max-width:none}
+.studio-page .concept-art>img{object-fit:cover}
+.studio-page .concept-card.physio .concept-art>img{object-position:65% 40%}
+@media(max-width:1000px){
+ .business-home .hero.home.atelier,.studio-page .atelier{min-height:560px}
+ .atelier .signature{padding:54px 0}.atelier .scope{font-size:16px}
+ .atelier .actions a{font-size:14px}.atelier .actions a:first-child{padding:0 16px}
+ .atelier .vanes{width:108%;margin-left:-2%}
 }
-@media(prefers-reduced-motion:reduce){.edition .instrument *{transition:none;transform:none}}
-.screening{background:radial-gradient(ellipse at 50% 35%,#654834,#1e1714 72%);padding:32px 5% 18px}
-.screening video{height:min(50vh,480px)}
-.screening .takes{display:flex;gap:12px;margin:24px 0 0}
-.screening .takes button{font-size:clamp(12px,1.05vw,18px);padding:12px 0;align-self:flex-start}
-.screening small{font-size:12px;color:#d4c9bd}
-@media(max-width:600px){.screening small{display:none}.screening video{height:350px}.screening .takes button{font-size:11px}}
+@media(max-width:700px){
+ .business-home .hero.home.atelier,.studio-page .atelier{display:flex;flex-direction:column;align-items:stretch;padding:0 6vw;min-height:0}
+ .atelier .signature{padding:32px 0 0}
+ .business-home .atelier h1{font-size:24vw;margin:26px 0 22px}
+ .studio-page .services-opening h1{font-size:14vw;margin:26px 0 22px}
+ .atelier .vanes{width:106vw;align-self:center;margin:-3vw 0 -4vw}
+ .atelier .signature>p:first-child{font-size:10px}
+ .business-home .atelier .actions,.atelier .actions{margin-top:22px;gap:16px}
+}

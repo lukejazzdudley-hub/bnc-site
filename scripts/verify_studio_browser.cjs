@@ -33,9 +33,12 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await context.unroute(endpoint);await context.route(endpoint,route=>route.fulfill({status:503,contentType:'application/json',headers:{'Access-Control-Allow-Origin':base},body:JSON.stringify({ok:false,code:'delivery_unavailable'})}));
  await page.goto(base+'/contact/');await fill(page);await page.getByRole('button',{name:'Send enquiry'}).click();await page.locator('.form-status[data-state=error]').waitFor();assert.ok((await page.locator('#message').inputValue()).includes('local test'));report.forms.push('enhanced failure preserves entries');
  await page.goto(base+'/work-with-us/');
- for(const file of ['dry-wet','arrange-to-daw','rhyme-families']){
-  await page.locator('[data-take="'+file+'"]').click();
-  await page.waitForFunction(name=>{const v=document.querySelector('.reel video');return v.currentSrc.endsWith(name+'.mp4')&&v.currentTime>0},file);
+ for(const path of ['/','/work-with-us/']){
+  await page.goto(base+path);
+  assert.equal(await page.locator('main video,main [href*="cadence"],main [src*="cadence"]').count(),0);
+  const blade=page.locator('.vanes polygon').first(),points=await blade.getAttribute('points');
+  await page.locator('.vanes').hover({position:{x:70,y:100}});
+  await page.waitForFunction(initial=>document.querySelector('.vanes polygon').getAttribute('points')!==initial,points);
  }
  await page.goto(base+'/work-with-us/concepts/harbour-and-vine/');
  await page.locator('[data-open-demo]').first().click();
@@ -51,7 +54,7 @@ const endpoint='https://goupfxfloriqtucppmbx.supabase.co/functions/v1/studio-enq
  await page.locator('[data-next]').last().click();
  assert.match(await page.locator('[data-summary]').innerText(),/Sam.*£55/);
  assert.equal(await page.locator('#slot').inputValue(),'Monday, 15:00');
- report.concepts.push('All recordings play, sittings reflect group and day, clinic times and fees follow selections');
+ report.concepts.push('Studio artwork responds without product demos, sittings reflect group and day, clinic times and fees follow selections');
  const nativeContext=await browser.newContext({javaScriptEnabled:false});await wire(nativeContext);const native=await nativeContext.newPage();await native.goto(base+'/contact/');await fill(native);await native.getByRole('button',{name:'Send enquiry'}).click();await native.waitForURL('**/contact/thanks/');assert.match(await native.locator('h1').innerText(),/one working day/);report.forms.push('native no-JS POST and fixed success redirect passed');await nativeContext.close();
  for(const [slug,label]of [['harbour-and-vine','Reserve a table'],['still-room','Find an appointment']]){
   await page.goto(`${base}/work-with-us/concepts/${slug}/`);await page.getByRole('button',{name:label,exact:false}).click();const dialog=page.getByRole('dialog');
