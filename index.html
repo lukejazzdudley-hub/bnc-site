@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/fonts/9b6f5ff45b27.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/5f3d6ad60f29.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/60c06664b5a9.woff2" as="font" type="font/woff2" crossorigin>
-<!-- HOME-STYLES:START --><style id="home-styles" data-source-sha256="ad44047978aafbb805484c930e566a78d57e1e1e53c1e9a0f743f7ff72979e5b">
+<!-- HOME-STYLES:START --><style id="home-styles" data-source-sha256="21fb3ff321fc54a58aed029dc1a3ea240f29c20daa64aea4e54f46a9cc793a83">
 /* styles.css */
 /* ============================================================================
    Brand Name Changes — site design system  (shared, all pages)
@@ -519,8 +519,50 @@ html:has(.studio-page){scroll-behavior:auto}
 
 .studio-footer-contact{display:flex;flex-direction:column;gap:15px}.studio-footer-contact a{min-height:30px;display:inline-flex;align-items:center}
 
+/* Studio frontispiece and product recordings */
+.business-home .hero.home.edition,.studio-page .edition{
+ display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3vw;
+ margin:0;padding:3vw 6vw 6vw;min-height:0;text-align:left;overflow:hidden;
+ background:#0a0a0a;color:#f6f1e9
+}
+.edition .folio,.instrument span{font:11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d9c9b1}
+.business-home .edition h1,.studio-page .edition h1{font:400 clamp(52px,6.25vw,125px)/.96 var(--serif);letter-spacing:-.04em;margin:38px 0 24px;color:inherit}
+.edition h1 em{font-family:inherit;color:#e8ccaa;font-style:italic}
+.edition .deck{font:400 clamp(16px,1.23vw,21px)/1.6 var(--sans);max-width:40ch;color:#c2bfb8;margin:0 0 34px}
+.edition .actions,.edition .studio-actions{justify-content:flex-start;display:flex;gap:16px;flex-wrap:wrap;margin:0;align-items:center}
+.edition .studio-local-links{margin:22px 0 0;padding:10px 0;gap:14px}
+.edition .instrument{display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:1/1.05;background:radial-gradient(ellipse at 48% 44%,#9d7350,#482f24 46%,#1e1512 78%);overflow:hidden}
+.instrument svg,.instrument img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.instrument svg{stroke:#efc397;stroke-width:.8;fill:none;opacity:.67;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.instrument img{height:84%;top:5%;filter:drop-shadow(18px 28px 18px #10080399);transition:transform 1s ease}
+.instrument:hover img,.instrument:focus-visible img{transform:rotate(-5deg) scale(1.045)}
+.instrument:hover svg,.instrument:focus-visible svg{transform:rotate(35deg)}
+.instrument span{position:absolute;bottom:4%;font-size:10px}
+.studio-page .cadence-proof{background:#131314;border:0;border-radius:0;padding:4vw 6vw;gap:6vw}
+.reel video{width:100%;height:min(63vh,610px);object-fit:contain;display:block}
+.takes{margin:25px 0}
+.takes button{display:block;background:none;border:none;border-top:1px solid #ffffff38;color:#bbb;text-align:left;width:100%;padding:18px 0;font:400 23px var(--sans);cursor:pointer}
+.takes button[aria-pressed=true]{color:#f5d5ac}
+.takes button[aria-pressed=true]:before{content:'▷ ';font-size:17px}
+.takes small{display:block;font:14px/1.5 var(--sans);margin-top:6px}
+.studio-page .proof-head h2,.studio-page .concept-head h3{font:400 clamp(45px,6vw,105px)/1 var(--serif);letter-spacing:-.035em}
+@media(max-width:800px){
+ .business-home .hero.home.edition,.studio-page .edition{grid-template-columns:1fr;padding:36px 6vw;gap:38px}
+ .business-home .edition h1,.studio-page .edition h1{font-size:clamp(42px,11.4vw,78px);margin:24px 0 18px}
+ .edition .deck{margin-bottom:22px}.edition .actions .btn{font-size:13px;padding:12px 16px}
+ .edition .actions{gap:9px}.edition .folio{font-size:9px}
+ .studio-page .cadence-proof{grid-template-columns:1fr;padding:24px}.reel video{height:46vh}
+}
+@media(prefers-reduced-motion:reduce){.edition .instrument *{transition:none;transform:none}}
+.screening{background:radial-gradient(ellipse at 50% 35%,#654834,#1e1714 72%);padding:32px 5% 18px}
+.screening video{height:min(50vh,480px)}
+.screening .takes{display:flex;gap:12px;margin:24px 0 0}
+.screening .takes button{font-size:clamp(12px,1.05vw,18px);padding:12px 0;align-self:flex-start}
+.screening small{font-size:12px;color:#d4c9bd}
+@media(max-width:600px){.screening small{display:none}.screening video{height:350px}.screening .takes button{font-size:11px}}
+
 </style><!-- HOME-STYLES:END -->
-  <script type="module" src="/assets/immutable/experience.ef631de261a4.mjs"></script>
+  <script type="module" src="/assets/immutable/experience.0ecacee8f2da.mjs"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath d='M20.5 7 L11.5 25' stroke='%23F4F1EA' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
     (function(){var d=document.documentElement;d.classList.add('js');
@@ -554,26 +596,9 @@ html:has(.studio-page){scroll-behavior:auto}
   <main id="main">
 
   <!-- HERO -->
-  <section class="hero home" id="top">
-    <div class="wrap">
-      <div class="hero-inner">
-        <div class="hero-top anim-in">
-          <span class="eyebrow">Software studio — Bristol</span>
-          <span class="eyebrow">Products &amp; client work</span>
-        </div>
-        <h1 class="wordmark">We build the digital <br>side of your business.</h1>
-        <div class="wm-rule anim-in"></div>
-        <p class="hero-sub anim-in">Websites, booking, ordering, portals and the tools behind them, made properly by a small studio in Bristol. We make our own products, too.</p>
-        <div class="actions anim-in">
-          <a class="btn btn-primary magnetic" href="/work-with-us/">Work with us</a>
-          <a class="btn btn-ghost magnetic" href="/contact/">Start a project</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDIO-SHOWCASE:START -->
-<section class="home-showcase" data-project-switcher data-active="wine" aria-labelledby="home-showcase-title"><div class="home-showcase-heading"><h2 id="home-showcase-title">Craft you can explore.</h2><p>Three fictional businesses.<br>Three different ways to make a first impression.</p></div><a class="home-showcase-link" data-project-link href="/work-with-us/concepts/harbour-and-vine/" aria-label="Harbour & Vine Explore concept for a fictional business"><div class="home-showcase-image" data-showcase-field><img src="/assets/immutable/harbour-wine-768.a112fa58dc87.webp" srcset="/assets/immutable/harbour-wine-768.a112fa58dc87.webp 768w, /assets/immutable/harbour-wine.483875d730f0.webp 1536w" sizes="(max-width:700px) calc(100vw - 40px), 90vw" alt="Original candlelit wine-bar imagery for the Harbour and Vine fictional concept" width="1536" height="1024" loading="eager" fetchpriority="high"></div><div class="home-showcase-caption"><span data-project-name>Harbour & Vine</span><span>Explore concept <span aria-hidden="true">↗</span></span></div></a><div class="home-showcase-tabs" aria-label="Choose a fictional website concept"><button type="button" data-project="wine" aria-pressed="true">Harbour & Vine<span>Hospitality / Table booking</span></button><button type="button" data-project="volt" aria-pressed="false">Volt & Co.<span>Electrical / Quote tool</span></button><button type="button" data-project="physio" aria-pressed="false">Still Room<span>Healthcare / Appointments</span></button></div><p class="home-concept-note">Self-initiated concepts, not client commissions. <a href="/work-with-us/#proof">See the work and how we approach it.</a></p></section>
+<section class="hero home edition" id="top"><div><p class="folio">BNC Studio &nbsp; / &nbsp; Bristol & London</p><h1>Independent<br><em>software studio.</em></h1><p class="deck">We design and engineer websites, apps and custom software. From the first prototype to the release you put in customers’ hands.</p><div class="actions"><a class="btn btn-primary" href="/work-with-us/">Work with us</a><a class="btn btn-ghost" href="/contact/">Start a project</a></div></div><a class="instrument" href="/cadence/" aria-label="Explore Cadence, our songwriting app"><svg viewBox="0 0 680 680" aria-hidden="true"><ellipse cx="340" cy="340" rx="305" ry="130" transform="rotate(-70 340 340)"/><ellipse cx="340" cy="340" rx="303.2" ry="131.6" transform="rotate(-68.2 340 340)"/><ellipse cx="340" cy="340" rx="301.4" ry="133.2" transform="rotate(-66.4 340 340)"/><ellipse cx="340" cy="340" rx="299.6" ry="134.8" transform="rotate(-64.6 340 340)"/><ellipse cx="340" cy="340" rx="297.8" ry="136.4" transform="rotate(-62.8 340 340)"/><ellipse cx="340" cy="340" rx="296" ry="138" transform="rotate(-61 340 340)"/><ellipse cx="340" cy="340" rx="294.2" ry="139.6" transform="rotate(-59.2 340 340)"/><ellipse cx="340" cy="340" rx="292.4" ry="141.2" transform="rotate(-57.4 340 340)"/><ellipse cx="340" cy="340" rx="290.6" ry="142.8" transform="rotate(-55.6 340 340)"/><ellipse cx="340" cy="340" rx="288.8" ry="144.4" transform="rotate(-53.8 340 340)"/><ellipse cx="340" cy="340" rx="287" ry="146" transform="rotate(-52 340 340)"/><ellipse cx="340" cy="340" rx="285.2" ry="147.6" transform="rotate(-50.2 340 340)"/><ellipse cx="340" cy="340" rx="283.4" ry="149.2" transform="rotate(-48.4 340 340)"/><ellipse cx="340" cy="340" rx="281.6" ry="150.8" transform="rotate(-46.599999999999994 340 340)"/><ellipse cx="340" cy="340" rx="279.8" ry="152.4" transform="rotate(-44.8 340 340)"/><ellipse cx="340" cy="340" rx="278" ry="154" transform="rotate(-43 340 340)"/><ellipse cx="340" cy="340" rx="276.2" ry="155.6" transform="rotate(-41.2 340 340)"/><ellipse cx="340" cy="340" rx="274.4" ry="157.2" transform="rotate(-39.4 340 340)"/><ellipse cx="340" cy="340" rx="272.6" ry="158.8" transform="rotate(-37.6 340 340)"/><ellipse cx="340" cy="340" rx="270.8" ry="160.4" transform="rotate(-35.8 340 340)"/><ellipse cx="340" cy="340" rx="269" ry="162" transform="rotate(-34 340 340)"/><ellipse cx="340" cy="340" rx="267.2" ry="163.6" transform="rotate(-32.199999999999996 340 340)"/><ellipse cx="340" cy="340" rx="265.4" ry="165.2" transform="rotate(-30.4 340 340)"/><ellipse cx="340" cy="340" rx="263.6" ry="166.8" transform="rotate(-28.6 340 340)"/><ellipse cx="340" cy="340" rx="261.8" ry="168.4" transform="rotate(-26.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="260" ry="170" transform="rotate(-25 340 340)"/><ellipse cx="340" cy="340" rx="258.2" ry="171.6" transform="rotate(-23.199999999999996 340 340)"/><ellipse cx="340" cy="340" rx="256.4" ry="173.2" transform="rotate(-21.4 340 340)"/><ellipse cx="340" cy="340" rx="254.6" ry="174.8" transform="rotate(-19.6 340 340)"/><ellipse cx="340" cy="340" rx="252.8" ry="176.4" transform="rotate(-17.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="251" ry="178" transform="rotate(-16 340 340)"/><ellipse cx="340" cy="340" rx="249.2" ry="179.6" transform="rotate(-14.199999999999996 340 340)"/><ellipse cx="340" cy="340" rx="247.4" ry="181.2" transform="rotate(-12.399999999999999 340 340)"/><ellipse cx="340" cy="340" rx="245.6" ry="182.8" transform="rotate(-10.600000000000001 340 340)"/><ellipse cx="340" cy="340" rx="243.8" ry="184.4" transform="rotate(-8.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="242" ry="186" transform="rotate(-7 340 340)"/><ellipse cx="340" cy="340" rx="240.2" ry="187.6" transform="rotate(-5.200000000000003 340 340)"/><ellipse cx="340" cy="340" rx="238.39999999999998" ry="189.2" transform="rotate(-3.3999999999999915 340 340)"/><ellipse cx="340" cy="340" rx="236.6" ry="190.8" transform="rotate(-1.5999999999999943 340 340)"/><ellipse cx="340" cy="340" rx="234.8" ry="192.4" transform="rotate(0.20000000000000284 340 340)"/><ellipse cx="340" cy="340" rx="233" ry="194" transform="rotate(2 340 340)"/><ellipse cx="340" cy="340" rx="231.2" ry="195.60000000000002" transform="rotate(3.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="229.39999999999998" ry="197.2" transform="rotate(5.6000000000000085 340 340)"/><ellipse cx="340" cy="340" rx="227.6" ry="198.8" transform="rotate(7.400000000000006 340 340)"/><ellipse cx="340" cy="340" rx="225.8" ry="200.4" transform="rotate(9.200000000000003 340 340)"/><ellipse cx="340" cy="340" rx="224" ry="202" transform="rotate(11 340 340)"/><ellipse cx="340" cy="340" rx="222.2" ry="203.60000000000002" transform="rotate(12.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="220.39999999999998" ry="205.2" transform="rotate(14.600000000000009 340 340)"/><ellipse cx="340" cy="340" rx="218.6" ry="206.8" transform="rotate(16.400000000000006 340 340)"/><ellipse cx="340" cy="340" rx="216.8" ry="208.4" transform="rotate(18.200000000000003 340 340)"/><ellipse cx="340" cy="340" rx="215" ry="210" transform="rotate(20 340 340)"/><ellipse cx="340" cy="340" rx="213.2" ry="211.60000000000002" transform="rotate(21.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="211.39999999999998" ry="213.2" transform="rotate(23.60000000000001 340 340)"/><ellipse cx="340" cy="340" rx="209.6" ry="214.8" transform="rotate(25.400000000000006 340 340)"/><ellipse cx="340" cy="340" rx="207.8" ry="216.4" transform="rotate(27.200000000000003 340 340)"/><ellipse cx="340" cy="340" rx="206" ry="218" transform="rotate(29 340 340)"/><ellipse cx="340" cy="340" rx="204.2" ry="219.60000000000002" transform="rotate(30.799999999999997 340 340)"/><ellipse cx="340" cy="340" rx="202.39999999999998" ry="221.2" transform="rotate(32.60000000000001 340 340)"/><ellipse cx="340" cy="340" rx="200.6" ry="222.8" transform="rotate(34.400000000000006 340 340)"/><ellipse cx="340" cy="340" rx="198.8" ry="224.4" transform="rotate(36.2 340 340)"/><ellipse cx="340" cy="340" rx="197" ry="226" transform="rotate(38 340 340)"/><ellipse cx="340" cy="340" rx="195.2" ry="227.60000000000002" transform="rotate(39.8 340 340)"/></svg><img src="/assets/cadence/feedback-handset-cutout.webp" alt="Writing a song in Cadence" fetchpriority="high"><span>Cadence &nbsp; / &nbsp; iOS & Android ↗</span></a></section>
+<!-- STUDIO-SHOWCASE:START -->
+<section class="home-showcase" data-project-switcher data-active="wine" aria-labelledby="home-showcase-title"><div class="home-showcase-heading"><h2 id="home-showcase-title">Interactive studies.</h2><p>Book a table, estimate an installation<br>or plan a first appointment.</p></div><a class="home-showcase-link" data-project-link href="/work-with-us/concepts/harbour-and-vine/" aria-label="Harbour & Vine Explore concept for a fictional business"><div class="home-showcase-image" data-showcase-field><img src="/assets/immutable/harbour-wine-768.a112fa58dc87.webp" srcset="/assets/immutable/harbour-wine-768.a112fa58dc87.webp 768w, /assets/immutable/harbour-wine.483875d730f0.webp 1536w" sizes="(max-width:700px) calc(100vw - 40px), 90vw" alt="Original candlelit wine-bar imagery for the Harbour and Vine fictional concept" width="1536" height="1024" loading="eager" fetchpriority="high"></div><div class="home-showcase-caption"><span data-project-name>Harbour & Vine</span><span>Explore concept <span aria-hidden="true">↗</span></span></div></a><div class="home-showcase-tabs" aria-label="Choose a fictional website concept"><button type="button" data-project="wine" aria-pressed="true">Harbour & Vine<span>Hospitality / Table booking</span></button><button type="button" data-project="volt" aria-pressed="false">Volt & Co.<span>Electrical / Quote tool</span></button><button type="button" data-project="physio" aria-pressed="false">Still Room<span>Healthcare / Appointments</span></button></div><p class="home-concept-note">Self-initiated concepts, not client commissions. <a href="/work-with-us/#proof">See the work and how we approach it.</a></p></section>
 <!-- STUDIO-SHOWCASE:END -->
 
   <!-- (01) THE STUDIO -->
@@ -584,8 +609,8 @@ html:has(.studio-page){scroll-behavior:auto}
         <span class="lbl">The studio</span>
       </div>
       <div class="statement-grid">
-        <p class="statement reveal">We make a few things and try to make them <em>properly</em>. <span class="dim">No dark patterns, no data resale, no feature bloat.</span></p>
-        <p class="statement-note reveal">Brand Name Changes is an independent software studio. We work across music, markets, property and story — a handful of products, each built to feel fast and to get out of the way of the work.</p>
+        <p class="statement reveal">We stay with a product <em>after launch</em>. <span class="dim">No dark patterns, no data resale, no feature bloat.</span></p>
+        <p class="statement-note reveal">Brand Name Changes is an independent software studio. We publish and maintain Cadence on iOS and Android. For clients, we bring design, engineering and ongoing support together in one team.</p>
       </div>
     </div>
   </section>
