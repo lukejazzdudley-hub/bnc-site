@@ -12,13 +12,13 @@ const base=process.env.BNC_PREVIEW_URL||'http://127.0.0.1:8000';
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/');await page.locator('.home-showcase').scrollIntoViewIfNeeded();assert.equal(await page.locator('canvas:visible').count(),0);await page.locator('[data-project=volt]').click();await page.locator('.home-showcase-image[data-motion-state=ready]').waitFor();assert.match(await page.locator('[data-project-link]').getAttribute('href'),/volt-and-co/);report.motion.push('home: static first paint; motion starts on interaction; project link follows selection');
   for(const [slug,selector]of [['harbour-and-vine','.wine-image-wrap'],['volt-and-co','.electric-light-scene'],['still-room','.clinic-movement']]){
-   await page.goto(`${base}/work-with-us/concepts/${slug}/`);const host=page.locator(selector);await host.scrollIntoViewIfNeeded();await page.locator(`${selector}[data-motion-state=ready]`).waitFor();await page.waitForTimeout(300);
+   await page.goto(`${base}/work-with-us/concepts/${slug}/`);const host=page.locator(slug==='harbour-and-vine'?'[data-menu-items]':selector);await host.scrollIntoViewIfNeeded();if(slug==='volt-and-co')await page.locator('[data-luminaire][data-motion-state=ready]').waitFor();await page.waitForTimeout(300);
    const before=await host.screenshot();
-   if(slug==='harbour-and-vine'){const box=await host.boundingBox();await page.mouse.move(box.x+box.width*.25,box.y+box.height*.6);await page.mouse.move(box.x+box.width*.75,box.y+box.height*.4,{steps:30});}
+   if(slug==='harbour-and-vine')await page.locator('[data-menu=wine]').click();
    if(slug==='volt-and-co'){await page.locator('#light-level').fill('0');await page.locator('#light-level').dispatchEvent('input');}
    if(slug==='still-room')await page.locator('[data-movement=release]').click();
    await page.waitForTimeout(1600);const after=await host.screenshot();assert.notDeepEqual(before,after,`${slug} needs a visible rendered change`);
-   await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(200);const stopped=await page.evaluate(()=>window.__motionDraws);await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>window.__motionDraws),stopped,`${slug} renders offscreen`);
+   await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(200);const stopped=await page.locator('body').evaluate(()=>document.querySelector('[data-luminaire]')?.dataset.renderCount||window.__motionDraws);await page.waitForTimeout(300);assert.equal(await page.locator('body').evaluate(()=>document.querySelector('[data-luminaire]')?.dataset.renderCount||window.__motionDraws),stopped,`${slug} renders offscreen`);
    report.motion.push(`${slug}: rendered pixels change; offscreen drawing stops`);
   }
   await page.goto(base+'/work-with-us/');const study=page.locator('.design-comparison');await study.scrollIntoViewIfNeeded();await study.locator('img').evaluateAll(es=>Promise.all(es.map(e=>e.decode())));for(const value of ['0','100']){await page.locator('#design-reveal').fill(value);await page.locator('#design-reveal').dispatchEvent('input');await study.screenshot({path:`.gstack/redesign-previews/comparison-${value}.png`});}

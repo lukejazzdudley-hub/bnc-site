@@ -1,5 +1,7 @@
 # Changelog
 
+- Watch Cadence workflows on the studio page, explore a lighting assembly in 3D and try reservations and appointments with responsive example availability.
+
 - Compare iPhone and Android songwriting options sooner, choose a workflow in Spanish, French or Brazilian Portuguese, and practise with additional rap and phrase-rhyme examples.
 
 - Try a songwriting app with a device-specific checklist, practise a rhyme or a four-bar hook, and see how the syllable counter handles pronunciation ranges. Spanish, French and Brazilian Portuguese comparisons now open with different writing and recording exercises.
