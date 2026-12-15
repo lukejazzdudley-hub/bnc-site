@@ -4,9 +4,9 @@ export function resolvePhoneStageMode({ reducedMotion, saveData, webglAvailable 
   return reducedMotion || saveData || !webglAvailable ? 'poster' : 'live';
 }
 
-export function selectActiveChapter(candidates, viewportHeight) {
+export function selectActiveChapter(candidates, viewportHeight, coveredTop = 0) {
   if (!candidates.length) return null;
-  const centre = viewportHeight / 2;
+  const centre = (viewportHeight + coveredTop) / 2;
   return candidates
     .map((candidate) => ({
       ...candidate,
@@ -167,6 +167,22 @@ async function waitForModel(viewer) {
   });
 }
 
+// On a narrow screen the phone sits above the copy. Pick the chapter
+// in the middle of the remaining reading area, including for poster mode.
+function coveredTop(device) {
+  if (!device || !window.matchMedia('(max-width: 960px) and (min-height: 541px)').matches) return 0;
+  const bounds = device.getBoundingClientRect();
+  return bounds.top <= 69 ? Math.max(0, bounds.bottom) : 0;
+}
+
+function highlightCue(story, chapter) {
+  if (!story) return;
+  for (const cue of story.querySelectorAll('.cue-strip a')) {
+    if (cue.hash === '#'+chapter.id) cue.setAttribute('aria-current', 'step');
+    else cue.removeAttribute('aria-current');
+  }
+}
+
 export async function initialiseViewer(viewer) {
   viewer.dataset.initialising = 'true';
   // Intersection has admitted this viewer. Load behind its current-screen poster.
@@ -271,6 +287,10 @@ export async function initialiseViewer(viewer) {
     return video;
   };
 
+  const device = viewer.closest('.cadence-live-device');
+  const camera = parsePose(story || chapters[0]);
+  viewer.orientation = modelOrientationForProgress(parseOrientation(story || chapters[0]), 1);
+  viewer.dataset.modelOrientation = viewer.orientation;
   const update = () => {
     frameRequested = false;
     if (!onScreen || document.hidden) return;
@@ -279,7 +299,7 @@ export async function initialiseViewer(viewer) {
       const bounds = chapter.getBoundingClientRect();
       return { chapter, top: bounds.top, bottom: bounds.bottom };
     });
-    const chapter = selectActiveChapter(candidates, window.innerHeight);
+    const chapter = selectActiveChapter(candidates, window.innerHeight, coveredTop(device));
     if (!chapter) return;
 
     const progress = progressAcrossBounds(candidates.find(item => item.chapter === chapter), window.innerHeight);
@@ -287,17 +307,17 @@ export async function initialiseViewer(viewer) {
       ? progressAcrossBounds(story.getBoundingClientRect(), window.innerHeight)
       : progress;
     const motionProgress = smoothMotionProgress(physicalProgress);
-    const motionSource = story || chapter;
     viewer.dataset.screenProgress = progress.toFixed(3);
     viewer.dataset.motionProgress = physicalProgress.toFixed(3);
-    viewer.cameraOrbit = cameraOrbitForProgress(parsePose(motionSource), motionProgress);
-    viewer.orientation = modelOrientationForProgress(parseOrientation(motionSource), motionProgress);
-    viewer.fieldOfView = `${(25 - motionProgress * 2).toFixed(2)}deg`;
-    viewer.dataset.modelOrientation = viewer.orientation;
+    // Orbit the fixed mesh. Reorienting it during scroll also recomputes
+    // model bounds and shadows. Leave those alone while the camera moves.
+    const orbit = cameraOrbitForProgress(camera, motionProgress);
+    if (viewer.cameraOrbit !== orbit) viewer.cameraOrbit = orbit;
 
     const chapterChanged = activeChapter !== chapter;
     if (chapterChanged) {
       activeChapter = chapter;
+      highlightCue(story, chapter);
       pendingSeek = null;
       story?.querySelectorAll('[data-phone-chapter]').forEach((item) => {
         item.classList.toggle('is-active', item === chapter);
@@ -366,13 +386,16 @@ function startPosterStory() {
     const primaryPoster = device?.querySelector('.cadence-phone-model--primary > img[slot="poster"]');
     let frameRequested = false;
 
+    let current;
     const update = () => {
       frameRequested = false;
       const chapter = selectActiveChapter(chapters.map((item) => {
         const bounds = item.getBoundingClientRect();
         return { chapter: item, top: bounds.top, bottom: bounds.bottom };
-      }), window.innerHeight);
-      if (!chapter) return;
+      }), window.innerHeight, coveredTop(device));
+      if (!chapter || current === chapter) return;
+      current = chapter;
+      highlightCue(story, chapter);
       chapters.forEach((item) => item.classList.toggle('is-active', item === chapter));
       const status = device?.querySelector('[data-phone-status]');
       if (status) status.textContent = chapter.dataset.phoneStatus || '';
@@ -411,7 +434,13 @@ async function startPhoneStages() {
     viewers.forEach((viewer) => observer.observe(viewer));
   });
 
-  await import('../assets/vendor/model-viewer.min.js');
+  try {
+    await import('../assets/vendor/model-viewer.min.js');
+  } catch {
+    document.documentElement.dataset.phoneStage = 'poster';
+    startPosterStory();
+    return;
+  }
   await customElements.whenDefined('model-viewer');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -423,6 +452,7 @@ async function startPhoneStages() {
         viewer.dataset.screenError = error instanceof Error ? error.message : 'Cadence phone failed';
         if (viewers.every((item) => item.dataset.failed === 'true')) {
           document.documentElement.dataset.phoneStage = 'poster';
+          startPosterStory();
         }
       });
     });

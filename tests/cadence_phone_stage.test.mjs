@@ -50,6 +50,15 @@ test('the chapter nearest the viewport centre controls the persistent phone', ()
   ], 800), arrange);
 });
 
+test('on a phone the visible chapter below the sticky viewer controls the cue strip', () => {
+  const chapters = [
+    { chapter: 'capture', top: -90, bottom: 342 },
+    { chapter: 'write', top: 342, bottom: 800 },
+  ];
+  assert.equal(selectActiveChapter(chapters, 667), 'capture');
+  assert.equal(selectActiveChapter(chapters, 667, 342), 'write');
+});
+
 test('camera motion interpolates and clamps to the authored chapter pose', () => {
   const pose = {
     from: { theta: -18, phi: 78, radius: 108 },
