@@ -1,5 +1,7 @@
 # Changelog
 
+- Explore a rotating wine label, an architectural lighting installation and a cut-paper movement study. Each opens from a still preview on the studio website.
+
 - Choose a clinic visit and day, plan a meal with a running total, or combine electrical jobs into one estimate. Project previews stay still on hover.
 
 - Explore BNC Studio’s design and engineering services separately from Cadence, with interactive vector artwork and direct links to working studies.

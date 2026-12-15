@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><g id="body"><path d="M420 1090 Q484 969 503 792 C532 636 517 579 446 515 Q402 468 398 391 Q389 305 337 284 C292 259 167 279 40 397 C35 402 32 394 36 385 Q128 229 306 206 Q393 193 454 246 L513 306 Q571 358 668 305 Q786 242 801 72 Q805 41 827 24 Q843 8 843 31 C851 229 791 324 736 389 Q657 465 655 522 Q657 563 714 631 Q761 680 831 650 Q915 611 993 469 Q1020 425 1019 463 C980 706 859 884 778 883 Q713 881 673 821 Q646 789 638 839 L598 1100Z"/><ellipse transform="rotate(36 566 211)" cx="566" cy="211" rx="61" ry="78"/></g></defs>
+<use href="#body" transform="rotate(-33.6 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-28.8 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-24.0 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-19.2 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-14.4 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-9.6 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" transform="rotate(-4.8 583 814)" fill="#234d82" opacity=".11"/>
+<use href="#body" fill="#f44719"/></svg>
