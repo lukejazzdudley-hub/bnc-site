@@ -21,7 +21,7 @@ export const androidComparison = {
       html: `<p>${mobileComparisons.map(item => `<a href="${mobileComparisonPath(item)}" lang="${item.lang}">${item.name}</a>`).join(' · ')}</p><p>Cadence publishes this guide. The shortlist uses vendor documentation and public listings. The exercise below is for your own device and project.</p>
 <p><strong>Pick by the file you already have.</strong> A beat in Downloads and an unfinished lyric point to Cadence. A memo and a chord idea point to Song Cage. For recording layers, try BandLab. To build the beat itself, start with FL Studio Mobile. <a href="#android-free">Check the free options</a> before committing.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Compare four Android songwriting apps"><table><thead><tr><th scope="col">App</th><th scope="col">Choose it for</th><th scope="col">Check before you commit</th></tr></thead><tbody>
-<tr><th scope="row"><a href="${play}">Cadence</a></th><td>Lyrics, rhyme suggestions, an imported beat loop and takes attached to the song.</td><td><a href="${androidDetails}">Unlimited local writing is free.</a> Check your Android version for recording and export options. Test the exact handoff in <a href="/cadence/guide/#export-audio">the stem-export guide</a>.</td></tr>
+<tr><th scope="row"><a href="${play}">Cadence</a></th><td>Lyrics, rhyme suggestions, an imported beat loop and takes attached to the song.</td><td><a href="${androidDetails}">Unlimited local writing is free.</a> You can also record, mix and export without a subscription. Test the exact handoff in <a href="/cadence/guide/#export-audio">the stem-export guide</a>.</td></tr>
 <tr><th scope="row"><a href="${songCage}">Song Cage</a></th><td>Offline capture of voice memos, words and chord sketches.</td><td>The first three ideas are free. Its Android app is the capture stage. The vendor documents arrangement and export in the web or desktop editor.</td></tr>
 <tr><th scope="row"><a href="${bandLab}">BandLab</a></th><td>Building a multitrack demo or recording layers with the Studio.</td><td>BandLab documents 16 tracks per project, or 32 with Membership, with a 15-minute limit in both cases.</td></tr>
 <tr><th scope="row"><a href="${flStudio}">FL Studio Mobile</a></th><td>Making a beat or building an instrumental with a piano roll, instruments and a mixer.</td><td>Check the local store offer and whether the export you need opens in your desktop setup.</td></tr>
@@ -44,7 +44,7 @@ export const androidComparison = {
       id: 'android-free',
       heading: 'Which Android apps let you keep writing for free?',
       html: `<p>In Cadence you can keep an original verse, a clean edit and two alternate hooks as four separate song notes for free. In Song Cage the fourth mobile idea needs an unlock. For layered audio, BandLab measures the free project in tracks and minutes.</p>
-<p><strong>Try the fourth draft offline.</strong> Save all four versions, turn on airplane mode, then close and reopen the app. Change a line in the fourth note. Can you still open the original, hear the saved beat and find the edit after restarting? Check recording and export separately before a studio session.</p><p>Compare <a href="/cadence/resources/choosing-a-songwriting-app/#free-songwriting-apps">free-plan limits across platforms</a> or see the <a href="/cadence/resources/best-songwriting-apps-for-iphone/">iPhone and iPad comparison</a>.</p>`,
+<p><strong>Try the fourth draft offline.</strong> Save all four versions, turn on airplane mode, then close and reopen the app. Change a line in the fourth note. Can you still open the original, hear the saved beat and find the edit after restarting? In Cadence, record a take and export a mix for free. Play the file outside the app before taking it to the studio.</p><p>Compare <a href="/cadence/resources/choosing-a-songwriting-app/#free-songwriting-apps">free-plan limits across platforms</a> or see the <a href="/cadence/resources/best-songwriting-apps-for-iphone/">iPhone and iPad comparison</a>.</p>`,
     },
   ],
   sources: [
@@ -52,5 +52,5 @@ export const androidComparison = {
     ['Song Cage Mobile · Song Cage', songCage],
     ['Track and project limits · BandLab', bandLab],
     ['FL Studio Mobile · Image-Line', flStudio],
-  ].map(([title, url]) => ({title, url, checked: '2026-11-23'})),
+  ].map(([title, url]) => ({title, url, checked: url === play ? '2026-12-15' : '2026-11-23'})),
 };

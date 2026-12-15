@@ -11,7 +11,6 @@ if (shortlist) {
     let count = 0;
     for (const card of cards) {
       const option = Object.fromEntries(['device', 'task', 'access'].map(key => [key, card.dataset[key].split(' ')]));
-      option.freeTasks = JSON.parse(card.dataset.freeTasks || '{}');
       option.accessDevices = JSON.parse(card.dataset.accessDevices || '{}');
       card.hidden = !matchesOption(option, selection);
       if (!card.hidden) count++;

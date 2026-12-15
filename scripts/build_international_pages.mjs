@@ -173,7 +173,7 @@ product = product.replace(/<script type="application\/ld\+json">(.*?)<\/script>/
   const data = JSON.parse(raw);
   if (data['@type'] !== 'SoftwareApplication') return tag;
   data.featureList = ['On-device rhyme suggestions', 'A–B beat loops', 'Song Map markers', 'Local vocal recording', 'Multitrack arrangement', 'WAV stem export'];
-  data.description = 'Write unlimited song notes for free on Android, iPhone and iPad. On iPhone and iPad, local creation needs no account. English is built in with 20 downloadable rhyme packs.';
+  data.description = 'Write unlimited song notes for free on Android, iPhone and iPad. Record, arrange, mix and export offline with no account or subscription. English is built in with 20 downloadable rhyme packs.';
   data.publisher = {'@type':'Organization', '@id':'https://brandnamechanges.com/#studio', name:'Brand Name Changes'};
   data.alternateName = 'Flow by Cadence';
   data['@id'] = `${productUrl}#app`;
@@ -187,10 +187,10 @@ const section = `<!-- product-faq:start -->\n<section class="cadence-faq wrap" a
 <p>Cadence by Brand Name Changes is a songwriting app for Android, iPhone and iPad. Flow by Cadence refers to the same product. Artists write their own lyrics and keep beats, voice memos, takes and arrangements with their songs.</p>
 <dl class="product-facts">
   <div><dt>Free local writing and optional sync</dt><dd>${localWriting} <a href="${androidDetails}">What’s included on Android?</a></dd></div>
-  <div><dt>Which Cadence should I download?</dt><dd>Find <a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">Cadence: Rap Lyrics &amp; Rhymes on Google Play</a> or <a href="https://apps.apple.com/app/id6778554520">Cadence: Songwriting Studio on the App Store</a>. Both listings are for the same songwriting app.</dd></div>
+  <div><dt>Which Cadence should I download?</dt><dd>Find <a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">Cadence: Lyrics &amp; Rhymes on Google Play</a> or <a href="https://apps.apple.com/app/id6778554520">Cadence: Songwriting Studio on the App Store</a>. Both listings are for the same songwriting app.</dd></div>
   <div><dt>21 rhyme language options</dt><dd>English comes built in. Add any of <a href="/cadence/languages/">20 downloadable packs</a> and choose their order. The packs cover rhyme suggestions. Interface and transcription languages can differ.</dd></div>
   <div><dt>From a beat to a DAW</dt><dd>Watch an artist <a href="/cadence/type-beat-walkthrough/">loop a beat and record a vocal</a>. A separate session shows <a href="/cadence/springtime-showers/#export-stems">six aligned WAV exports</a>. Find the controls in the <a href="/cadence/guide/">feature guide</a>.</dd></div>
-  <div><dt>What stays on the device?</dt><dd>Private sync on iPhone and iPad covers lyrics, cover art and Song Map markers. Beats, recordings and arrangements stay on the original device. <a href="/cadence/guide/#export-audio">Export your audio before switching devices</a>.</dd></div>
+  <div><dt>What stays on the device?</dt><dd>Private sync covers lyrics, cover art and Song Map markers. Beats, recordings and arrangements stay on the original device. <a href="/cadence/guide/#export-audio">Export your audio before switching devices</a>.</dd></div>
   <div><dt>Free tools in your browser</dt><dd>Explore <a href="/cadence/resources/#free-studio">free tools for working with a beat</a> or look up rhymes in <a href="/cadence/rhyme-finder/">English</a>, <a href="/cadence/es/diccionario-rimas/">Spanish</a> or <a href="/cadence/fr/dictionnaire-rimes/">French</a>. Browser dictionaries use public data and a separate engine from the app.</dd></div>
   <div><dt>How we compare apps</dt><dd>Brand Name Changes publishes the comparison. <a href="/cadence/resources/best-songwriting-app-ios-android/#bilingual-test">Try a bilingual session</a> with the same beat in each app. Read <a href="/cadence/resources/choosing-a-songwriting-app/#artist-workflow-evidence">anonymous artist feedback</a> alongside the demonstrations.</dd></div>
 </dl><p>For support, visit <a href="/support">Cadence support</a>.</p></section>\n<!-- product-faq:end -->`;

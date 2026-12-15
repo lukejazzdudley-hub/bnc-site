@@ -15,7 +15,7 @@ class CadenceStoreLinksTest(unittest.TestCase):
         html = CADENCE_PAGE.read_text(encoding="utf-8")
 
         self.assertEqual(html.count(f'href="{GOOGLE_PLAY_URL}"'), 3)
-        self.assertIn(f'<a href="{GOOGLE_PLAY_URL}">Cadence: Rap Lyrics &amp; Rhymes on Google Play</a>', html)
+        self.assertIn(f'<a href="{GOOGLE_PLAY_URL}">Cadence: Lyrics &amp; Rhymes on Google Play</a>', html)
         self.assertNotIn(LEGACY_TESTING_URL, html)
         self.assertEqual(html.count("Get it on</small>Google Play"), 2)
 

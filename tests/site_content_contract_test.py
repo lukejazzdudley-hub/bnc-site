@@ -128,7 +128,7 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertIn("local storefront", html)
         self.assertIn("write unlimited songs locally", html)
         self.assertIn("write unlimited song notes for free on android, iphone and ipad", html)
-        self.assertIn("check the app for recording, export and sync options", html)
+        self.assertIn("record, arrange, mix and export for free", html)
         self.assertIn('href="/cadence/songwriting-app-android/#free-local-writing"', html)
 
     def test_company_page_does_not_promise_recording_backup(self) -> None:
@@ -332,6 +332,14 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertIn("settings", html)
         self.assertIn("delete account", html)
         self.assertIn("/cadence/feedback/", html)
+
+    def test_public_pricing_explains_free_local_writing_on_both_platforms(self) -> None:
+        for page in ("support.html", "terms.html"):
+            with self.subTest(page=page):
+                html = (ROOT / page).read_text(encoding="utf-8").lower()
+                for phrase in ("unlimited local writing", "android", "iphone", "ipad", "no account or subscription", "private sync"):
+                    self.assertIn(phrase, html)
+                self.assertNotIn("limited free tier", html)
 
     def test_terms_do_not_omit_the_quarterly_plan(self) -> None:
         html = (ROOT / "terms.html").read_text(encoding="utf-8").lower()

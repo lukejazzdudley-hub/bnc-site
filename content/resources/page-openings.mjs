@@ -5,7 +5,7 @@ export const pageOpenings = {
     next: ['/cadence/songwriting-app/', 'Move a draft from Notes to Cadence'],
     stores: 'both',
     html: `<dl class="opening-timeline">
-      <div><dt><a href="/cadence/songwriting-app/">Cadence</a> · Yes</dt><dd>Keep all six drafts on Android, iPhone or iPad. On iPhone and iPad you can also record and export without an account.</dd></div>
+      <div><dt><a href="/cadence/songwriting-app/">Cadence</a> · Yes</dt><dd>Keep all six drafts on Android, iPhone or iPad. Record and export all six without an account.</dd></div>
       <div><dt><a href="https://songcraft.io/pricing">Songcraft</a> · Five songs</dt><dd>Co-writes count. You can still edit all five. To add another, free up a slot or upgrade.</dd></div>
       <div><dt><a href="https://songcage.com/mobile/">Song Cage</a> · Three ideas</dt><dd>On a phone, the fourth idea needs a paid unlock.</dd></div>
     </dl><p class="opening-note">We make Cadence. We checked Songcraft and Song Cage on 15 December 2026.</p><p><a href="#compare-apps">See the 13-app comparison →</a></p>`,
@@ -18,7 +18,7 @@ export const pageOpenings = {
     html: `<dl class="opening-timeline">
       <div><dt>Find the performance</dt><dd><a href="/cadence/type-beat-walkthrough/">Watch a beat become a recorded draft</a>. Listen to what changes between the two deliveries.</dd></div>
       <div><dt>Prepare the handoff</dt><dd><a href="/cadence/springtime-showers/">Watch a project move from Arrange to the DAW</a>. Look for where the takes land before export.</dd></div>
-    </dl><p class="opening-note">Two separate demonstrations. Local arrangement and export are free on iPhone and iPad. Check your Android version.</p>`,
+    </dl><p class="opening-note">Two separate demonstrations. Local arrangement and export are free on Android, iPhone and iPad.</p>`,
   },
   'best-songwriting-apps-for-iphone': {
     stores: 'apple',

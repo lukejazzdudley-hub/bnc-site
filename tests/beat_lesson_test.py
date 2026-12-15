@@ -33,7 +33,7 @@ class BeatLessonContract(unittest.TestCase):
         for name in ['title', 'beat', 'intent', 'tempo', 'introBars', 'verseBars', 'hookBars', 'outroBars', 'lyrics', 'takeA', 'takeB', 'decision']:
             self.assertIn(name, parsed.names)
         self.assertIn('I had a whole speech; I let half of it go.', html)
-        self.assertIn('Local arrangement and export are free on iPhone and iPad', html)
+        self.assertIn('Local arrangement and export are free on Android, iPhone and iPad', html)
         self.assertIn('are not saved to your account or sent to us', html)
         self.assertIn('/cadence/resources/beat-worksheet.mjs', parsed.scripts)
 

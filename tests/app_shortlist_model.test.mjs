@@ -10,8 +10,8 @@ test('device, workflow and free-access filters compose with platform-specific wr
   assert.deepEqual(find({device:'android',task:'lyrics',access:'free'}), ['cadence']);
   assert.deepEqual(find({device:'apple',task:'lyrics',access:'free'}), ['cadence','rhymers-block']);
   assert.deepEqual(find({device:'desktop',task:'notation',access:'free'}), ['musescore']);
-  assert.deepEqual(find({device:'android',task:'production',access:'free'}), ['bandlab']);
-  assert.deepEqual(find({device:'android',task:'beat',access:'free'}), []);
+  assert.deepEqual(find({device:'android',task:'production',access:'free'}), ['cadence','bandlab']);
+  assert.deepEqual(find({device:'android',task:'beat',access:'free'}), ['cadence']);
   assert.deepEqual(find({device:'apple',task:'beat',access:'free'}), ['cadence']);
   assert.deepEqual(find({device:'android',access:'free'}), ['cadence','bandlab']);
   assert.deepEqual(find({device:'browser',task:'lyrics',access:'trial'}), ['songright']);
