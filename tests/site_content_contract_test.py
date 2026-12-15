@@ -127,7 +127,9 @@ class SiteContentContractTest(unittest.TestCase):
         self.assertNotIn("$80", html)
         self.assertIn("local storefront", html)
         self.assertIn("write unlimited songs locally", html)
-        self.assertIn("check your version in google play", html)
+        self.assertIn("write unlimited song notes for free on android, iphone and ipad", html)
+        self.assertIn("check the app for recording, export and sync options", html)
+        self.assertIn('href="/cadence/songwriting-app-android/#free-local-writing"', html)
 
     def test_company_page_does_not_promise_recording_backup(self) -> None:
         html = (ROOT / 'index.html').read_text(encoding='utf-8')

@@ -14,14 +14,16 @@ class CadenceStoreLinksTest(unittest.TestCase):
     def test_android_ctas_use_the_public_google_play_listing(self) -> None:
         html = CADENCE_PAGE.read_text(encoding="utf-8")
 
-        self.assertEqual(html.count(f'href="{GOOGLE_PLAY_URL}"'), 2)
+        self.assertEqual(html.count(f'href="{GOOGLE_PLAY_URL}"'), 3)
+        self.assertIn(f'<a href="{GOOGLE_PLAY_URL}">Cadence: Rap Lyrics &amp; Rhymes on Google Play</a>', html)
         self.assertNotIn(LEGACY_TESTING_URL, html)
         self.assertEqual(html.count("Get it on</small>Google Play"), 2)
 
     def test_apple_ctas_use_the_public_app_store_listing(self) -> None:
         html = CADENCE_PAGE.read_text(encoding="utf-8")
 
-        self.assertEqual(html.count(f'href="{APPLE_APP_STORE_URL}"'), 2)
+        self.assertEqual(html.count(f'href="{APPLE_APP_STORE_URL}"'), 3)
+        self.assertIn(f'<a href="{APPLE_APP_STORE_URL}">Cadence: Songwriting Studio on the App Store</a>', html)
         self.assertNotIn(LEGACY_TESTFLIGHT_URL, html)
         self.assertEqual(html.count("Download on the</small>App Store"), 2)
         self.assertIn('name="apple-itunes-app" content="app-id=6778554520"', html)

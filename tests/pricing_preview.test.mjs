@@ -10,5 +10,5 @@ test('platform-specific local writing and sync remain qualified in visible copy 
  assert.ok(html.includes(faq.answer));
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  assert.ok(schemas.some(s=>s.mainEntity?.some(q=>q.name===faq.question&&q.acceptedAnswer.text===faq.answer)));
- assert.match(html,/Write for free on iPhone and iPad/);
+ assert.match(html,/Write for free on Android, iPhone and iPad/);
 });

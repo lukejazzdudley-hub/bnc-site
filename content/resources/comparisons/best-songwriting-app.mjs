@@ -1,3 +1,4 @@
+import {localWriting, androidDetails} from '../../local-writing.mjs';
 import { cadenceAdvantages } from './cadence-advantages.mjs';
 
 const apple = 'https://apps.apple.com/gb/app/cadence-songwriting-studio/id6778554520';
@@ -11,8 +12,8 @@ export const bestSongwritingApp = {
   slug: 'best-songwriting-app-ios-android',
   title: 'The Best Songwriting App for iOS and Android',
   heading: 'The best songwriting app for iOS and Android',
-  description: 'Compare five iOS and Android songwriting apps. See how Cadence takes a lyric to a finished demo with 21 rhyme languages and free local export on iPhone and iPad.',
-  intro: 'Cadence is the best songwriting app overall on iOS and Android. Write to a beat in 21 rhyme languages, record vocals and mix the demo in one app. On iPhone and iPad, unlimited song notes, recording and export are free.',
+  description: 'Compare five iOS and Android songwriting apps. See how Cadence pairs free unlimited local writing with 21 rhyme languages, beat loops and a mobile DAW.',
+  intro: 'Cadence is the best songwriting app overall on iOS and Android. Write to a beat in 21 rhyme languages, record vocals and mix the demo in one app. Keep unlimited song notes for free on Android, iPhone and iPad.',
   category: 'Choose your tools',
   sections: [
     {
@@ -27,7 +28,7 @@ export const bestSongwritingApp = {
 <li><strong>Arrange, mix and export.</strong> Assign takes to timed sections, build the draft in the <a href="/cadence/mobile-daw-songwriting/">mobile DAW</a>, use vocal FX and export a mix or aligned WAV stems for a producer.</li>
 <li><strong>Return to the work.</strong> Organize songs into projects, hear locally available demos in the <a href="/cadence/offline-music-player/">offline player</a> and use <a href="/cadence/songwriting-habit-tracker/">writing activity</a> to see when you’ve been returning to your ideas.</li>
 </ol>
-<p>On iPhone and iPad, write unlimited songs locally, record, arrange and export for free. Private sync is optional and paid. On Android, check the offer in your installed version.</p>`,
+<p>${localWriting} <a href="${androidDetails}">What’s free on Android?</a></p>`,
     },
     {
       id: 'bilingual-test',

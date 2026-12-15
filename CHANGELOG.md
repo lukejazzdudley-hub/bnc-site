@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Find apps that let you keep unlimited lyrics on Android. Try the fourth-draft offline check and open Cadence directly in Google Play from the Android comparison.
+- Check which features are free on each device in the local writing guides, including translated versions.
+
 - See how many songs you can keep for free, check what membership covers and open the right app store from the comparison.
 - Watch a short memo or rhyme demonstration on demand. Try a line from the sample song to hear how vowels and consonants repeat.
 - Find local download links in the Spanish, French and Brazilian Portuguese comparisons and follow listening exercises in six regional guides.

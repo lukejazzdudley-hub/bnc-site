@@ -1,9 +1,11 @@
+import { androidWriting } from './local-writing.mjs';
+
 // English-language storefront editions. These are not new app language packs.
 export const regions = [
   {
     code: 'gb', language: 'en-GB', name: 'United Kingdom', shortName: 'UK', currency: 'GBP',
-    description: 'Free songwriting on iPhone and iPad in the UK. Keep unlimited drafts, test rhyme suggestions in your accent and export vocals. Also available for Android.',
-    intro: 'Write lyrics in your own accent, loop a beat and record two versions. On iPhone and iPad you can keep unlimited songs and export both takes for free.',
+    description: 'Write songs for free on Android, iPhone and iPad in the UK. Keep unlimited drafts, test rhyme suggestions in your accent and find the UK store links.',
+    intro: 'Write lyrics in your own accent, loop a beat and record two versions. Keep both lyrics for free on Android, iPhone and iPad. On iPhone and iPad you can export both takes for free too.',
     heading: 'Keep the verse in your voice.',
     workflowPath: '/cadence/type-beat-songwriting-app/', workflowLabel: 'Loop a type beat and record a verse',
     focus: 'Writing a UK verse with an English rhyme dictionary',
@@ -17,8 +19,8 @@ export const regions = [
   },
   {
     code: 'us', language: 'en-US', name: 'United States', shortName: 'US', currency: 'USD',
-    description: 'Write songs for free on iPhone and iPad. Turn a voice memo into lyrics, record over a beat and export stems. Get Cadence on the US App Store or Google Play.',
-    intro: 'Start with a voice memo or an instrumental. Write a hook over the bass line, record it and send your producer the stems. Keep unlimited drafts free on iPhone and iPad.',
+    description: 'Keep unlimited lyrics for free on Android, iPhone and iPad. Turn a voice memo into a song and find Cadence on the US App Store or Google Play.',
+    intro: 'Start with a voice memo or an instrumental. Write a hook over the bass line, record it and send your producer the stems. Keep unlimited drafts for free on Android, iPhone and iPad.',
     heading: 'Find the rhyme. Keep the meaning.',
     workflowPath: '/cadence/freestyle-rap-practice/', workflowLabel: 'Practise a freestyle over a loop',
     focus: 'Use American English results as a starting point',
@@ -32,8 +34,8 @@ export const regions = [
   },
   {
     code: 'ca', language: 'en-CA', name: 'Canada', shortName: 'Canada', currency: 'CAD',
-    description: 'Write lyrics in English and French with Cadence in Canada. Try both rhyme tools, keep unlimited songs and export demos for free on iPhone and iPad.',
-    intro: 'Write a chorus in English and French. Use the French rhyme pack alongside built-in English, then sing both versions over the same beat. Local writing and recording are free on iPhone and iPad.',
+    description: 'Write lyrics in English and French with Cadence in Canada. Try both rhyme tools and keep unlimited drafts for free on Android, iPhone and iPad.',
+    intro: 'Write a chorus in English and French. Use the French rhyme pack alongside built-in English, then sing both versions over the same beat. Save both drafts for free on Android, iPhone and iPad.',
     heading: 'Keep both sides of the idea.',
     workflowPath: '/cadence/fr/dictionnaire-rimes/', workflowLabel: 'Look up rhymes for a French verse',
     focus: 'Keep bilingual drafts clear about what the tools can do',
@@ -47,8 +49,8 @@ export const regions = [
   },
   {
     code: 'au', language: 'en-AU', name: 'Australia', shortName: 'Australia', currency: 'AUD',
-    description: 'A songwriting app for Australian artists. Test a vocal entrance, loop a beat and keep unlimited drafts for free on iPhone and iPad. Also on Android.',
-    intro: 'Mark where the vocal comes in. Loop the lead-in, try an earlier entrance and listen back. You can keep every draft and export the demo for free on iPhone and iPad.',
+    description: 'A songwriting app for Australian artists. Test a vocal entrance, loop a beat and keep unlimited drafts for free on Android, iPhone and iPad.',
+    intro: 'Mark where the vocal comes in. Loop the lead-in, try an earlier entrance and listen back. Keep every draft for free on Android, iPhone and iPad.',
     heading: 'Let the take test the line.',
     workflowPath: '/cadence/voice-memos-to-lyrics/', workflowLabel: 'Turn a recorded melody into a lyric draft',
     focus: 'Check a suggestion in the voice you perform with',
@@ -62,8 +64,8 @@ export const regions = [
   },
   {
     code: 'in', language: 'en-IN', name: 'India', shortName: 'India', currency: 'INR',
-    description: 'Write Hindi, English and Hinglish lyrics with Cadence. Try a Hindi rhyme pack, record over a beat and keep unlimited songs free on iPhone and iPad.',
-    intro: 'Write a Hindi or Hinglish hook over a beat. Find rhymes in Devanagari, switch to English for the reply and record both lines. Keep unlimited drafts free on iPhone and iPad.',
+    description: 'Write Hindi, English and Hinglish lyrics with Cadence. Try the Hindi rhyme pack and save unlimited drafts for free on Android, iPhone and iPad.',
+    intro: 'Write a Hindi or Hinglish hook over a beat. Find rhymes in Devanagari, switch to English for the reply and record both lines. Keep unlimited drafts for free on Android, iPhone and iPad.',
     heading: 'Write lyrics in Hindi and English.',
     workflowPath: '/cadence/hi/', workflowLabel: 'Open the Hindi songwriting app guide',
     focus: 'How to check a Hindi rhyme in Devanagari',
@@ -77,8 +79,8 @@ export const regions = [
   },
   {
     code: 'za', language: 'en-ZA', name: 'South Africa', shortName: 'South Africa', currency: 'ZAR',
-    description: 'Write lyrics and record call-and-response vocals in Cadence. Keep unlimited songs for free on iPhone and iPad. South African App Store and Google Play links.',
-    intro: 'Record a call and response in the languages you perform in. Keep the words and both takes with the beat. Write as many songs as you like for free on iPhone and iPad.',
+    description: 'Write call-and-response lyrics and keep unlimited drafts for free on Android, iPhone and iPad. Find Cadence on the South African App Store and Google Play.',
+    intro: 'Record a call and response in the languages you perform in. Keep the words and both takes with the beat. Write as many songs as you like for free on Android, iPhone and iPad.',
     heading: 'Keep the sound of your draft.',
     workflowPath: '/cadence/languages/', workflowLabel: 'Explore writing and rhyme packs by language',
     focus: 'Let the recording carry accent and language changes',
@@ -96,10 +98,11 @@ export const productFaqs = [
   { question: 'What is Flow by Cadence?', answer: 'Flow by Cadence is another way to find Cadence, the songwriting app from Brand Name Changes. Look for Cadence: Songwriting Studio on the UK or US App Store and Cadence: Rap Lyrics & Rhymes on Google Play. The App Store name varies by language.' },
   { question: 'Can I start with a beat or a freestyle?', answer: 'Yes. Start with a beat, a written lyric or a recorded idea. Keep the words, beat and vocal takes with the song, then develop the arrangement and demo in the same workspace.' },
   { question: 'Is Cadence available for iPhone, iPad and Android?', answer: 'Cadence is available on the App Store for iPhone and iPad, and on Google Play for Android. Use the regional download guide to open a local storefront and check device compatibility.' },
-  { question: 'Is there a limit on free song notes?', answer: 'On iPhone and iPad, write unlimited songs locally for free. Keep every draft, record, arrange and export with no account or subscription. Audio uses storage on your device. Private sync and hosting a shared song require membership. On Android, check the offer in your installed version.' },
+  { question: 'Is there a limit on free song notes?', answer: 'On Android, iPhone and iPad, write unlimited songs locally for free. On iPhone and iPad, you can also record, arrange and export with no account or subscription. Private sync and hosting a shared song require membership on iOS.' },
   { question: 'Does signing in back up all my recordings?', answer: 'No. Account sync is not a recording backup. Audio stays on your device unless you share it; keep exports of important recordings and finished work.' },
   { question: 'Does the free web rhyme finder support every language and accent?', answer: 'No. The free browser finder currently uses American English pronunciations and a limited original phrase bank. Check results aloud in your own accent. The website tool and the Cadence app use different rhyme engines.' },
-  { question: 'What does the optional subscription cover?', answer: 'On iPhone and iPad, membership adds private sync for lyrics, cover art and Song Map markers, plus hosting a shared song. Invited writers can join that song for free. Recordings, beats and arrangements stay on the original device. Export them separately. Check your local storefront for Android availability and pricing.' },
+  { question: 'What does the optional subscription cover?', answer: 'On iPhone and iPad, membership adds private sync for lyrics, cover art and Song Map markers, plus hosting a shared song. Invited writers can join that song for free. Recordings, beats and arrangements stay on the original device. Export them separately. Check the Android app for sync and sharing options.' },
+  androidWriting,
 ];
 
 export const searchFaqs = {

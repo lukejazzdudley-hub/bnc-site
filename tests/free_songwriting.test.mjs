@@ -11,7 +11,7 @@ test('free intent is answered before the promotional shortlist, with bounded off
   assert.match(section.html, /free local writing/i);
   assert.match(section.html, /private sync/i);
   assert.match(section.html, /14-day desktop trial/i);
-  assert.match(section.html, /check android limits/i);
+  assert.match(section.html, /unlimited song notes on Android/i);
   assert.match(section.html, /12 November 2026/);
   assert.match(article.title, /free.*paid/i);
 });

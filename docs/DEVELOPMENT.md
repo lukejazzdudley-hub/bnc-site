@@ -27,9 +27,11 @@ testing from a vendor-documentation comparison or invent ratings and authors.
 
 ## Storefront checks
 
-For an offer change, compare the current public listing and its version with the platform-specific copy. The December draft uses App Store 1.0.1. Check each regional name against Apple’s catalogue for ID 6778554520. Keep Google Play plan language tied to its own listing. Check the limits on the linked Songcraft and Song Cage plan pages and the Rhymer’s Block Pro inclusions before updating review dates.
+For an offer change, compare the current public listing and its version with the platform-specific copy. The Apple copy uses App Store 1.0.1. Check each regional name against Apple’s catalogue for ID 6778554520. Keep Google Play plan language tied to its own listing. Check the limits on the linked Songcraft and Song Cage plan pages and the Rhymer’s Block Pro inclusions before updating review dates.
 
-After rebuilding, run `node --test tests/download_intent.test.mjs` and `node scripts/verify_app_shortlist.cjs` with the loopback settings below. Check the store links on mobile and desktop. On the songwriting and rap pages, verify that each ten-second recording waits for play and can be paused and scrubbed without scripts. The two rhyme lessons should lead with the lesson and offer the stores after the exercise. No migration or external setup is required.
+The undated launch draft describes unlimited local writing on Android in the present tense. Hold publication for Luke’s go-ahead. The Android change comes from the product owner. Verify a publicly available Google Play build on an unsubscribed device before treating the offer as live. Save four separate lyric drafts, close the app, reopen and edit the fourth offline. Check the listing and actual plan terms for the absence of a note cap. Keep recording, arrangement, export and sync separate. A free download alone cannot verify those features.
+
+After rebuilding, run `node --test tests/download_intent.test.mjs tests/android_discovery.test.mjs tests/app_shortlist_model.test.mjs` and `node scripts/verify_app_shortlist.cjs` with the loopback settings below. Check the store links on mobile and desktop. On the songwriting and rap pages, verify that each ten-second recording waits for play and can be paused and scrubbed without scripts. The two rhyme lessons should lead with the lesson and offer the stores after the exercise. No migration or external setup is required.
 
 ## Artist session checks
 
@@ -45,7 +47,7 @@ node scripts/verify_phone_scroll.cjs
 
 The browser checks need Chrome, Playwright and the local server. Set `BNC_PREVIEW_URL` to its loopback origin and `BNC_PLAYWRIGHT_PATH` if Playwright is installed outside the repository. The artist check covers seven widths, chapter jumps, timed beat walkthrough navigation, both Romance dictionaries and preview consent. The phone check stalls the model download, blocks third-party network requests, checks the four clips and rhyme cues, and exercises pause, enlarge, export and lightweight fallbacks. The recordings predate the current app UI. Check menu names against the current guide and review screen contents before replacing a clip. The native player remains available without JavaScript on the two longer films. Unit tests inject email responses. No signup or provider access is needed.
 
-Keep a separate review for the product, price and comparison copy, the two dictionaries, and the language sessions. Check the referenced app versions, links, natural phrasing and pronunciation. Preserve the Android qualification until the downloadable version confirms the same offer. Update `content/published-page-updates.json` after actual publication only.
+Keep a separate review for the product, price and comparison copy, the two dictionaries, and the language sessions. Check the referenced app versions, links, natural phrasing and pronunciation. Check the Android writing offer separately from audio and cloud features. Update `content/published-page-updates.json` after actual publication only.
 
 ### Optional email activation
 
@@ -244,10 +246,9 @@ Do not send private preview URLs, queries, analytics or every unchanged page.
 A 200 means received, 202 means pending validation; neither proves indexing.
 Google discovery continues through the existing sitemap and internal links.
 
-The planned cloud/multiple-device pricing model was confirmed as UPCOMING on
-5 November 2026. Keep present three-note/Pro limits until release verification;
-do not publish future free creation as today's offer. Product FAQ data is in
-content/regions.mjs; visible FAQ and schema must agree.
+Follow the [storefront checks](#storefront-checks) for each platform release.
+Product FAQ data comes from `content/regions.mjs` and `content/local-writing.mjs`.
+Visible answers and structured data must agree.
 
 
 ### Query-led refinements, 6 November 2026

@@ -48,6 +48,7 @@ test('language comparisons send readers directly to the right store with local o
     assert.deepEqual(stores(hero), ['apple','google']);
     assert.ok(read(mobileComparisonPath(item)).includes('href="#plans">Cadence</a>'));
     assert.match(hero, /gratis|gratuit|de graça/);
+    assert.match(hero, /Android/);
   }
 });
 
@@ -68,8 +69,8 @@ test('Android keeps its own offer and primary store', () => {
   const html = header('/cadence/songwriting-app-android/');
   assert.equal(stores(html)[0], 'google');
   assert.match(html, /offline/);
-  assert.match(html, /Android plan/);
-  assert.doesNotMatch(html, /unlimited/i);
+  assert.match(html, /unlimited.*free|free.*unlimited/i);
+  assert.doesNotMatch(html, /free (?:recording|export|cloud sync)|coming soon/i);
 });
 
 test('sound lessons connect distinct writing exercises to the demonstrated rhyme controls', () => {
@@ -82,7 +83,7 @@ test('sound lessons connect distinct writing exercises to the demonstrated rhyme
     const note = html.split('id="workflow-in-practice"')[1].split('</aside>')[0];
     assert.ok(note.includes('href="/cadence/#session-rhyme"'));
     assert.deepEqual(stores(note), ['apple','google']);
-    assert.match(note, /free on iPhone and iPad/);
+    assert.match(note, html === phrase ? /free on Android, iPhone and iPad/ : /free on iPhone and iPad/);
     assert.ok(!stores(header(html === vowel ? '/cadence/resources/assonance-vs-consonance/' : '/cadence/resources/multi-word-rhymes/')).length);
   }
 });

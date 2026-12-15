@@ -407,8 +407,8 @@ export function renderFieldNote(guide) {
 function downloadActions(stores) {
   if (!stores) return '';
   const apple = `<a href="https://apps.apple.com/app/id6778554520">${storeIcon('apple')}Free on the App Store</a>`;
-  const google = `<a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">${storeIcon('google')}Google Play</a>`;
-  return `<div class="guide-downloads">${apple}${stores === 'both' ? google : ''}</div>`;
+  const google = `<a href="https://play.google.com/store/apps/details?id=io.cadenceapp.mobile">${storeIcon('google')}${stores === 'google' ? 'Get Cadence on Google Play' : 'Google Play'}</a>`;
+  return `<div class="guide-downloads">${stores === 'google' ? google : stores === 'both' ? apple + google : apple}</div>`;
 }
 
 export function renderArticle(article, allArticles = []) {
@@ -443,6 +443,9 @@ export function renderArticle(article, allArticles = []) {
       ],
     },
   ];
+  if (['best-songwriting-apps-for-android', 'best-songwriting-app-ios-android', 'choosing-a-songwriting-app'].includes(article.slug)) {
+    schema[0].mentions = [{'@id': DOMAIN + '/cadence/#app'}];
+  }
   const contents = article.sections.map((section, index) => `${guide && index === 2 ? '<li><a href="#workflow-in-practice">The workflow in practice</a></li>' : ''}<li><a href="#${section.id}">${escapeHtml(section.heading)}</a></li>`).join('');
   const related = allArticles.filter(candidate => candidate.slug !== article.slug && candidate.category === article.category).slice(0, 2);
   const sections = article.sections.map((section, index) => `${index === 2 ? renderFieldNote(guide) : ''}<section id="${section.id}" class="article-section" aria-labelledby="${section.id}-heading">

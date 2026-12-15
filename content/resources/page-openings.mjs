@@ -5,10 +5,10 @@ export const pageOpenings = {
     next: ['/cadence/songwriting-app/', 'Move a draft from Notes to Cadence'],
     stores: 'both',
     html: `<dl class="opening-timeline">
-      <div><dt><a href="/cadence/songwriting-app/">Cadence</a> · Yes</dt><dd>Keep all six songs on your iPhone or iPad. Record and export each one without an account.</dd></div>
+      <div><dt><a href="/cadence/songwriting-app/">Cadence</a> · Yes</dt><dd>Keep all six drafts on Android, iPhone or iPad. On iPhone and iPad you can also record and export without an account.</dd></div>
       <div><dt><a href="https://songcraft.io/pricing">Songcraft</a> · Five songs</dt><dd>Co-writes count. You can still edit all five. To add another, free up a slot or upgrade.</dd></div>
       <div><dt><a href="https://songcage.com/mobile/">Song Cage</a> · Three ideas</dt><dd>On a phone, the fourth idea needs a paid unlock.</dd></div>
-    </dl><p class="opening-note">We make Cadence. We checked these three offers on 15 December 2026.</p><p><a href="#compare-apps">See the 13-app comparison →</a></p>`,
+    </dl><p class="opening-note">We make Cadence. We checked Songcraft and Song Cage on 15 December 2026.</p><p><a href="#compare-apps">See the 13-app comparison →</a></p>`,
   },
   'best-songwriting-app-ios-android': {
     stores: 'both',
@@ -30,6 +30,7 @@ export const pageOpenings = {
     <div><dt>iPad handoff</dt><dd>In Cadence, export the audio separately. Open the mix on iPad before leaving your phone behind.</dd></div></dl>`,
   },
   'best-songwriting-apps-for-android': {
+    stores: 'google',
     title: 'The Android offline check',
     action: ['android-shortlist', 'Compare Android apps'],
     next: ['/cadence/songwriting-app-android/', 'Explore Cadence for Android'],

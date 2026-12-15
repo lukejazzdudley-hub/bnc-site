@@ -16,7 +16,7 @@ export const visualGuides = {
   'multi-word-rhymes': {
     image: 'rhyme', title: 'Find a rhyme for “is told”',
     steps: ['Select both words at the end of “Each time the story is told”.', 'Open Song actions → Rhymes → Multi-word. Check the target includes “is”.', 'Try “his hold” in the reply. Sing “He loses a little more of his hold”.'],
-    takeaway: 'Told and hold share a strong ending. The softer syllables before them give the pair its rhythm. Try it in a new song free on iPhone and iPad.',
+    takeaway: 'Told and hold share a strong ending. The softer syllables before them give the pair its rhythm. Try it in a new song for free on Android, iPhone and iPad.',
     action: 'Watch “is told” become “his hold”', href: '/cadence/#session-rhyme', stores: 'both',
   },
   'assonance-vs-consonance': {
