@@ -1,0 +1,40 @@
+.resource-page .session-desk {
+  color:#f3f6ff;background:#161e2b;
+  padding:clamp(24px,4.4vw,64px);border-radius:26px;
+  margin-block:clamp(30px,5vw,72px);scroll-margin-top:0;
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(25px,6vw,90px);
+}
+.session-desk h2 {margin-block:0 .35em;font-size:clamp(2rem,4.5vw,4.8rem);line-height:1.01;letter-spacing:-.05em;max-width:14ch;color:inherit}
+.session-desk h3 {margin-block:0 .35em;font-size:1.4rem;line-height:1.2;color:inherit}
+.resource-page .session-desk p {color:#ced9eb;line-height:1.55;max-width:50ch;margin:1em 0;font-size:1rem}
+.resource-page .session-desk a {color:#c5d9ff;font-weight:600;text-decoration:underline;text-underline-offset:.24em}
+.session-desk .desk-sources p {padding-block-start:15px;border-block-start:1px solid #8198ba59}
+.session-desk input,.session-desk button {border-radius:.75rem;min-height:48px;padding:.65rem 1rem;font:inherit;border:1px solid #889ab6;min-width:0}
+.session-desk input {color:#172232;background:#fff;width:100%}
+.session-desk button {color:#132039;background:#bcd3ff;cursor:pointer;font-weight:650}
+.session-desk button:hover {background:#e3edff}
+.session-desk :focus-visible,.lyric-session :focus-visible {outline:3px solid #599bff;outline-offset:4px}
+.session-desk label {display:block;margin-block:12px}
+.session-desk .consent-line {display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;margin-block:20px}
+.session-desk [type=checkbox] {flex:none;width:22px;height:22px;min-height:0}
+.session-desk .desk-row {display:flex;gap:10px;flex-wrap:wrap}
+.session-desk .desk-row input {max-width:110px;font-variant-numeric:tabular-nums}
+.session-desk audio {width:100%;margin-bottom:.75rem}
+.session-desk [hidden]{display:none}
+#practice-beat {border-inline-start:3px solid #9ebceb;padding-inline-start:18px;margin-block:2rem}
+#letters-status:empty{margin:0}
+@media(max-width:790px){.resource-page .session-desk{grid-template-columns:1fr;border-radius:16px}.session-desk .desk-row input{max-width:93px}.session-desk button{padding-inline:.75rem}}
+
+.bar-map {margin-bottom:1rem}
+.bar-titles {display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.875rem;color:#dce7fb}
+.bar-titles span {padding-block:5px;border-block-start:2px solid #97bcff}
+.bar-titles span + span {border-color:#77dfca}
+#practice-bars {display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#practice-bars button {padding:0;border:1px solid #637a9c;background:#233654;color:#dce8ff;border-radius:6px;font-variant-numeric:tabular-nums}
+#practice-bars button:nth-child(n+5){background:#183e3c;color:#bdf5e5;border-color:#57857d}
+#practice-bars button:hover {border-color:#fff}
+#practice-bars button[aria-current]{background:#fff;color:#111d32;box-shadow:0 2px 0 #a6c5ff}
+@media(max-width:520px),(min-width:791px) and (max-width:1050px) {
+  .bar-titles {display:none}
+  #practice-bars {grid-template-columns:repeat(4,1fr)}
+}
