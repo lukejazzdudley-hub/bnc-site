@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 0 900 720">
+ <defs>
+  <g id="stride">
+   <ellipse cx="585" cy="158" rx="45" ry="54" transform="rotate(28 585 158)"/>
+   <path d="M492 202C429 167 361 136 258 222Q238 245 267 238C350 199 387 223 413 249Q390 290 327 339C292 366 277 397 253 421Q204 477 57 436Q24 424 38 451Q51 473 106 495C224 542 279 520 369 433Q417 384 508 388Q502 505 426 610C409 639 434 654 468 615Q587 484 604 361Q617 273 446 327L508 264Q610 336 727 198Q745 171 716 181Q602 255 492 202Z"/>
+  </g>
+ </defs>
+ <g fill="#234d82" opacity=".65">
+  <use href="#stride" transform="translate(-163 14) rotate(-18 366 416)" opacity=".11"/>
+  <use href="#stride" transform="translate(-122 10) rotate(-13 366 416)" opacity=".17"/>
+  <use href="#stride" transform="translate(-81 6) rotate(-8 366 416)" opacity=".22"/>
+  <use href="#stride" transform="translate(-40 3) rotate(-4 366 416)" opacity=".28"/>
+ </g>
+ <use href="#stride" fill="#f44719"/>
+</svg>

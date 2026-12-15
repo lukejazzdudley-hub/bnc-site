@@ -1,5 +1,9 @@
 # Changelog
 
+## BNC Studio
+
+- Follow each study’s visual style through booking and estimates. Still Room now carries its movement illustrations into appointment selection.
+
 ## Cadence writing and recording
 
 - Find apps that let you keep unlimited lyrics on Android. Try the fourth-draft offline check and open Cadence directly in Google Play from the Android comparison.
