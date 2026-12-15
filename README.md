@@ -253,3 +253,5 @@ is presented as an independent controlled benchmark.
 Homepage performance assets: run `node scripts/build_home_performance.mjs` after shared CSS/script/image changes (also called by the studio builder). See [development instructions](docs/DEVELOPMENT.md#homepage-loading-and-asset-versions) and [cache deployment scope](docs/services/STATIC-ASSET-CACHE.md).
 
 The studio presents client services independently. A footer link leads to Cadence. The fictional websites demonstrate reservations, lighting estimates and appointment selection without sending data.
+
+The three fictional [studio studies](/work-with-us/#proof) pair a still cover with a motion sequence on the project page. Regenerate with `node scripts/build_studio_pages.mjs` and check the pages with `node scripts/verify_studio_motion.cjs` against the local preview.

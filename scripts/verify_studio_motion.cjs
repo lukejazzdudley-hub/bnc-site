@@ -17,8 +17,19 @@ const base=process.env.BNC_PREVIEW_URL||'http://127.0.0.1:8000';
   assert.deepEqual(await preview.screenshot(),still);
   assert.equal(await preview.locator('canvas').count(),0);
   assert.match(await page.locator('[data-project-link]').getAttribute('href'),/volt-and-co/);report.motion.push('home: static first paint; hover keeps preview unchanged; project link follows selection');
-  for(const [slug,selector]of [['harbour-and-vine','.wine-image-wrap'],['volt-and-co','.electric-light-scene'],['still-room','.visit-picker']]){
-   await page.goto(`${base}/work-with-us/concepts/${slug}/`);const host=page.locator(slug==='harbour-and-vine'?'[data-menu-items]':selector);await host.scrollIntoViewIfNeeded();if(slug==='volt-and-co')await page.locator('[data-luminaire][data-motion-state=ready]').waitFor();await page.waitForTimeout(300);
+  for(const [slug,selector]of [['harbour-and-vine','[data-menu-items]'],['volt-and-co','.electric-light-scene'],['still-room','.visit-picker']]){
+   await page.goto(`${base}/work-with-us/concepts/${slug}/`);const art=page.locator('.pour img,.conduit img,.exposure img');
+   await art.evaluate(e=>e.decode());
+   await page.waitForTimeout(1750);
+   const box=await art.boundingBox();
+   assert.ok(box.x>=-1 && box.y>=0 && box.x+box.width<=1441 && box.y+box.height<=1001,slug+' opening art must fit');
+   const initial=await art.evaluate(e=>e.style.transform);
+   await page.evaluate(()=>scrollTo({top:370,behavior:'instant'}));
+   await page.waitForFunction(t=>document.querySelector('.pour img,.conduit img,.exposure img').style.transform!==t,initial);
+   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+   await page.waitForFunction(t=>document.querySelector('.pour img,.conduit img,.exposure img').style.transform===t,initial);
+   report.motion.push(slug+': reversible scroll composition');
+   const host=page.locator(selector);await host.scrollIntoViewIfNeeded();if(slug==='volt-and-co')await page.locator('[data-luminaire][data-motion-state=ready]').waitFor();await page.waitForTimeout(300);
    const before=await host.screenshot();
    if(slug==='harbour-and-vine')await page.locator('[data-menu=wine]').click();
    if(slug==='volt-and-co'){await page.locator('#light-level').fill('0');await page.locator('#light-level').dispatchEvent('input');}
@@ -33,7 +44,7 @@ const base=process.env.BNC_PREVIEW_URL||'http://127.0.0.1:8000';
    const ctx=await browser.newContext({reducedMotion:fallback==='reduced'?'reduce':'no-preference'});
    if(fallback==='no-webgl')await ctx.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:original.call(this,type,...args);};});
    if(fallback==='save-data')await ctx.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
-   const p=await ctx.newPage();for(const slug of ['harbour-and-vine','volt-and-co','still-room']){await p.goto(`${base}/work-with-us/concepts/${slug}/`);assert.equal(await p.locator('canvas:visible').count(),0);const image=p.locator('.wine-image,.electric-light-scene>img,.visit-photo>img');await image.evaluate(e=>e.decode());assert.ok(await image.isVisible());await p.locator('[data-open-demo]').first().click();assert.ok(await p.getByRole('dialog').isVisible());}
+   const p=await ctx.newPage();for(const slug of ['harbour-and-vine','volt-and-co','still-room']){await p.goto(`${base}/work-with-us/concepts/${slug}/`);assert.equal(await p.locator('canvas:visible').count(),0);const image=p.locator('.pour>img,.electric-light-scene>img,.exposure>img');await image.evaluate(e=>e.decode());assert.ok(await image.isVisible());await p.locator('[data-open-demo]').first().click();assert.ok(await p.getByRole('dialog').isVisible());}
    report.fallbacks.push(`${fallback}: three complete poster layouts and working dialogs`);await ctx.close();
   }
   fs.writeFileSync('docs/services/MOTION-RESULTS.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

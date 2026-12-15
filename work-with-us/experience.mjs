@@ -6,7 +6,7 @@ if(study){
 }
 const showcase=document.querySelector('[data-project-switcher]');
 if(showcase){
- const projects={wine:{name:'Harbour & Vine',slug:'harbour-and-vine',image:'harbour-wine.webp',alt:'Original candlelit wine-bar imagery for the Harbour and Vine fictional concept'},volt:{name:'Volt & Co.',slug:'volt-and-co',image:'volt-light-v2.webp',alt:'Original architectural lighting imagery for the Volt and Co fictional concept'},physio:{name:'Still Room',slug:'still-room',image:'still-human-v2.webp',alt:'Movement session for the Still Room fictional concept'}};
+ const projects={wine:{name:'Harbour & Vine',slug:'harbour-and-vine',image:'rouge.webp',alt:'A glass of red wine from above'},volt:{name:'Volt & Co.',slug:'volt-and-co',image:'volt-architecture.webp',alt:'Original architectural lighting imagery for the Volt and Co fictional concept'},physio:{name:'Still Room',slug:'still-room',image:'still-flight.svg',alt:'A vermilion cut-out tracing a stretch'}};
  const host=showcase.querySelector('[data-showcase-field]');
  showcase.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
   const key=button.dataset.project,project=projects[key],src='/assets/studio/'+project.image;

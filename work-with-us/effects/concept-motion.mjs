@@ -1,4 +1,5 @@
-import {mountLuminaire} from './luminaire.mjs?v=20261026-materials';
+import {chapters} from './chapters.mjs';
+import {mountLuminaire} from './luminaire.mjs?v=20261215-direction';
 const menus={plates:[['Charred leeks','Butter beans, hazelnut and a sharp green dressing.'],['Crab on toast','Brown crab, lemon and warm sourdough.'],['Chocolate & cherries','Dark chocolate crémeux, cherries and sea salt.']],wine:[['Albariño','Citrus, salt and a little Atlantic freshness.'],['Chenin Blanc','Orchard fruit, soft texture and a long finish.'],['Garnacha','Red cherry, gentle spice and a little warmth.']],table:[['Sourdough & cultured butter','Warm bread, whipped butter and flaky salt.'],['Burrata & roast tomatoes','Basil oil, warm tomatoes and a spoon for everyone.'],['A little cheese','A changing British selection with crackers and quince.']]};
 export function mountConceptMotion({openDemo}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,9 +54,5 @@ export function mountConceptMotion({openDemo}){
  document.querySelectorAll('[data-electrical-service]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-electrical-service]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const key=button.dataset.electricalService;document.querySelector('[data-electric-title]').textContent=electric[key][0];document.querySelector('[data-electric-copy]').textContent=electric[key][1];document.querySelector('#job').value=key;}));
  const route=document.querySelector('.electric-approach');if(route){const update=()=>{const r=route.getBoundingClientRect();route.style.setProperty('--route-progress',String(reduced.matches?1:Math.max(0,Math.min(1,(innerHeight-r.top)/innerHeight))));};addEventListener('scroll',update,{passive:true});update();}
  document.querySelectorAll('[data-treatment]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#treatment').value=button.dataset.treatment;openDemo(button);}));
- if(!reduced.matches&&window.Motion){
-  const {animate,inView}=window.Motion;
-  const title=document.querySelector('.wine-title h1,.electric-heading h1');if(title)animate(title,{clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],transform:['translateY(14px)','translateY(0)']},{duration:.9,ease:[.22,1,.36,1]});
-  inView('.wine-sequence',element=>{const mark=element.querySelector('.wine-monogram');if(mark)animate(mark,{transform:['rotate(-9deg)','rotate(0deg)']},{duration:.9,ease:[.22,1,.36,1]});});
- }
+ chapters();
 }

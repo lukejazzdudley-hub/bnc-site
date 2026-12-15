@@ -26,7 +26,7 @@ export function buildHomePerformance(root = projectRoot) {
   const preloads = homeFonts.map(hash => `<link rel="preload" href="/assets/fonts/${hash}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
   html = html.replace('<!-- HOME-STYLES:START -->', `${preloads}\n<!-- HOME-STYLES:START -->`);
   const assets = [];
-  for (const source of ['site.js', 'work-with-us/experience.mjs', 'assets/studio/harbour-wine-768.webp', 'assets/studio/harbour-wine.webp']) {
+  for (const source of ['site.js', 'work-with-us/experience.mjs', 'assets/studio/rouge-768.webp', 'assets/studio/rouge.webp']) {
     const bytes = read(source), hash = digest(bytes), ext = path.extname(source);
     const file = `assets/immutable/${path.basename(source, ext)}.${hash.slice(0, 12)}${ext}`;
     mkdirSync(path.join(root, 'assets/immutable'), { recursive: true });
@@ -36,8 +36,8 @@ export function buildHomePerformance(root = projectRoot) {
   const [site, experience, small, large] = assets;
   html = html.replace(/(<script type="module" src=")(?:\/work-with-us\/experience\.mjs|\/assets\/immutable\/experience\.[a-f0-9]{12}\.mjs)("><\/script>)/, `$1${experience.url}$2`);
   html = html.replace(/(<script src=")(?:site\.js(?:\?[^"<>]+)?|\/assets\/immutable\/site\.[a-f0-9]{12}\.js)(" defer><\/script>)/, `$1${site.url}$2`);
-  html = html.replace(/\/assets\/(?:studio\/harbour-wine-768|immutable\/harbour-wine-768\.[a-f0-9]{12})\.webp/g, small.url);
-  html = html.replace(/\/assets\/(?:studio\/harbour-wine|immutable\/harbour-wine\.[a-f0-9]{12})\.webp/g, large.url);
+  html = html.replace(/\/assets\/(?:studio\/rouge-768|immutable\/rouge-768\.[a-f0-9]{12})\.webp/g, small.url);
+  html = html.replace(/\/assets\/(?:studio\/rouge|immutable\/rouge\.[a-f0-9]{12})\.webp/g, large.url);
   // The other pages keep sharing the original sources. Existing immutable files stay available.
   for (const name of [...homeFonts, '6ee678c33f38']) {
     const file = `assets/fonts/${name}.woff2`, bytes = read(file), hash = digest(bytes);
